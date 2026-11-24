@@ -16,6 +16,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # Test fixtures require an existing scratch directory on every host.
+      TMPDIR: ${{ runner.temp }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
