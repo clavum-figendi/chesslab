@@ -1,8 +1,9 @@
 {
   "sparse": [
-    {"id":"pocket-plus","name":"Pocket"},
-    {"id":"atlas-v8","name":"Atlas"}
+    {"id":"sage","name":"Sage"},
+    {"id":"atlas-v8","name":"Atlas"},
+    {"id":"pocket-plus","name":"Pocket"}
   ],
-  "selectionReport":"evaluation/v0.8/selection.json",
-  "reason":"Pocket and DeepMind controls retained. Atlas V8 improves held-out teacher agreement with equal four-loss shallow-opponent results; no stronger-play or Elo claim. Full qualification and reproducibility evidence accompany the release."
+  "selectionReport":"evaluation/sage/report.json",
+  "reason":"Sage (hand-written circuits with a fitted final layer) is the default. Atlas and Pocket are earlier circuits; DeepMind 9M is appended from deepmind-browser.json."
 }

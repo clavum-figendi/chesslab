@@ -1,0 +1,435 @@
+{
+ "summary": {
+  "a": "sage",
+  "b": "pocket-plus",
+  "games": 60,
+  "score": 49.5,
+  "percent": 0.825,
+  "eloDiff": 269,
+  "wins": 43,
+  "draws": 13,
+  "losses": 4
+ },
+ "records": [
+  {
+   "opening": "e4 Nf6 d3",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 107,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 Nf6 d3",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 110,
+   "reason": "mate"
+  },
+  {
+   "opening": "d4 d5 c4 c6 Nf3 Nf6",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 83,
+   "reason": "mate"
+  },
+  {
+   "opening": "d4 d5 c4 c6 Nf3 Nf6",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 86,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 e5 Ke2",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 69,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 e5 Ke2",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 52,
+   "reason": "mate"
+  },
+  {
+   "opening": "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 49,
+   "reason": "mate"
+  },
+  {
+   "opening": "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6",
+   "aWhite": false,
+   "aScore": 0.5,
+   "plies": 78,
+   "reason": "draw"
+  },
+  {
+   "opening": "d4 d5 Nf3 c5 g3 cxd4",
+   "aWhite": true,
+   "aScore": 0.5,
+   "plies": 101,
+   "reason": "draw"
+  },
+  {
+   "opening": "d4 d5 Nf3 c5 g3 cxd4",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 36,
+   "reason": "mate"
+  },
+  {
+   "opening": "d4 d5 Nc3 c5",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 87,
+   "reason": "mate"
+  },
+  {
+   "opening": "d4 d5 Nc3 c5",
+   "aWhite": false,
+   "aScore": 0.5,
+   "plies": 112,
+   "reason": "draw"
+  },
+  {
+   "opening": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 49,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 64,
+   "reason": "mate"
+  },
+  {
+   "opening": "Nf3 d5 e3 c5 c4 dxc4 b3",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 79,
+   "reason": "mate"
+  },
+  {
+   "opening": "Nf3 d5 e3 c5 c4 dxc4 b3",
+   "aWhite": false,
+   "aScore": 0,
+   "plies": 21,
+   "reason": "mate"
+  },
+  {
+   "opening": "d4 Nf6 c4 g6 Nc3 d5",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 35,
+   "reason": "mate"
+  },
+  {
+   "opening": "d4 Nf6 c4 g6 Nc3 d5",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 48,
+   "reason": "mate"
+  },
+  {
+   "opening": "Nf3 d5 c4 c6 g3 Nf6",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 53,
+   "reason": "mate"
+  },
+  {
+   "opening": "Nf3 d5 c4 c6 g3 Nf6",
+   "aWhite": false,
+   "aScore": 0.5,
+   "plies": 107,
+   "reason": "draw"
+  },
+  {
+   "opening": "e4 e5 f4 exf4 Nf3 g5 Nc3",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 69,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 e5 f4 exf4 Nf3 g5 Nc3",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 54,
+   "reason": "mate"
+  },
+  {
+   "opening": "d4 Nf6 c4 e6 Nc3 Bb4",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 39,
+   "reason": "mate"
+  },
+  {
+   "opening": "d4 Nf6 c4 e6 Nc3 Bb4",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 84,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 e5 Nf3 Nc6 d4 exd4 c3 d5",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 97,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 e5 Nf3 Nc6 d4 exd4 c3 d5",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 34,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 e5 Nf3 Nc6 Bb5 a6",
+   "aWhite": true,
+   "aScore": 0,
+   "plies": 78,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 e5 Nf3 Nc6 Bb5 a6",
+   "aWhite": false,
+   "aScore": 0.5,
+   "plies": 57,
+   "reason": "draw"
+  },
+  {
+   "opening": "e4 e5 f4 exf4 Bc4 d5 Bxd5",
+   "aWhite": true,
+   "aScore": 0,
+   "plies": 90,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 e5 f4 exf4 Bc4 d5 Bxd5",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 58,
+   "reason": "mate"
+  },
+  {
+   "opening": "d4 Nf6 c4 e6 Nf3 d5 Bg5",
+   "aWhite": true,
+   "aScore": 0.5,
+   "plies": 108,
+   "reason": "draw"
+  },
+  {
+   "opening": "d4 Nf6 c4 e6 Nf3 d5 Bg5",
+   "aWhite": false,
+   "aScore": 0.5,
+   "plies": 38,
+   "reason": "draw"
+  },
+  {
+   "opening": "d4 d5 Nc3 e6 Bf4",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 27,
+   "reason": "mate"
+  },
+  {
+   "opening": "d4 d5 Nc3 e6 Bf4",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 70,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ng5 h6",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 57,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ng5 h6",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 52,
+   "reason": "mate"
+  },
+  {
+   "opening": "c4 e5 Nc3 Nf6 Nf3 Nc6 e3 Bb4 Qc2",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 67,
+   "reason": "mate"
+  },
+  {
+   "opening": "c4 e5 Nc3 Nf6 Nf3 Nc6 e3 Bb4 Qc2",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 48,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 e5 f4 exf4 Kf2",
+   "aWhite": true,
+   "aScore": 0.5,
+   "plies": 88,
+   "reason": "draw"
+  },
+  {
+   "opening": "e4 e5 f4 exf4 Kf2",
+   "aWhite": false,
+   "aScore": 0.5,
+   "plies": 74,
+   "reason": "draw"
+  },
+  {
+   "opening": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 81,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 46,
+   "reason": "mate"
+  },
+  {
+   "opening": "Nc3 c5 b4",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 79,
+   "reason": "mate"
+  },
+  {
+   "opening": "Nc3 c5 b4",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 104,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Bb4 e5",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 55,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Bb4 e5",
+   "aWhite": false,
+   "aScore": 0,
+   "plies": 65,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 Nc6 Nf3 f5 exf5",
+   "aWhite": true,
+   "aScore": 0.5,
+   "plies": 82,
+   "reason": "draw"
+  },
+  {
+   "opening": "e4 Nc6 Nf3 f5 exf5",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 72,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 c5 Nf3 g6 d4 f5",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 47,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 c5 Nf3 g6 d4 f5",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 104,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 c6 Nc3 d5 d3 dxe4 Bg5",
+   "aWhite": true,
+   "aScore": 0.5,
+   "plies": 96,
+   "reason": "draw"
+  },
+  {
+   "opening": "e4 c6 Nc3 d5 d3 dxe4 Bg5",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 50,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 f6 d4 Kf7",
+   "aWhite": true,
+   "aScore": 0.5,
+   "plies": 76,
+   "reason": "draw"
+  },
+  {
+   "opening": "e4 f6 d4 Kf7",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 60,
+   "reason": "mate"
+  },
+  {
+   "opening": "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 85,
+   "reason": "mate"
+  },
+  {
+   "opening": "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 44,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 e5 Nf3 Nc6 c4 Nf6 Nxe5",
+   "aWhite": true,
+   "aScore": 1,
+   "plies": 37,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 e5 Nf3 Nc6 c4 Nf6 Nxe5",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 40,
+   "reason": "mate"
+  },
+  {
+   "opening": "e4 e5 f4 exf4 Nf3 g5 Bc4 g4",
+   "aWhite": true,
+   "aScore": 0.5,
+   "plies": 35,
+   "reason": "draw"
+  },
+  {
+   "opening": "e4 e5 f4 exf4 Nf3 g5 Bc4 g4",
+   "aWhite": false,
+   "aScore": 1,
+   "plies": 76,
+   "reason": "mate"
+  }
+ ]
+}

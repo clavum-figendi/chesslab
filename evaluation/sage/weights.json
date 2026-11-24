@@ -1,0 +1,8708 @@
+{
+ "model": "sage",
+ "sha256": "bf467a8f98c0232d1af8f2aef9077484575c9f5830da806e1b549812d45b2e92",
+ "teacher": "Hand-written tactical and positional circuits; final layer fitted to Stockfish move scores",
+ "temperature": 60,
+ "l2": 0.0001,
+ "iterations": 400,
+ "data": {
+  "files": [
+   "train-0.ndjson",
+   "train-1.ndjson",
+   "onpolicy-0.ndjson",
+   "onpolicy-1.ndjson"
+  ],
+  "positions": 56591,
+  "games": 550,
+  "trainPositions": 50611,
+  "validationPositions": 5980
+ },
+ "quality": {
+  "train": {
+   "positions": 50611,
+   "top1": 0.4262116931101934,
+   "cpLoss": 56.98810535259133,
+   "blunderRate": 0.07229653632609512
+  },
+  "validation": {
+   "positions": 5980,
+   "top1": 0.39498327759197327,
+   "cpLoss": 60.45167224080267,
+   "blunderRate": 0.07374581939799331
+  }
+ },
+ "stats": {
+  "neurons": 326738,
+  "relu": 264894,
+  "affine": 61844,
+  "edges": 2244233,
+  "parameters": 2570971
+ },
+ "weights": [
+  {
+   "name": "capture P",
+   "group": "material",
+   "weight": 0.89205
+  },
+  {
+   "name": "capture N",
+   "group": "material",
+   "weight": 2.26265
+  },
+  {
+   "name": "capture B",
+   "group": "material",
+   "weight": 2.19065
+  },
+  {
+   "name": "capture R",
+   "group": "material",
+   "weight": 2.42554
+  },
+  {
+   "name": "capture Q",
+   "group": "material",
+   "weight": 3.63008
+  },
+  {
+   "name": "captures the attacker of a hanging piece",
+   "group": "defense",
+   "weight": 1.10469
+  },
+  {
+   "name": "captures the attacker of a hanging rook or queen",
+   "group": "defense",
+   "weight": -0.89776
+  },
+  {
+   "name": "R to square hit by pawn, defended",
+   "group": "safety",
+   "weight": -1.61825
+  },
+  {
+   "name": "R to square hit by pawn, undefended",
+   "group": "safety",
+   "weight": -2.10697
+  },
+  {
+   "name": "R to square hit by minor, defended",
+   "group": "safety",
+   "weight": -1.00266
+  },
+  {
+   "name": "R to square hit by minor, undefended",
+   "group": "safety",
+   "weight": -1.84948
+  },
+  {
+   "name": "R to square hit by rook, defended",
+   "group": "safety",
+   "weight": 0.02599
+  },
+  {
+   "name": "R to square hit by rook, undefended",
+   "group": "safety",
+   "weight": -1.98541
+  },
+  {
+   "name": "R to square hit by queen, defended",
+   "group": "safety",
+   "weight": 0.39896
+  },
+  {
+   "name": "R to square hit by queen, undefended",
+   "group": "safety",
+   "weight": -1.27111
+  },
+  {
+   "name": "R to square hit by king, defended",
+   "group": "safety",
+   "weight": -0.31767
+  },
+  {
+   "name": "R to square hit by king, undefended",
+   "group": "safety",
+   "weight": -1.90219
+  },
+  {
+   "name": "R outnumbered on arrival",
+   "group": "safety",
+   "weight": -0.67984
+  },
+  {
+   "name": "R takes P, can be taken back",
+   "group": "material",
+   "weight": -0.45802
+  },
+  {
+   "name": "R takes N, can be taken back",
+   "group": "material",
+   "weight": -0.73723
+  },
+  {
+   "name": "R takes B, can be taken back",
+   "group": "material",
+   "weight": -0.60392
+  },
+  {
+   "name": "R takes R, can be taken back",
+   "group": "material",
+   "weight": 0.32549
+  },
+  {
+   "name": "R takes Q, can be taken back",
+   "group": "material",
+   "weight": 0.51759
+  },
+  {
+   "name": "R escapes pawn attack, was defended",
+   "group": "escape",
+   "weight": 1.68873
+  },
+  {
+   "name": "R escapes pawn attack, was undefended",
+   "group": "escape",
+   "weight": 1.65549
+  },
+  {
+   "name": "R escapes minor attack, was defended",
+   "group": "escape",
+   "weight": 1.13198
+  },
+  {
+   "name": "R escapes minor attack, was undefended",
+   "group": "escape",
+   "weight": 1.58094
+  },
+  {
+   "name": "R escapes rook attack, was defended",
+   "group": "escape",
+   "weight": 0.25323
+  },
+  {
+   "name": "R escapes rook attack, was undefended",
+   "group": "escape",
+   "weight": 1.16969
+  },
+  {
+   "name": "R escapes queen attack, was defended",
+   "group": "escape",
+   "weight": 0.19608
+  },
+  {
+   "name": "R escapes queen attack, was undefended",
+   "group": "escape",
+   "weight": 1.18429
+  },
+  {
+   "name": "R escapes king attack, was defended",
+   "group": "escape",
+   "weight": 0.36412
+  },
+  {
+   "name": "R escapes king attack, was undefended",
+   "group": "escape",
+   "weight": 1.93664
+  },
+  {
+   "name": "R gives check",
+   "group": "attack",
+   "weight": 0.34207
+  },
+  {
+   "name": "R gives safe check",
+   "group": "attack",
+   "weight": 0.35389
+  },
+  {
+   "name": "R attacks a target",
+   "group": "attack",
+   "weight": 0.18854
+  },
+  {
+   "name": "R safely attacks a target",
+   "group": "attack",
+   "weight": 0.16061
+  },
+  {
+   "name": "R forks",
+   "group": "attack",
+   "weight": -0.10064
+  },
+  {
+   "name": "R checkmates",
+   "group": "attack",
+   "weight": 25
+  },
+  {
+   "name": "R safely forks",
+   "group": "attack",
+   "weight": 0.36032
+  },
+  {
+   "name": "R defends a hanging piece",
+   "group": "defense",
+   "weight": 0.21114
+  },
+  {
+   "name": "defends a hanging pawn",
+   "group": "defense",
+   "weight": 0.12319
+  },
+  {
+   "name": "defends a hanging minor",
+   "group": "defense",
+   "weight": 0.79364
+  },
+  {
+   "name": "defends a hanging major",
+   "group": "defense",
+   "weight": 0.97213
+  },
+  {
+   "name": "R mobility gained",
+   "group": "placement",
+   "weight": 0.02668
+  },
+  {
+   "name": "R eyes the enemy king",
+   "group": "king",
+   "weight": 0.01239
+  },
+  {
+   "name": "rook to semi-open file",
+   "group": "placement",
+   "weight": 0.19055
+  },
+  {
+   "name": "rook to open file",
+   "group": "placement",
+   "weight": -0.02352
+  },
+  {
+   "name": "R abandons a lone defence",
+   "group": "defense",
+   "weight": -0.09037
+  },
+  {
+   "name": "abandons a lone defence of a pawn",
+   "group": "defense",
+   "weight": -0.05188
+  },
+  {
+   "name": "abandons a lone defence of a minor",
+   "group": "defense",
+   "weight": -0.52272
+  },
+  {
+   "name": "abandons a lone defence of a major",
+   "group": "defense",
+   "weight": -0.56628
+  },
+  {
+   "name": "R to 1 (middlegame)",
+   "group": "placement",
+   "weight": -0.31006
+  },
+  {
+   "name": "R to 1 (endgame)",
+   "group": "placement",
+   "weight": 0.11813
+  },
+  {
+   "name": "R from 0 (middlegame)",
+   "group": "placement",
+   "weight": 0.15078
+  },
+  {
+   "name": "R from 0 (endgame)",
+   "group": "placement",
+   "weight": -0.13061
+  },
+  {
+   "name": "Q to square hit by pawn, defended",
+   "group": "safety",
+   "weight": -2.74431
+  },
+  {
+   "name": "Q to square hit by pawn, undefended",
+   "group": "safety",
+   "weight": -2.86762
+  },
+  {
+   "name": "Q to square hit by minor, defended",
+   "group": "safety",
+   "weight": -2.39321
+  },
+  {
+   "name": "Q to square hit by minor, undefended",
+   "group": "safety",
+   "weight": -2.74865
+  },
+  {
+   "name": "Q to square hit by rook, defended",
+   "group": "safety",
+   "weight": -1.27425
+  },
+  {
+   "name": "Q to square hit by rook, undefended",
+   "group": "safety",
+   "weight": -2.44938
+  },
+  {
+   "name": "Q to square hit by queen, defended",
+   "group": "safety",
+   "weight": 0.1822
+  },
+  {
+   "name": "Q to square hit by queen, undefended",
+   "group": "safety",
+   "weight": -2.65781
+  },
+  {
+   "name": "Q to square hit by king, defended",
+   "group": "safety",
+   "weight": -8.83532
+  },
+  {
+   "name": "Q to square hit by king, undefended",
+   "group": "safety",
+   "weight": -1.99033
+  },
+  {
+   "name": "Q outnumbered on arrival",
+   "group": "safety",
+   "weight": -0.74812
+  },
+  {
+   "name": "Q takes P, can be taken back",
+   "group": "material",
+   "weight": -0.75769
+  },
+  {
+   "name": "Q takes N, can be taken back",
+   "group": "material",
+   "weight": -1.14821
+  },
+  {
+   "name": "Q takes B, can be taken back",
+   "group": "material",
+   "weight": -0.80719
+  },
+  {
+   "name": "Q takes R, can be taken back",
+   "group": "material",
+   "weight": -0.50155
+  },
+  {
+   "name": "Q takes Q, can be taken back",
+   "group": "material",
+   "weight": 0.33729
+  },
+  {
+   "name": "Q escapes pawn attack, was defended",
+   "group": "escape",
+   "weight": 2.27364
+  },
+  {
+   "name": "Q escapes pawn attack, was undefended",
+   "group": "escape",
+   "weight": 2.0618
+  },
+  {
+   "name": "Q escapes minor attack, was defended",
+   "group": "escape",
+   "weight": 2.09797
+  },
+  {
+   "name": "Q escapes minor attack, was undefended",
+   "group": "escape",
+   "weight": 2.59238
+  },
+  {
+   "name": "Q escapes rook attack, was defended",
+   "group": "escape",
+   "weight": 1.69518
+  },
+  {
+   "name": "Q escapes rook attack, was undefended",
+   "group": "escape",
+   "weight": 2.14265
+  },
+  {
+   "name": "Q escapes queen attack, was defended",
+   "group": "escape",
+   "weight": 0.26475
+  },
+  {
+   "name": "Q escapes queen attack, was undefended",
+   "group": "escape",
+   "weight": 1.90851
+  },
+  {
+   "name": "Q escapes king attack, was defended",
+   "group": "escape",
+   "weight": 0
+  },
+  {
+   "name": "Q escapes king attack, was undefended",
+   "group": "escape",
+   "weight": 0
+  },
+  {
+   "name": "Q gives check",
+   "group": "attack",
+   "weight": -0.08717
+  },
+  {
+   "name": "Q gives safe check",
+   "group": "attack",
+   "weight": 1.05217
+  },
+  {
+   "name": "Q attacks a target",
+   "group": "attack",
+   "weight": 0.04993
+  },
+  {
+   "name": "Q safely attacks a target",
+   "group": "attack",
+   "weight": 0.25592
+  },
+  {
+   "name": "Q forks",
+   "group": "attack",
+   "weight": 0.1165
+  },
+  {
+   "name": "Q checkmates",
+   "group": "attack",
+   "weight": 25
+  },
+  {
+   "name": "Q safely forks",
+   "group": "attack",
+   "weight": 0.18115
+  },
+  {
+   "name": "Q defends a hanging piece",
+   "group": "defense",
+   "weight": 0.10586
+  },
+  {
+   "name": "Q mobility gained",
+   "group": "placement",
+   "weight": 0.01976
+  },
+  {
+   "name": "Q eyes the enemy king",
+   "group": "king",
+   "weight": -0.00207
+  },
+  {
+   "name": "Q abandons a lone defence",
+   "group": "defense",
+   "weight": -0.09755
+  },
+  {
+   "name": "Q to 1 (middlegame)",
+   "group": "placement",
+   "weight": -0.40372
+  },
+  {
+   "name": "Q to 1 (endgame)",
+   "group": "placement",
+   "weight": 0.05239
+  },
+  {
+   "name": "Q from 0 (middlegame)",
+   "group": "placement",
+   "weight": 0.05067
+  },
+  {
+   "name": "Q from 0 (endgame)",
+   "group": "placement",
+   "weight": -0.01229
+  },
+  {
+   "name": "K to square hit by pawn, defended",
+   "group": "safety",
+   "weight": 0
+  },
+  {
+   "name": "K to square hit by pawn, undefended",
+   "group": "safety",
+   "weight": 0
+  },
+  {
+   "name": "K to square hit by minor, defended",
+   "group": "safety",
+   "weight": 0
+  },
+  {
+   "name": "K to square hit by minor, undefended",
+   "group": "safety",
+   "weight": 0
+  },
+  {
+   "name": "K to square hit by rook, defended",
+   "group": "safety",
+   "weight": 0
+  },
+  {
+   "name": "K to square hit by rook, undefended",
+   "group": "safety",
+   "weight": 0
+  },
+  {
+   "name": "K to square hit by queen, defended",
+   "group": "safety",
+   "weight": 0
+  },
+  {
+   "name": "K to square hit by queen, undefended",
+   "group": "safety",
+   "weight": 0
+  },
+  {
+   "name": "K to square hit by king, defended",
+   "group": "safety",
+   "weight": 0
+  },
+  {
+   "name": "K to square hit by king, undefended",
+   "group": "safety",
+   "weight": 0
+  },
+  {
+   "name": "K outnumbered on arrival",
+   "group": "safety",
+   "weight": 0
+  },
+  {
+   "name": "K escapes pawn attack, was defended",
+   "group": "escape",
+   "weight": -0.071
+  },
+  {
+   "name": "K escapes pawn attack, was undefended",
+   "group": "escape",
+   "weight": -0.09476
+  },
+  {
+   "name": "K escapes minor attack, was defended",
+   "group": "escape",
+   "weight": 0.27149
+  },
+  {
+   "name": "K escapes minor attack, was undefended",
+   "group": "escape",
+   "weight": 0.3084
+  },
+  {
+   "name": "K escapes rook attack, was defended",
+   "group": "escape",
+   "weight": 0.40606
+  },
+  {
+   "name": "K escapes rook attack, was undefended",
+   "group": "escape",
+   "weight": 0.33486
+  },
+  {
+   "name": "K escapes queen attack, was defended",
+   "group": "escape",
+   "weight": 0.36098
+  },
+  {
+   "name": "K escapes queen attack, was undefended",
+   "group": "escape",
+   "weight": 0.19973
+  },
+  {
+   "name": "K escapes king attack, was defended",
+   "group": "escape",
+   "weight": 0
+  },
+  {
+   "name": "K escapes king attack, was undefended",
+   "group": "escape",
+   "weight": 0
+  },
+  {
+   "name": "K to 1 (middlegame)",
+   "group": "placement",
+   "weight": 0.12857
+  },
+  {
+   "name": "K to 1 (endgame)",
+   "group": "placement",
+   "weight": -0.20795
+  },
+  {
+   "name": "K from 0 (middlegame)",
+   "group": "placement",
+   "weight": -0.15385
+  },
+  {
+   "name": "K from 0 (endgame)",
+   "group": "placement",
+   "weight": 0.32857
+  },
+  {
+   "name": "blocks an attack on a piece",
+   "group": "defense",
+   "weight": 0.11037
+  },
+  {
+   "name": "R to 2 (middlegame)",
+   "group": "placement",
+   "weight": -0.16763
+  },
+  {
+   "name": "R to 2 (endgame)",
+   "group": "placement",
+   "weight": 0.02738
+  },
+  {
+   "name": "Q to 2 (middlegame)",
+   "group": "placement",
+   "weight": -0.17197
+  },
+  {
+   "name": "Q to 2 (endgame)",
+   "group": "placement",
+   "weight": -0.21402
+  },
+  {
+   "name": "R to 3 (middlegame)",
+   "group": "placement",
+   "weight": 0.01979
+  },
+  {
+   "name": "R to 3 (endgame)",
+   "group": "placement",
+   "weight": 0.02517
+  },
+  {
+   "name": "Q to 3 (middlegame)",
+   "group": "placement",
+   "weight": 0.01889
+  },
+  {
+   "name": "Q to 3 (endgame)",
+   "group": "placement",
+   "weight": -0.23935
+  },
+  {
+   "name": "R to 4 (middlegame)",
+   "group": "placement",
+   "weight": 0.20391
+  },
+  {
+   "name": "R to 4 (endgame)",
+   "group": "placement",
+   "weight": -0.05039
+  },
+  {
+   "name": "Q to 4 (middlegame)",
+   "group": "placement",
+   "weight": -0.16491
+  },
+  {
+   "name": "Q to 4 (endgame)",
+   "group": "placement",
+   "weight": 0.02559
+  },
+  {
+   "name": "R to 5 (middlegame)",
+   "group": "placement",
+   "weight": -0.28992
+  },
+  {
+   "name": "R to 5 (endgame)",
+   "group": "placement",
+   "weight": 0.05834
+  },
+  {
+   "name": "Q to 5 (middlegame)",
+   "group": "placement",
+   "weight": -0.29704
+  },
+  {
+   "name": "Q to 5 (endgame)",
+   "group": "placement",
+   "weight": -0.1482
+  },
+  {
+   "name": "R to 6 (middlegame)",
+   "group": "placement",
+   "weight": -0.33765
+  },
+  {
+   "name": "R to 6 (endgame)",
+   "group": "placement",
+   "weight": 0.1167
+  },
+  {
+   "name": "Q to 6 (middlegame)",
+   "group": "placement",
+   "weight": -0.32031
+  },
+  {
+   "name": "Q to 6 (endgame)",
+   "group": "placement",
+   "weight": -0.17594
+  },
+  {
+   "name": "R to 7 (middlegame)",
+   "group": "placement",
+   "weight": -0.13851
+  },
+  {
+   "name": "R to 7 (endgame)",
+   "group": "placement",
+   "weight": -0.06778
+  },
+  {
+   "name": "Q to 7 (middlegame)",
+   "group": "placement",
+   "weight": -0.31795
+  },
+  {
+   "name": "Q to 7 (endgame)",
+   "group": "placement",
+   "weight": -0.25925
+  },
+  {
+   "name": "P to square hit by pawn, defended",
+   "group": "safety",
+   "weight": -0.10457
+  },
+  {
+   "name": "P to square hit by pawn, undefended",
+   "group": "safety",
+   "weight": -0.53976
+  },
+  {
+   "name": "P to square hit by minor, defended",
+   "group": "safety",
+   "weight": 0.19477
+  },
+  {
+   "name": "P to square hit by minor, undefended",
+   "group": "safety",
+   "weight": -0.49963
+  },
+  {
+   "name": "P to square hit by rook, defended",
+   "group": "safety",
+   "weight": 0.19126
+  },
+  {
+   "name": "P to square hit by rook, undefended",
+   "group": "safety",
+   "weight": -0.46895
+  },
+  {
+   "name": "P to square hit by queen, defended",
+   "group": "safety",
+   "weight": 0.12957
+  },
+  {
+   "name": "P to square hit by queen, undefended",
+   "group": "safety",
+   "weight": -0.31457
+  },
+  {
+   "name": "P to square hit by king, defended",
+   "group": "safety",
+   "weight": -0.13948
+  },
+  {
+   "name": "P to square hit by king, undefended",
+   "group": "safety",
+   "weight": -0.48285
+  },
+  {
+   "name": "P outnumbered on arrival",
+   "group": "safety",
+   "weight": -0.32667
+  },
+  {
+   "name": "P takes P, can be taken back",
+   "group": "material",
+   "weight": -0.02545
+  },
+  {
+   "name": "P takes N, can be taken back",
+   "group": "material",
+   "weight": 0.24921
+  },
+  {
+   "name": "P takes B, can be taken back",
+   "group": "material",
+   "weight": 0.2086
+  },
+  {
+   "name": "P takes R, can be taken back",
+   "group": "material",
+   "weight": 0.08885
+  },
+  {
+   "name": "P takes Q, can be taken back",
+   "group": "material",
+   "weight": 0.22959
+  },
+  {
+   "name": "P escapes pawn attack, was defended",
+   "group": "escape",
+   "weight": 0.27866
+  },
+  {
+   "name": "P escapes pawn attack, was undefended",
+   "group": "escape",
+   "weight": 0.30642
+  },
+  {
+   "name": "P escapes minor attack, was defended",
+   "group": "escape",
+   "weight": 0.03969
+  },
+  {
+   "name": "P escapes minor attack, was undefended",
+   "group": "escape",
+   "weight": 0.31084
+  },
+  {
+   "name": "P escapes rook attack, was defended",
+   "group": "escape",
+   "weight": -0.07807
+  },
+  {
+   "name": "P escapes rook attack, was undefended",
+   "group": "escape",
+   "weight": 0.35644
+  },
+  {
+   "name": "P escapes queen attack, was defended",
+   "group": "escape",
+   "weight": -0.077
+  },
+  {
+   "name": "P escapes queen attack, was undefended",
+   "group": "escape",
+   "weight": 0.18911
+  },
+  {
+   "name": "P escapes king attack, was defended",
+   "group": "escape",
+   "weight": 0.10418
+  },
+  {
+   "name": "P escapes king attack, was undefended",
+   "group": "escape",
+   "weight": 0.54733
+  },
+  {
+   "name": "P gives check",
+   "group": "attack",
+   "weight": 0.37075
+  },
+  {
+   "name": "P gives safe check",
+   "group": "attack",
+   "weight": 0.55901
+  },
+  {
+   "name": "P attacks a target",
+   "group": "attack",
+   "weight": 0.38817
+  },
+  {
+   "name": "P safely attacks a target",
+   "group": "attack",
+   "weight": 0.30522
+  },
+  {
+   "name": "P forks",
+   "group": "attack",
+   "weight": 0.25026
+  },
+  {
+   "name": "P safely forks",
+   "group": "attack",
+   "weight": 0.20195
+  },
+  {
+   "name": "P defends a hanging piece",
+   "group": "defense",
+   "weight": 0.51931
+  },
+  {
+   "name": "P eyes the enemy king",
+   "group": "king",
+   "weight": 0.01058
+  },
+  {
+   "name": "P abandons a lone defence",
+   "group": "defense",
+   "weight": -0.41441
+  },
+  {
+   "name": "P to 8 (middlegame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "P to 8 (endgame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "P from 0 (middlegame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "P from 0 (endgame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "passed pawn to rank 2",
+   "group": "pawns",
+   "weight": 0
+  },
+  {
+   "name": "passed pawn to rank 2 (endgame)",
+   "group": "pawns",
+   "weight": 0
+  },
+  {
+   "name": "R to 8 (middlegame)",
+   "group": "placement",
+   "weight": -0.57519
+  },
+  {
+   "name": "R to 8 (endgame)",
+   "group": "placement",
+   "weight": 0.03117
+  },
+  {
+   "name": "Q to 8 (middlegame)",
+   "group": "placement",
+   "weight": -0.25851
+  },
+  {
+   "name": "Q to 8 (endgame)",
+   "group": "placement",
+   "weight": 0.17223
+  },
+  {
+   "name": "K to 8 (middlegame)",
+   "group": "placement",
+   "weight": 0.03749
+  },
+  {
+   "name": "K to 8 (endgame)",
+   "group": "placement",
+   "weight": -0.15688
+  },
+  {
+   "name": "P to 9 (middlegame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "P to 9 (endgame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "B to square hit by pawn, defended",
+   "group": "safety",
+   "weight": -1.52749
+  },
+  {
+   "name": "B to square hit by pawn, undefended",
+   "group": "safety",
+   "weight": -1.90905
+  },
+  {
+   "name": "B to square hit by minor, defended",
+   "group": "safety",
+   "weight": -0.2716
+  },
+  {
+   "name": "B to square hit by minor, undefended",
+   "group": "safety",
+   "weight": -1.6061
+  },
+  {
+   "name": "B to square hit by rook, defended",
+   "group": "safety",
+   "weight": -0.01425
+  },
+  {
+   "name": "B to square hit by rook, undefended",
+   "group": "safety",
+   "weight": -1.36825
+  },
+  {
+   "name": "B to square hit by queen, defended",
+   "group": "safety",
+   "weight": 0.42954
+  },
+  {
+   "name": "B to square hit by queen, undefended",
+   "group": "safety",
+   "weight": -1.23788
+  },
+  {
+   "name": "B to square hit by king, defended",
+   "group": "safety",
+   "weight": -0.09535
+  },
+  {
+   "name": "B to square hit by king, undefended",
+   "group": "safety",
+   "weight": -1.27243
+  },
+  {
+   "name": "B outnumbered on arrival",
+   "group": "safety",
+   "weight": -0.75917
+  },
+  {
+   "name": "B takes P, can be taken back",
+   "group": "material",
+   "weight": -0.49678
+  },
+  {
+   "name": "B takes N, can be taken back",
+   "group": "material",
+   "weight": 0.21767
+  },
+  {
+   "name": "B takes B, can be taken back",
+   "group": "material",
+   "weight": 0.33563
+  },
+  {
+   "name": "B takes R, can be taken back",
+   "group": "material",
+   "weight": 0.72607
+  },
+  {
+   "name": "B takes Q, can be taken back",
+   "group": "material",
+   "weight": 0.76021
+  },
+  {
+   "name": "B escapes pawn attack, was defended",
+   "group": "escape",
+   "weight": 1.63518
+  },
+  {
+   "name": "B escapes pawn attack, was undefended",
+   "group": "escape",
+   "weight": 1.66265
+  },
+  {
+   "name": "B escapes minor attack, was defended",
+   "group": "escape",
+   "weight": 0.49578
+  },
+  {
+   "name": "B escapes minor attack, was undefended",
+   "group": "escape",
+   "weight": 1.36652
+  },
+  {
+   "name": "B escapes rook attack, was defended",
+   "group": "escape",
+   "weight": 0.0929
+  },
+  {
+   "name": "B escapes rook attack, was undefended",
+   "group": "escape",
+   "weight": 1.39383
+  },
+  {
+   "name": "B escapes queen attack, was defended",
+   "group": "escape",
+   "weight": 0.16749
+  },
+  {
+   "name": "B escapes queen attack, was undefended",
+   "group": "escape",
+   "weight": 1.06873
+  },
+  {
+   "name": "B escapes king attack, was defended",
+   "group": "escape",
+   "weight": 0.27281
+  },
+  {
+   "name": "B escapes king attack, was undefended",
+   "group": "escape",
+   "weight": 0.84313
+  },
+  {
+   "name": "B gives check",
+   "group": "attack",
+   "weight": 0.28082
+  },
+  {
+   "name": "B gives safe check",
+   "group": "attack",
+   "weight": 0.61588
+  },
+  {
+   "name": "B attacks a target",
+   "group": "attack",
+   "weight": 0.1811
+  },
+  {
+   "name": "B safely attacks a target",
+   "group": "attack",
+   "weight": 0.14837
+  },
+  {
+   "name": "B forks",
+   "group": "attack",
+   "weight": -0.08895
+  },
+  {
+   "name": "B checkmates",
+   "group": "attack",
+   "weight": 25
+  },
+  {
+   "name": "B safely forks",
+   "group": "attack",
+   "weight": 0.30217
+  },
+  {
+   "name": "B defends a hanging piece",
+   "group": "defense",
+   "weight": 0.21361
+  },
+  {
+   "name": "B mobility gained",
+   "group": "placement",
+   "weight": 0.01278
+  },
+  {
+   "name": "B eyes the enemy king",
+   "group": "king",
+   "weight": 0.00018
+  },
+  {
+   "name": "B abandons a lone defence",
+   "group": "defense",
+   "weight": -0.14049
+  },
+  {
+   "name": "B to 9 (middlegame)",
+   "group": "placement",
+   "weight": 0.31243
+  },
+  {
+   "name": "B to 9 (endgame)",
+   "group": "placement",
+   "weight": -0.07698
+  },
+  {
+   "name": "B from 0 (middlegame)",
+   "group": "placement",
+   "weight": -0.10728
+  },
+  {
+   "name": "B from 0 (endgame)",
+   "group": "placement",
+   "weight": 0.07209
+  },
+  {
+   "name": "Q to 9 (middlegame)",
+   "group": "placement",
+   "weight": 0.02289
+  },
+  {
+   "name": "Q to 9 (endgame)",
+   "group": "placement",
+   "weight": -0.02361
+  },
+  {
+   "name": "K to 9 (middlegame)",
+   "group": "placement",
+   "weight": 0.19225
+  },
+  {
+   "name": "K to 9 (endgame)",
+   "group": "placement",
+   "weight": -0.02903
+  },
+  {
+   "name": "N to square hit by pawn, defended",
+   "group": "safety",
+   "weight": -1.48431
+  },
+  {
+   "name": "N to square hit by pawn, undefended",
+   "group": "safety",
+   "weight": -1.80866
+  },
+  {
+   "name": "N to square hit by minor, defended",
+   "group": "safety",
+   "weight": -0.05799
+  },
+  {
+   "name": "N to square hit by minor, undefended",
+   "group": "safety",
+   "weight": -1.70288
+  },
+  {
+   "name": "N to square hit by rook, defended",
+   "group": "safety",
+   "weight": 0.1206
+  },
+  {
+   "name": "N to square hit by rook, undefended",
+   "group": "safety",
+   "weight": -1.4316
+  },
+  {
+   "name": "N to square hit by queen, defended",
+   "group": "safety",
+   "weight": 0.18389
+  },
+  {
+   "name": "N to square hit by queen, undefended",
+   "group": "safety",
+   "weight": -1.587
+  },
+  {
+   "name": "N to square hit by king, defended",
+   "group": "safety",
+   "weight": -0.03118
+  },
+  {
+   "name": "N to square hit by king, undefended",
+   "group": "safety",
+   "weight": -1.29464
+  },
+  {
+   "name": "N outnumbered on arrival",
+   "group": "safety",
+   "weight": -0.76325
+  },
+  {
+   "name": "N takes P, can be taken back",
+   "group": "material",
+   "weight": -0.31525
+  },
+  {
+   "name": "N takes N, can be taken back",
+   "group": "material",
+   "weight": 0.4008
+  },
+  {
+   "name": "N takes B, can be taken back",
+   "group": "material",
+   "weight": 0.44465
+  },
+  {
+   "name": "N takes R, can be taken back",
+   "group": "material",
+   "weight": 0.81166
+  },
+  {
+   "name": "N takes Q, can be taken back",
+   "group": "material",
+   "weight": 1.06896
+  },
+  {
+   "name": "N escapes pawn attack, was defended",
+   "group": "escape",
+   "weight": 1.77034
+  },
+  {
+   "name": "N escapes pawn attack, was undefended",
+   "group": "escape",
+   "weight": 1.55907
+  },
+  {
+   "name": "N escapes minor attack, was defended",
+   "group": "escape",
+   "weight": 0.20456
+  },
+  {
+   "name": "N escapes minor attack, was undefended",
+   "group": "escape",
+   "weight": 1.06264
+  },
+  {
+   "name": "N escapes rook attack, was defended",
+   "group": "escape",
+   "weight": 0.02198
+  },
+  {
+   "name": "N escapes rook attack, was undefended",
+   "group": "escape",
+   "weight": 1.13189
+  },
+  {
+   "name": "N escapes queen attack, was defended",
+   "group": "escape",
+   "weight": -0.02874
+  },
+  {
+   "name": "N escapes queen attack, was undefended",
+   "group": "escape",
+   "weight": 1.08096
+  },
+  {
+   "name": "N escapes king attack, was defended",
+   "group": "escape",
+   "weight": 0.12787
+  },
+  {
+   "name": "N escapes king attack, was undefended",
+   "group": "escape",
+   "weight": 1.0748
+  },
+  {
+   "name": "N gives check",
+   "group": "attack",
+   "weight": 0.59745
+  },
+  {
+   "name": "N gives safe check",
+   "group": "attack",
+   "weight": 0.288
+  },
+  {
+   "name": "N attacks a target",
+   "group": "attack",
+   "weight": 0.17891
+  },
+  {
+   "name": "N safely attacks a target",
+   "group": "attack",
+   "weight": 0.27585
+  },
+  {
+   "name": "N forks",
+   "group": "attack",
+   "weight": 0.18466
+  },
+  {
+   "name": "N checkmates",
+   "group": "attack",
+   "weight": 25
+  },
+  {
+   "name": "N safely forks",
+   "group": "attack",
+   "weight": 0.21199
+  },
+  {
+   "name": "N defends a hanging piece",
+   "group": "defense",
+   "weight": 0.30846
+  },
+  {
+   "name": "N mobility gained",
+   "group": "placement",
+   "weight": 0.04416
+  },
+  {
+   "name": "N eyes the enemy king",
+   "group": "king",
+   "weight": 0.01221
+  },
+  {
+   "name": "N abandons a lone defence",
+   "group": "defense",
+   "weight": -0.29239
+  },
+  {
+   "name": "N to 10 (middlegame)",
+   "group": "placement",
+   "weight": 0.02612
+  },
+  {
+   "name": "N to 10 (endgame)",
+   "group": "placement",
+   "weight": 0.1007
+  },
+  {
+   "name": "N from 0 (middlegame)",
+   "group": "placement",
+   "weight": 0.13831
+  },
+  {
+   "name": "N from 0 (endgame)",
+   "group": "placement",
+   "weight": 0.43927
+  },
+  {
+   "name": "R to 16 (middlegame)",
+   "group": "placement",
+   "weight": -0.40075
+  },
+  {
+   "name": "R to 16 (endgame)",
+   "group": "placement",
+   "weight": -0.00556
+  },
+  {
+   "name": "Q to 16 (middlegame)",
+   "group": "placement",
+   "weight": -0.2194
+  },
+  {
+   "name": "Q to 16 (endgame)",
+   "group": "placement",
+   "weight": 0.01152
+  },
+  {
+   "name": "N to 17 (middlegame)",
+   "group": "placement",
+   "weight": 0.20298
+  },
+  {
+   "name": "N to 17 (endgame)",
+   "group": "placement",
+   "weight": 0.03179
+  },
+  {
+   "name": "B to 18 (middlegame)",
+   "group": "placement",
+   "weight": 0.35401
+  },
+  {
+   "name": "B to 18 (endgame)",
+   "group": "placement",
+   "weight": 0.09642
+  },
+  {
+   "name": "Q to 18 (middlegame)",
+   "group": "placement",
+   "weight": 0.03386
+  },
+  {
+   "name": "Q to 18 (endgame)",
+   "group": "placement",
+   "weight": 0.13758
+  },
+  {
+   "name": "R to 24 (middlegame)",
+   "group": "placement",
+   "weight": -0.21437
+  },
+  {
+   "name": "R to 24 (endgame)",
+   "group": "placement",
+   "weight": -0.0944
+  },
+  {
+   "name": "Q to 24 (middlegame)",
+   "group": "placement",
+   "weight": -0.05981
+  },
+  {
+   "name": "Q to 24 (endgame)",
+   "group": "placement",
+   "weight": -0.2067
+  },
+  {
+   "name": "B to 27 (middlegame)",
+   "group": "placement",
+   "weight": 0.29277
+  },
+  {
+   "name": "B to 27 (endgame)",
+   "group": "placement",
+   "weight": 0.13111
+  },
+  {
+   "name": "Q to 27 (middlegame)",
+   "group": "placement",
+   "weight": 0.50235
+  },
+  {
+   "name": "Q to 27 (endgame)",
+   "group": "placement",
+   "weight": -0.27529
+  },
+  {
+   "name": "R to 32 (middlegame)",
+   "group": "placement",
+   "weight": -0.35293
+  },
+  {
+   "name": "R to 32 (endgame)",
+   "group": "placement",
+   "weight": -0.0394
+  },
+  {
+   "name": "Q to 32 (middlegame)",
+   "group": "placement",
+   "weight": -0.2345
+  },
+  {
+   "name": "Q to 32 (endgame)",
+   "group": "placement",
+   "weight": -0.06623
+  },
+  {
+   "name": "B to 36 (middlegame)",
+   "group": "placement",
+   "weight": 0.3823
+  },
+  {
+   "name": "B to 36 (endgame)",
+   "group": "placement",
+   "weight": 0.12073
+  },
+  {
+   "name": "Q to 36 (middlegame)",
+   "group": "placement",
+   "weight": 0.29422
+  },
+  {
+   "name": "Q to 36 (endgame)",
+   "group": "placement",
+   "weight": 0.0487
+  },
+  {
+   "name": "R to 40 (middlegame)",
+   "group": "placement",
+   "weight": -0.26297
+  },
+  {
+   "name": "R to 40 (endgame)",
+   "group": "placement",
+   "weight": 0.01945
+  },
+  {
+   "name": "Q to 40 (middlegame)",
+   "group": "placement",
+   "weight": -0.13462
+  },
+  {
+   "name": "Q to 40 (endgame)",
+   "group": "placement",
+   "weight": -0.12284
+  },
+  {
+   "name": "B to 45 (middlegame)",
+   "group": "placement",
+   "weight": 0.06596
+  },
+  {
+   "name": "B to 45 (endgame)",
+   "group": "placement",
+   "weight": 0.17916
+  },
+  {
+   "name": "Q to 45 (middlegame)",
+   "group": "placement",
+   "weight": 0.31741
+  },
+  {
+   "name": "Q to 45 (endgame)",
+   "group": "placement",
+   "weight": 0.48607
+  },
+  {
+   "name": "R to 48 (middlegame)",
+   "group": "placement",
+   "weight": -0.02678
+  },
+  {
+   "name": "R to 48 (endgame)",
+   "group": "placement",
+   "weight": 0.09212
+  },
+  {
+   "name": "Q to 48 (middlegame)",
+   "group": "placement",
+   "weight": -0.16017
+  },
+  {
+   "name": "Q to 48 (endgame)",
+   "group": "placement",
+   "weight": -0.14633
+  },
+  {
+   "name": "B to 54 (middlegame)",
+   "group": "placement",
+   "weight": -0.02438
+  },
+  {
+   "name": "B to 54 (endgame)",
+   "group": "placement",
+   "weight": -0.02129
+  },
+  {
+   "name": "Q to 54 (middlegame)",
+   "group": "placement",
+   "weight": -0.14025
+  },
+  {
+   "name": "Q to 54 (endgame)",
+   "group": "placement",
+   "weight": -0.78732
+  },
+  {
+   "name": "R to 56 (middlegame)",
+   "group": "placement",
+   "weight": 0.28416
+  },
+  {
+   "name": "R to 56 (endgame)",
+   "group": "placement",
+   "weight": -0.10772
+  },
+  {
+   "name": "Q to 56 (middlegame)",
+   "group": "placement",
+   "weight": 0.29737
+  },
+  {
+   "name": "Q to 56 (endgame)",
+   "group": "placement",
+   "weight": -0.34991
+  },
+  {
+   "name": "B to 63 (middlegame)",
+   "group": "placement",
+   "weight": 0.01705
+  },
+  {
+   "name": "B to 63 (endgame)",
+   "group": "placement",
+   "weight": -0.07925
+  },
+  {
+   "name": "Q to 63 (middlegame)",
+   "group": "placement",
+   "weight": 0.09952
+  },
+  {
+   "name": "Q to 63 (endgame)",
+   "group": "placement",
+   "weight": -0.0182
+  },
+  {
+   "name": "R to 0 (middlegame)",
+   "group": "placement",
+   "weight": -0.22009
+  },
+  {
+   "name": "R to 0 (endgame)",
+   "group": "placement",
+   "weight": -0.02589
+  },
+  {
+   "name": "R from 1 (middlegame)",
+   "group": "placement",
+   "weight": 0.01276
+  },
+  {
+   "name": "R from 1 (endgame)",
+   "group": "placement",
+   "weight": -0.26784
+  },
+  {
+   "name": "Q to 0 (middlegame)",
+   "group": "placement",
+   "weight": -0.23238
+  },
+  {
+   "name": "Q to 0 (endgame)",
+   "group": "placement",
+   "weight": -0.0176
+  },
+  {
+   "name": "Q from 1 (middlegame)",
+   "group": "placement",
+   "weight": 0.09463
+  },
+  {
+   "name": "Q from 1 (endgame)",
+   "group": "placement",
+   "weight": 0.30633
+  },
+  {
+   "name": "K to 0 (middlegame)",
+   "group": "placement",
+   "weight": -0.10256
+  },
+  {
+   "name": "K to 0 (endgame)",
+   "group": "placement",
+   "weight": -0.2748
+  },
+  {
+   "name": "K from 1 (middlegame)",
+   "group": "placement",
+   "weight": -0.09507
+  },
+  {
+   "name": "K from 1 (endgame)",
+   "group": "placement",
+   "weight": 0.14262
+  },
+  {
+   "name": "K to 2 (middlegame)",
+   "group": "placement",
+   "weight": 0.19078
+  },
+  {
+   "name": "K to 2 (endgame)",
+   "group": "placement",
+   "weight": -0.26791
+  },
+  {
+   "name": "discovered check",
+   "group": "attack",
+   "weight": 0.69097
+  },
+  {
+   "name": "discovered attack on rook or queen",
+   "group": "attack",
+   "weight": 0.68948
+  },
+  {
+   "name": "exposes own rook or queen to a slider",
+   "group": "safety",
+   "weight": -1.05372
+  },
+  {
+   "name": "P from 1 (middlegame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "P from 1 (endgame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "B to 8 (middlegame)",
+   "group": "placement",
+   "weight": 0.09634
+  },
+  {
+   "name": "B to 8 (endgame)",
+   "group": "placement",
+   "weight": 0.07535
+  },
+  {
+   "name": "B from 1 (middlegame)",
+   "group": "placement",
+   "weight": 0.07613
+  },
+  {
+   "name": "B from 1 (endgame)",
+   "group": "placement",
+   "weight": -0.05115
+  },
+  {
+   "name": "R to 9 (middlegame)",
+   "group": "placement",
+   "weight": -0.3327
+  },
+  {
+   "name": "R to 9 (endgame)",
+   "group": "placement",
+   "weight": 0.03588
+  },
+  {
+   "name": "P to 10 (middlegame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "P to 10 (endgame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "B to 10 (middlegame)",
+   "group": "placement",
+   "weight": 0.15617
+  },
+  {
+   "name": "B to 10 (endgame)",
+   "group": "placement",
+   "weight": 0.06655
+  },
+  {
+   "name": "Q to 10 (middlegame)",
+   "group": "placement",
+   "weight": 0.17664
+  },
+  {
+   "name": "Q to 10 (endgame)",
+   "group": "placement",
+   "weight": -0.20341
+  },
+  {
+   "name": "K to 10 (middlegame)",
+   "group": "placement",
+   "weight": -0.14197
+  },
+  {
+   "name": "K to 10 (endgame)",
+   "group": "placement",
+   "weight": 0.14597
+  },
+  {
+   "name": "N to 11 (middlegame)",
+   "group": "placement",
+   "weight": -0.07893
+  },
+  {
+   "name": "N to 11 (endgame)",
+   "group": "placement",
+   "weight": 0.17366
+  },
+  {
+   "name": "N from 1 (middlegame)",
+   "group": "placement",
+   "weight": 0.42151
+  },
+  {
+   "name": "N from 1 (endgame)",
+   "group": "placement",
+   "weight": 0.34435
+  },
+  {
+   "name": "N to 16 (middlegame)",
+   "group": "placement",
+   "weight": -0.50792
+  },
+  {
+   "name": "N to 16 (endgame)",
+   "group": "placement",
+   "weight": 0.1262
+  },
+  {
+   "name": "R to 17 (middlegame)",
+   "group": "placement",
+   "weight": -0.25788
+  },
+  {
+   "name": "R to 17 (endgame)",
+   "group": "placement",
+   "weight": 0.05284
+  },
+  {
+   "name": "Q to 17 (middlegame)",
+   "group": "placement",
+   "weight": 0.10045
+  },
+  {
+   "name": "Q to 17 (endgame)",
+   "group": "placement",
+   "weight": -0.06811
+  },
+  {
+   "name": "N to 18 (middlegame)",
+   "group": "placement",
+   "weight": 0.18916
+  },
+  {
+   "name": "N to 18 (endgame)",
+   "group": "placement",
+   "weight": -0.02473
+  },
+  {
+   "name": "B to 19 (middlegame)",
+   "group": "placement",
+   "weight": 0.01537
+  },
+  {
+   "name": "B to 19 (endgame)",
+   "group": "placement",
+   "weight": 0.08318
+  },
+  {
+   "name": "Q to 19 (middlegame)",
+   "group": "placement",
+   "weight": 0.04387
+  },
+  {
+   "name": "Q to 19 (endgame)",
+   "group": "placement",
+   "weight": -0.04778
+  },
+  {
+   "name": "R to 25 (middlegame)",
+   "group": "placement",
+   "weight": -0.27122
+  },
+  {
+   "name": "R to 25 (endgame)",
+   "group": "placement",
+   "weight": 0.05578
+  },
+  {
+   "name": "Q to 25 (middlegame)",
+   "group": "placement",
+   "weight": -0.07971
+  },
+  {
+   "name": "Q to 25 (endgame)",
+   "group": "placement",
+   "weight": -0.29852
+  },
+  {
+   "name": "B to 28 (middlegame)",
+   "group": "placement",
+   "weight": 0.21075
+  },
+  {
+   "name": "B to 28 (endgame)",
+   "group": "placement",
+   "weight": 0.06238
+  },
+  {
+   "name": "Q to 28 (middlegame)",
+   "group": "placement",
+   "weight": 0.22751
+  },
+  {
+   "name": "Q to 28 (endgame)",
+   "group": "placement",
+   "weight": -0.05152
+  },
+  {
+   "name": "R to 33 (middlegame)",
+   "group": "placement",
+   "weight": -0.19912
+  },
+  {
+   "name": "R to 33 (endgame)",
+   "group": "placement",
+   "weight": 0.0052
+  },
+  {
+   "name": "Q to 33 (middlegame)",
+   "group": "placement",
+   "weight": -0.21913
+  },
+  {
+   "name": "Q to 33 (endgame)",
+   "group": "placement",
+   "weight": -0.00594
+  },
+  {
+   "name": "B to 37 (middlegame)",
+   "group": "placement",
+   "weight": 0.23401
+  },
+  {
+   "name": "B to 37 (endgame)",
+   "group": "placement",
+   "weight": 0.00077
+  },
+  {
+   "name": "Q to 37 (middlegame)",
+   "group": "placement",
+   "weight": 0.08333
+  },
+  {
+   "name": "Q to 37 (endgame)",
+   "group": "placement",
+   "weight": 0.24111
+  },
+  {
+   "name": "R to 41 (middlegame)",
+   "group": "placement",
+   "weight": -0.19429
+  },
+  {
+   "name": "R to 41 (endgame)",
+   "group": "placement",
+   "weight": -0.10476
+  },
+  {
+   "name": "Q to 41 (middlegame)",
+   "group": "placement",
+   "weight": -0.22933
+  },
+  {
+   "name": "Q to 41 (endgame)",
+   "group": "placement",
+   "weight": 0.02338
+  },
+  {
+   "name": "B to 46 (middlegame)",
+   "group": "placement",
+   "weight": 0.13907
+  },
+  {
+   "name": "B to 46 (endgame)",
+   "group": "placement",
+   "weight": -0.0392
+  },
+  {
+   "name": "Q to 46 (middlegame)",
+   "group": "placement",
+   "weight": 0.49259
+  },
+  {
+   "name": "Q to 46 (endgame)",
+   "group": "placement",
+   "weight": -0.04547
+  },
+  {
+   "name": "R to 49 (middlegame)",
+   "group": "placement",
+   "weight": -0.02739
+  },
+  {
+   "name": "R to 49 (endgame)",
+   "group": "placement",
+   "weight": -0.06848
+  },
+  {
+   "name": "Q to 49 (middlegame)",
+   "group": "placement",
+   "weight": 0.43194
+  },
+  {
+   "name": "Q to 49 (endgame)",
+   "group": "placement",
+   "weight": -0.2182
+  },
+  {
+   "name": "B to 55 (middlegame)",
+   "group": "placement",
+   "weight": 0.05951
+  },
+  {
+   "name": "B to 55 (endgame)",
+   "group": "placement",
+   "weight": -0.11823
+  },
+  {
+   "name": "Q to 55 (middlegame)",
+   "group": "placement",
+   "weight": 0.28259
+  },
+  {
+   "name": "Q to 55 (endgame)",
+   "group": "placement",
+   "weight": -0.02711
+  },
+  {
+   "name": "R to 57 (middlegame)",
+   "group": "placement",
+   "weight": 0.14029
+  },
+  {
+   "name": "R to 57 (endgame)",
+   "group": "placement",
+   "weight": -0.00978
+  },
+  {
+   "name": "Q to 57 (middlegame)",
+   "group": "placement",
+   "weight": -0.01233
+  },
+  {
+   "name": "Q to 57 (endgame)",
+   "group": "placement",
+   "weight": -0.61183
+  },
+  {
+   "name": "R from 2 (middlegame)",
+   "group": "placement",
+   "weight": -0.31852
+  },
+  {
+   "name": "R from 2 (endgame)",
+   "group": "placement",
+   "weight": -0.02763
+  },
+  {
+   "name": "Q from 2 (middlegame)",
+   "group": "placement",
+   "weight": 0.07939
+  },
+  {
+   "name": "Q from 2 (endgame)",
+   "group": "placement",
+   "weight": 0.17034
+  },
+  {
+   "name": "K from 2 (middlegame)",
+   "group": "placement",
+   "weight": 0.01982
+  },
+  {
+   "name": "K from 2 (endgame)",
+   "group": "placement",
+   "weight": 0.3353
+  },
+  {
+   "name": "K to 3 (middlegame)",
+   "group": "placement",
+   "weight": -0.2291
+  },
+  {
+   "name": "K to 3 (endgame)",
+   "group": "placement",
+   "weight": -0.14638
+  },
+  {
+   "name": "N to 8 (middlegame)",
+   "group": "placement",
+   "weight": -0.32732
+  },
+  {
+   "name": "N to 8 (endgame)",
+   "group": "placement",
+   "weight": -0.09825
+  },
+  {
+   "name": "N from 2 (middlegame)",
+   "group": "placement",
+   "weight": 0.09765
+  },
+  {
+   "name": "N from 2 (endgame)",
+   "group": "placement",
+   "weight": 0.19704
+  },
+  {
+   "name": "P from 2 (middlegame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "P from 2 (endgame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "B from 2 (middlegame)",
+   "group": "placement",
+   "weight": 0.16372
+  },
+  {
+   "name": "B from 2 (endgame)",
+   "group": "placement",
+   "weight": 0.34783
+  },
+  {
+   "name": "R to 10 (middlegame)",
+   "group": "placement",
+   "weight": 0.03728
+  },
+  {
+   "name": "R to 10 (endgame)",
+   "group": "placement",
+   "weight": -0.10424
+  },
+  {
+   "name": "P to 11 (middlegame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "P to 11 (endgame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "B to 11 (middlegame)",
+   "group": "placement",
+   "weight": -0.0433
+  },
+  {
+   "name": "B to 11 (endgame)",
+   "group": "placement",
+   "weight": 0.13899
+  },
+  {
+   "name": "Q to 11 (middlegame)",
+   "group": "placement",
+   "weight": -0.05691
+  },
+  {
+   "name": "Q to 11 (endgame)",
+   "group": "placement",
+   "weight": 0.14895
+  },
+  {
+   "name": "K to 11 (middlegame)",
+   "group": "placement",
+   "weight": -0.73212
+  },
+  {
+   "name": "K to 11 (endgame)",
+   "group": "placement",
+   "weight": 0.25064
+  },
+  {
+   "name": "N to 12 (middlegame)",
+   "group": "placement",
+   "weight": 0.02059
+  },
+  {
+   "name": "N to 12 (endgame)",
+   "group": "placement",
+   "weight": 0.07939
+  },
+  {
+   "name": "B to 16 (middlegame)",
+   "group": "placement",
+   "weight": -0.02859
+  },
+  {
+   "name": "B to 16 (endgame)",
+   "group": "placement",
+   "weight": -0.16948
+  },
+  {
+   "name": "R to 18 (middlegame)",
+   "group": "placement",
+   "weight": -0.23118
+  },
+  {
+   "name": "R to 18 (endgame)",
+   "group": "placement",
+   "weight": 0.00391
+  },
+  {
+   "name": "N to 19 (middlegame)",
+   "group": "placement",
+   "weight": 0.11316
+  },
+  {
+   "name": "N to 19 (endgame)",
+   "group": "placement",
+   "weight": 0.09391
+  },
+  {
+   "name": "B to 20 (middlegame)",
+   "group": "placement",
+   "weight": 0.09247
+  },
+  {
+   "name": "B to 20 (endgame)",
+   "group": "placement",
+   "weight": 0.14044
+  },
+  {
+   "name": "Q to 20 (middlegame)",
+   "group": "placement",
+   "weight": 0.05961
+  },
+  {
+   "name": "Q to 20 (endgame)",
+   "group": "placement",
+   "weight": 0.05144
+  },
+  {
+   "name": "R to 26 (middlegame)",
+   "group": "placement",
+   "weight": -0.2997
+  },
+  {
+   "name": "R to 26 (endgame)",
+   "group": "placement",
+   "weight": 0.01084
+  },
+  {
+   "name": "Q to 26 (middlegame)",
+   "group": "placement",
+   "weight": 0.12115
+  },
+  {
+   "name": "Q to 26 (endgame)",
+   "group": "placement",
+   "weight": 0.02635
+  },
+  {
+   "name": "B to 29 (middlegame)",
+   "group": "placement",
+   "weight": 0.12649
+  },
+  {
+   "name": "B to 29 (endgame)",
+   "group": "placement",
+   "weight": 0.14108
+  },
+  {
+   "name": "Q to 29 (middlegame)",
+   "group": "placement",
+   "weight": 0.15255
+  },
+  {
+   "name": "Q to 29 (endgame)",
+   "group": "placement",
+   "weight": 0.05541
+  },
+  {
+   "name": "R to 34 (middlegame)",
+   "group": "placement",
+   "weight": -0.04266
+  },
+  {
+   "name": "R to 34 (endgame)",
+   "group": "placement",
+   "weight": -0.15434
+  },
+  {
+   "name": "Q to 34 (middlegame)",
+   "group": "placement",
+   "weight": -0.15752
+  },
+  {
+   "name": "Q to 34 (endgame)",
+   "group": "placement",
+   "weight": 0.07158
+  },
+  {
+   "name": "B to 38 (middlegame)",
+   "group": "placement",
+   "weight": 0.02412
+  },
+  {
+   "name": "B to 38 (endgame)",
+   "group": "placement",
+   "weight": 0.07841
+  },
+  {
+   "name": "Q to 38 (middlegame)",
+   "group": "placement",
+   "weight": 0.0851
+  },
+  {
+   "name": "Q to 38 (endgame)",
+   "group": "placement",
+   "weight": -0.03356
+  },
+  {
+   "name": "R to 42 (middlegame)",
+   "group": "placement",
+   "weight": -0.13055
+  },
+  {
+   "name": "R to 42 (endgame)",
+   "group": "placement",
+   "weight": -0.23955
+  },
+  {
+   "name": "Q to 42 (middlegame)",
+   "group": "placement",
+   "weight": 0.23798
+  },
+  {
+   "name": "Q to 42 (endgame)",
+   "group": "placement",
+   "weight": -0.03629
+  },
+  {
+   "name": "B to 47 (middlegame)",
+   "group": "placement",
+   "weight": -0.16982
+  },
+  {
+   "name": "B to 47 (endgame)",
+   "group": "placement",
+   "weight": 0.16195
+  },
+  {
+   "name": "Q to 47 (middlegame)",
+   "group": "placement",
+   "weight": 0.50448
+  },
+  {
+   "name": "Q to 47 (endgame)",
+   "group": "placement",
+   "weight": -0.04079
+  },
+  {
+   "name": "R to 50 (middlegame)",
+   "group": "placement",
+   "weight": 0.45832
+  },
+  {
+   "name": "R to 50 (endgame)",
+   "group": "placement",
+   "weight": -0.09826
+  },
+  {
+   "name": "Q to 50 (middlegame)",
+   "group": "placement",
+   "weight": -0.00621
+  },
+  {
+   "name": "Q to 50 (endgame)",
+   "group": "placement",
+   "weight": 0.10465
+  },
+  {
+   "name": "R to 58 (middlegame)",
+   "group": "placement",
+   "weight": 0.18773
+  },
+  {
+   "name": "R to 58 (endgame)",
+   "group": "placement",
+   "weight": -0.20614
+  },
+  {
+   "name": "Q to 58 (middlegame)",
+   "group": "placement",
+   "weight": -0.14543
+  },
+  {
+   "name": "Q to 58 (endgame)",
+   "group": "placement",
+   "weight": 0.05205
+  },
+  {
+   "name": "R from 3 (middlegame)",
+   "group": "placement",
+   "weight": -0.25788
+  },
+  {
+   "name": "R from 3 (endgame)",
+   "group": "placement",
+   "weight": -0.13058
+  },
+  {
+   "name": "Q from 3 (middlegame)",
+   "group": "placement",
+   "weight": -0.1509
+  },
+  {
+   "name": "Q from 3 (endgame)",
+   "group": "placement",
+   "weight": 0.52863
+  },
+  {
+   "name": "K from 3 (middlegame)",
+   "group": "placement",
+   "weight": 0.05618
+  },
+  {
+   "name": "K from 3 (endgame)",
+   "group": "placement",
+   "weight": 0.3048
+  },
+  {
+   "name": "K to 4 (middlegame)",
+   "group": "placement",
+   "weight": 0.08789
+  },
+  {
+   "name": "K to 4 (endgame)",
+   "group": "placement",
+   "weight": -0.20002
+  },
+  {
+   "name": "N to 9 (middlegame)",
+   "group": "placement",
+   "weight": -0.15665
+  },
+  {
+   "name": "N to 9 (endgame)",
+   "group": "placement",
+   "weight": -0.11909
+  },
+  {
+   "name": "N from 3 (middlegame)",
+   "group": "placement",
+   "weight": 0.23523
+  },
+  {
+   "name": "N from 3 (endgame)",
+   "group": "placement",
+   "weight": -0.07249
+  },
+  {
+   "name": "P from 3 (middlegame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "P from 3 (endgame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "B from 3 (middlegame)",
+   "group": "placement",
+   "weight": 0.05048
+  },
+  {
+   "name": "B from 3 (endgame)",
+   "group": "placement",
+   "weight": -0.01876
+  },
+  {
+   "name": "R to 11 (middlegame)",
+   "group": "placement",
+   "weight": -0.13273
+  },
+  {
+   "name": "R to 11 (endgame)",
+   "group": "placement",
+   "weight": -0.00372
+  },
+  {
+   "name": "P to 12 (middlegame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "P to 12 (endgame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "B to 12 (middlegame)",
+   "group": "placement",
+   "weight": 0.17603
+  },
+  {
+   "name": "B to 12 (endgame)",
+   "group": "placement",
+   "weight": -0.12669
+  },
+  {
+   "name": "Q to 12 (middlegame)",
+   "group": "placement",
+   "weight": 0.2287
+  },
+  {
+   "name": "Q to 12 (endgame)",
+   "group": "placement",
+   "weight": -0.06384
+  },
+  {
+   "name": "K to 12 (middlegame)",
+   "group": "placement",
+   "weight": -0.55806
+  },
+  {
+   "name": "K to 12 (endgame)",
+   "group": "placement",
+   "weight": 0.22875
+  },
+  {
+   "name": "N to 13 (middlegame)",
+   "group": "placement",
+   "weight": 0.20523
+  },
+  {
+   "name": "N to 13 (endgame)",
+   "group": "placement",
+   "weight": 0.02463
+  },
+  {
+   "name": "B to 17 (middlegame)",
+   "group": "placement",
+   "weight": 0.30571
+  },
+  {
+   "name": "B to 17 (endgame)",
+   "group": "placement",
+   "weight": 0.05645
+  },
+  {
+   "name": "R to 19 (middlegame)",
+   "group": "placement",
+   "weight": 0.15022
+  },
+  {
+   "name": "R to 19 (endgame)",
+   "group": "placement",
+   "weight": -0.17345
+  },
+  {
+   "name": "N to 20 (middlegame)",
+   "group": "placement",
+   "weight": 0.26512
+  },
+  {
+   "name": "N to 20 (endgame)",
+   "group": "placement",
+   "weight": 0.06327
+  },
+  {
+   "name": "B to 21 (middlegame)",
+   "group": "placement",
+   "weight": 0.19131
+  },
+  {
+   "name": "B to 21 (endgame)",
+   "group": "placement",
+   "weight": -0.0026
+  },
+  {
+   "name": "Q to 21 (middlegame)",
+   "group": "placement",
+   "weight": 0.08411
+  },
+  {
+   "name": "Q to 21 (endgame)",
+   "group": "placement",
+   "weight": 0.30348
+  },
+  {
+   "name": "B to 24 (middlegame)",
+   "group": "placement",
+   "weight": 0.07144
+  },
+  {
+   "name": "B to 24 (endgame)",
+   "group": "placement",
+   "weight": -0.07818
+  },
+  {
+   "name": "R to 27 (middlegame)",
+   "group": "placement",
+   "weight": -0.05196
+  },
+  {
+   "name": "R to 27 (endgame)",
+   "group": "placement",
+   "weight": -0.05236
+  },
+  {
+   "name": "B to 30 (middlegame)",
+   "group": "placement",
+   "weight": -0.10598
+  },
+  {
+   "name": "B to 30 (endgame)",
+   "group": "placement",
+   "weight": -0.095
+  },
+  {
+   "name": "Q to 30 (middlegame)",
+   "group": "placement",
+   "weight": -0.16309
+  },
+  {
+   "name": "Q to 30 (endgame)",
+   "group": "placement",
+   "weight": 0.26019
+  },
+  {
+   "name": "R to 35 (middlegame)",
+   "group": "placement",
+   "weight": 0.07833
+  },
+  {
+   "name": "R to 35 (endgame)",
+   "group": "placement",
+   "weight": -0.20937
+  },
+  {
+   "name": "Q to 35 (middlegame)",
+   "group": "placement",
+   "weight": 0.19281
+  },
+  {
+   "name": "Q to 35 (endgame)",
+   "group": "placement",
+   "weight": 0.01088
+  },
+  {
+   "name": "B to 39 (middlegame)",
+   "group": "placement",
+   "weight": -0.09429
+  },
+  {
+   "name": "B to 39 (endgame)",
+   "group": "placement",
+   "weight": 0.04098
+  },
+  {
+   "name": "Q to 39 (middlegame)",
+   "group": "placement",
+   "weight": 0.10505
+  },
+  {
+   "name": "Q to 39 (endgame)",
+   "group": "placement",
+   "weight": -0.07707
+  },
+  {
+   "name": "R to 43 (middlegame)",
+   "group": "placement",
+   "weight": 0.06964
+  },
+  {
+   "name": "R to 43 (endgame)",
+   "group": "placement",
+   "weight": -0.13662
+  },
+  {
+   "name": "Q to 43 (middlegame)",
+   "group": "placement",
+   "weight": 0.14789
+  },
+  {
+   "name": "Q to 43 (endgame)",
+   "group": "placement",
+   "weight": -0.02802
+  },
+  {
+   "name": "R to 51 (middlegame)",
+   "group": "placement",
+   "weight": -0.07678
+  },
+  {
+   "name": "R to 51 (endgame)",
+   "group": "placement",
+   "weight": -0.07979
+  },
+  {
+   "name": "Q to 51 (middlegame)",
+   "group": "placement",
+   "weight": -0.23103
+  },
+  {
+   "name": "Q to 51 (endgame)",
+   "group": "placement",
+   "weight": 0.04723
+  },
+  {
+   "name": "R to 59 (middlegame)",
+   "group": "placement",
+   "weight": 0.334
+  },
+  {
+   "name": "R to 59 (endgame)",
+   "group": "placement",
+   "weight": -0.18361
+  },
+  {
+   "name": "Q to 59 (middlegame)",
+   "group": "placement",
+   "weight": -0.0802
+  },
+  {
+   "name": "Q to 59 (endgame)",
+   "group": "placement",
+   "weight": 0.21723
+  },
+  {
+   "name": "R from 4 (middlegame)",
+   "group": "placement",
+   "weight": -0.29899
+  },
+  {
+   "name": "R from 4 (endgame)",
+   "group": "placement",
+   "weight": -0.07961
+  },
+  {
+   "name": "Q from 4 (middlegame)",
+   "group": "placement",
+   "weight": 0.14517
+  },
+  {
+   "name": "Q from 4 (endgame)",
+   "group": "placement",
+   "weight": -0.0267
+  },
+  {
+   "name": "K from 4 (middlegame)",
+   "group": "placement",
+   "weight": -0.46167
+  },
+  {
+   "name": "K from 4 (endgame)",
+   "group": "placement",
+   "weight": 0.65426
+  },
+  {
+   "name": "castle long",
+   "group": "king",
+   "weight": 0.88243
+  },
+  {
+   "name": "K to 5 (middlegame)",
+   "group": "placement",
+   "weight": -0.09845
+  },
+  {
+   "name": "K to 5 (endgame)",
+   "group": "placement",
+   "weight": -0.09401
+  },
+  {
+   "name": "K to 6 (middlegame)",
+   "group": "placement",
+   "weight": 0.50828
+  },
+  {
+   "name": "K to 6 (endgame)",
+   "group": "placement",
+   "weight": -0.31669
+  },
+  {
+   "name": "castle short",
+   "group": "king",
+   "weight": 0.84023
+  },
+  {
+   "name": "N from 4 (middlegame)",
+   "group": "placement",
+   "weight": 0.07841
+  },
+  {
+   "name": "N from 4 (endgame)",
+   "group": "placement",
+   "weight": -0.18598
+  },
+  {
+   "name": "P from 4 (middlegame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "P from 4 (endgame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "B from 4 (middlegame)",
+   "group": "placement",
+   "weight": 0.18684
+  },
+  {
+   "name": "B from 4 (endgame)",
+   "group": "placement",
+   "weight": 0.05902
+  },
+  {
+   "name": "R to 12 (middlegame)",
+   "group": "placement",
+   "weight": -0.05401
+  },
+  {
+   "name": "R to 12 (endgame)",
+   "group": "placement",
+   "weight": -0.03479
+  },
+  {
+   "name": "P to 13 (middlegame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "P to 13 (endgame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "B to 13 (middlegame)",
+   "group": "placement",
+   "weight": 0.08895
+  },
+  {
+   "name": "B to 13 (endgame)",
+   "group": "placement",
+   "weight": -0.05851
+  },
+  {
+   "name": "Q to 13 (middlegame)",
+   "group": "placement",
+   "weight": 0.09894
+  },
+  {
+   "name": "Q to 13 (endgame)",
+   "group": "placement",
+   "weight": 0.02292
+  },
+  {
+   "name": "K to 13 (middlegame)",
+   "group": "placement",
+   "weight": 0.13833
+  },
+  {
+   "name": "K to 13 (endgame)",
+   "group": "placement",
+   "weight": 0.07789
+  },
+  {
+   "name": "N to 14 (middlegame)",
+   "group": "placement",
+   "weight": -0.00484
+  },
+  {
+   "name": "N to 14 (endgame)",
+   "group": "placement",
+   "weight": -0.05736
+  },
+  {
+   "name": "R to 20 (middlegame)",
+   "group": "placement",
+   "weight": 0.00153
+  },
+  {
+   "name": "R to 20 (endgame)",
+   "group": "placement",
+   "weight": -0.03121
+  },
+  {
+   "name": "N to 21 (middlegame)",
+   "group": "placement",
+   "weight": 0.36194
+  },
+  {
+   "name": "N to 21 (endgame)",
+   "group": "placement",
+   "weight": 0.05075
+  },
+  {
+   "name": "B to 22 (middlegame)",
+   "group": "placement",
+   "weight": 0.27543
+  },
+  {
+   "name": "B to 22 (endgame)",
+   "group": "placement",
+   "weight": -0.00673
+  },
+  {
+   "name": "Q to 22 (middlegame)",
+   "group": "placement",
+   "weight": 0.29211
+  },
+  {
+   "name": "Q to 22 (endgame)",
+   "group": "placement",
+   "weight": 0.06403
+  },
+  {
+   "name": "B to 25 (middlegame)",
+   "group": "placement",
+   "weight": 0.10442
+  },
+  {
+   "name": "B to 25 (endgame)",
+   "group": "placement",
+   "weight": 0.09927
+  },
+  {
+   "name": "R to 28 (middlegame)",
+   "group": "placement",
+   "weight": 0.07545
+  },
+  {
+   "name": "R to 28 (endgame)",
+   "group": "placement",
+   "weight": -0.19159
+  },
+  {
+   "name": "B to 31 (middlegame)",
+   "group": "placement",
+   "weight": 0.16099
+  },
+  {
+   "name": "B to 31 (endgame)",
+   "group": "placement",
+   "weight": -0.0636
+  },
+  {
+   "name": "Q to 31 (middlegame)",
+   "group": "placement",
+   "weight": 0.1214
+  },
+  {
+   "name": "Q to 31 (endgame)",
+   "group": "placement",
+   "weight": 0.12186
+  },
+  {
+   "name": "B to 32 (middlegame)",
+   "group": "placement",
+   "weight": -0.24633
+  },
+  {
+   "name": "B to 32 (endgame)",
+   "group": "placement",
+   "weight": -0.12529
+  },
+  {
+   "name": "R to 36 (middlegame)",
+   "group": "placement",
+   "weight": 0.1025
+  },
+  {
+   "name": "R to 36 (endgame)",
+   "group": "placement",
+   "weight": -0.07513
+  },
+  {
+   "name": "R to 44 (middlegame)",
+   "group": "placement",
+   "weight": 0.0878
+  },
+  {
+   "name": "R to 44 (endgame)",
+   "group": "placement",
+   "weight": -0.06705
+  },
+  {
+   "name": "Q to 44 (middlegame)",
+   "group": "placement",
+   "weight": 0.09291
+  },
+  {
+   "name": "Q to 44 (endgame)",
+   "group": "placement",
+   "weight": -0.03845
+  },
+  {
+   "name": "R to 52 (middlegame)",
+   "group": "placement",
+   "weight": 0.07184
+  },
+  {
+   "name": "R to 52 (endgame)",
+   "group": "placement",
+   "weight": -0.06385
+  },
+  {
+   "name": "Q to 52 (middlegame)",
+   "group": "placement",
+   "weight": -0.01796
+  },
+  {
+   "name": "Q to 52 (endgame)",
+   "group": "placement",
+   "weight": -0.008
+  },
+  {
+   "name": "R to 60 (middlegame)",
+   "group": "placement",
+   "weight": 0.24007
+  },
+  {
+   "name": "R to 60 (endgame)",
+   "group": "placement",
+   "weight": -0.22546
+  },
+  {
+   "name": "Q to 60 (middlegame)",
+   "group": "placement",
+   "weight": 0.14595
+  },
+  {
+   "name": "Q to 60 (endgame)",
+   "group": "placement",
+   "weight": 0.12301
+  },
+  {
+   "name": "R from 5 (middlegame)",
+   "group": "placement",
+   "weight": 0.00715
+  },
+  {
+   "name": "R from 5 (endgame)",
+   "group": "placement",
+   "weight": -0.0773
+  },
+  {
+   "name": "Q from 5 (middlegame)",
+   "group": "placement",
+   "weight": 0.01628
+  },
+  {
+   "name": "Q from 5 (endgame)",
+   "group": "placement",
+   "weight": 0.17168
+  },
+  {
+   "name": "K from 5 (middlegame)",
+   "group": "placement",
+   "weight": -0.21635
+  },
+  {
+   "name": "K from 5 (endgame)",
+   "group": "placement",
+   "weight": 0.37632
+  },
+  {
+   "name": "N from 5 (middlegame)",
+   "group": "placement",
+   "weight": 0.00936
+  },
+  {
+   "name": "N from 5 (endgame)",
+   "group": "placement",
+   "weight": 0.09442
+  },
+  {
+   "name": "P from 5 (middlegame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "P from 5 (endgame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "B from 5 (middlegame)",
+   "group": "placement",
+   "weight": 0.31679
+  },
+  {
+   "name": "B from 5 (endgame)",
+   "group": "placement",
+   "weight": 0.05981
+  },
+  {
+   "name": "R to 13 (middlegame)",
+   "group": "placement",
+   "weight": -0.12879
+  },
+  {
+   "name": "R to 13 (endgame)",
+   "group": "placement",
+   "weight": -0.05311
+  },
+  {
+   "name": "P to 14 (middlegame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "P to 14 (endgame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "B to 14 (middlegame)",
+   "group": "placement",
+   "weight": 0.40111
+  },
+  {
+   "name": "B to 14 (endgame)",
+   "group": "placement",
+   "weight": -0.18194
+  },
+  {
+   "name": "Q to 14 (middlegame)",
+   "group": "placement",
+   "weight": 0.08478
+  },
+  {
+   "name": "Q to 14 (endgame)",
+   "group": "placement",
+   "weight": -0.16797
+  },
+  {
+   "name": "K to 14 (middlegame)",
+   "group": "placement",
+   "weight": 0.45827
+  },
+  {
+   "name": "K to 14 (endgame)",
+   "group": "placement",
+   "weight": -0.06395
+  },
+  {
+   "name": "N to 15 (middlegame)",
+   "group": "placement",
+   "weight": -0.38061
+  },
+  {
+   "name": "N to 15 (endgame)",
+   "group": "placement",
+   "weight": 0.02273
+  },
+  {
+   "name": "R to 21 (middlegame)",
+   "group": "placement",
+   "weight": -0.15282
+  },
+  {
+   "name": "R to 21 (endgame)",
+   "group": "placement",
+   "weight": -0.0527
+  },
+  {
+   "name": "N to 22 (middlegame)",
+   "group": "placement",
+   "weight": 0.26422
+  },
+  {
+   "name": "N to 22 (endgame)",
+   "group": "placement",
+   "weight": 0.02925
+  },
+  {
+   "name": "B to 23 (middlegame)",
+   "group": "placement",
+   "weight": -0.15982
+  },
+  {
+   "name": "B to 23 (endgame)",
+   "group": "placement",
+   "weight": -0.01238
+  },
+  {
+   "name": "Q to 23 (middlegame)",
+   "group": "placement",
+   "weight": -0.04113
+  },
+  {
+   "name": "Q to 23 (endgame)",
+   "group": "placement",
+   "weight": -0.08035
+  },
+  {
+   "name": "B to 26 (middlegame)",
+   "group": "placement",
+   "weight": 0.10475
+  },
+  {
+   "name": "B to 26 (endgame)",
+   "group": "placement",
+   "weight": 0.03793
+  },
+  {
+   "name": "R to 29 (middlegame)",
+   "group": "placement",
+   "weight": -0.03079
+  },
+  {
+   "name": "R to 29 (endgame)",
+   "group": "placement",
+   "weight": -0.03186
+  },
+  {
+   "name": "B to 33 (middlegame)",
+   "group": "placement",
+   "weight": 0.02937
+  },
+  {
+   "name": "B to 33 (endgame)",
+   "group": "placement",
+   "weight": 0.02105
+  },
+  {
+   "name": "R to 37 (middlegame)",
+   "group": "placement",
+   "weight": -0.06652
+  },
+  {
+   "name": "R to 37 (endgame)",
+   "group": "placement",
+   "weight": 0.00389
+  },
+  {
+   "name": "B to 40 (middlegame)",
+   "group": "placement",
+   "weight": -0.53873
+  },
+  {
+   "name": "B to 40 (endgame)",
+   "group": "placement",
+   "weight": 0.0406
+  },
+  {
+   "name": "R to 45 (middlegame)",
+   "group": "placement",
+   "weight": 0.4324
+  },
+  {
+   "name": "R to 45 (endgame)",
+   "group": "placement",
+   "weight": 0.01399
+  },
+  {
+   "name": "R to 53 (middlegame)",
+   "group": "placement",
+   "weight": 0.12136
+  },
+  {
+   "name": "R to 53 (endgame)",
+   "group": "placement",
+   "weight": 0.04893
+  },
+  {
+   "name": "Q to 53 (middlegame)",
+   "group": "placement",
+   "weight": -0.24898
+  },
+  {
+   "name": "Q to 53 (endgame)",
+   "group": "placement",
+   "weight": 0.17111
+  },
+  {
+   "name": "R to 61 (middlegame)",
+   "group": "placement",
+   "weight": -0.15106
+  },
+  {
+   "name": "R to 61 (endgame)",
+   "group": "placement",
+   "weight": -0.15057
+  },
+  {
+   "name": "Q to 61 (middlegame)",
+   "group": "placement",
+   "weight": -0.50347
+  },
+  {
+   "name": "Q to 61 (endgame)",
+   "group": "placement",
+   "weight": 0.29126
+  },
+  {
+   "name": "R from 6 (middlegame)",
+   "group": "placement",
+   "weight": -0.06858
+  },
+  {
+   "name": "R from 6 (endgame)",
+   "group": "placement",
+   "weight": 0.00862
+  },
+  {
+   "name": "Q from 6 (middlegame)",
+   "group": "placement",
+   "weight": -0.03931
+  },
+  {
+   "name": "Q from 6 (endgame)",
+   "group": "placement",
+   "weight": -0.04617
+  },
+  {
+   "name": "K from 6 (middlegame)",
+   "group": "placement",
+   "weight": -0.52008
+  },
+  {
+   "name": "K from 6 (endgame)",
+   "group": "placement",
+   "weight": 0.28702
+  },
+  {
+   "name": "K to 7 (middlegame)",
+   "group": "placement",
+   "weight": 0.13387
+  },
+  {
+   "name": "K to 7 (endgame)",
+   "group": "placement",
+   "weight": -0.33796
+  },
+  {
+   "name": "N from 6 (middlegame)",
+   "group": "placement",
+   "weight": 0.40355
+  },
+  {
+   "name": "N from 6 (endgame)",
+   "group": "placement",
+   "weight": 0.21844
+  },
+  {
+   "name": "P from 6 (middlegame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "P from 6 (endgame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "B from 6 (middlegame)",
+   "group": "placement",
+   "weight": -0.15789
+  },
+  {
+   "name": "B from 6 (endgame)",
+   "group": "placement",
+   "weight": 0.13124
+  },
+  {
+   "name": "R to 14 (middlegame)",
+   "group": "placement",
+   "weight": -0.09788
+  },
+  {
+   "name": "R to 14 (endgame)",
+   "group": "placement",
+   "weight": -0.0903
+  },
+  {
+   "name": "P to 15 (middlegame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "P to 15 (endgame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "B to 15 (middlegame)",
+   "group": "placement",
+   "weight": -0.02819
+  },
+  {
+   "name": "B to 15 (endgame)",
+   "group": "placement",
+   "weight": 0.00692
+  },
+  {
+   "name": "Q to 15 (middlegame)",
+   "group": "placement",
+   "weight": -0.16354
+  },
+  {
+   "name": "Q to 15 (endgame)",
+   "group": "placement",
+   "weight": -0.10793
+  },
+  {
+   "name": "K to 15 (middlegame)",
+   "group": "placement",
+   "weight": 0.07459
+  },
+  {
+   "name": "K to 15 (endgame)",
+   "group": "placement",
+   "weight": -0.10565
+  },
+  {
+   "name": "R to 22 (middlegame)",
+   "group": "placement",
+   "weight": 0.01946
+  },
+  {
+   "name": "R to 22 (endgame)",
+   "group": "placement",
+   "weight": -0.06691
+  },
+  {
+   "name": "N to 23 (middlegame)",
+   "group": "placement",
+   "weight": -0.494
+  },
+  {
+   "name": "N to 23 (endgame)",
+   "group": "placement",
+   "weight": 0.22057
+  },
+  {
+   "name": "R to 30 (middlegame)",
+   "group": "placement",
+   "weight": -0.03157
+  },
+  {
+   "name": "R to 30 (endgame)",
+   "group": "placement",
+   "weight": -0.13535
+  },
+  {
+   "name": "B to 34 (middlegame)",
+   "group": "placement",
+   "weight": 0.05006
+  },
+  {
+   "name": "B to 34 (endgame)",
+   "group": "placement",
+   "weight": -0.06746
+  },
+  {
+   "name": "R to 38 (middlegame)",
+   "group": "placement",
+   "weight": 0.02559
+  },
+  {
+   "name": "R to 38 (endgame)",
+   "group": "placement",
+   "weight": -0.07514
+  },
+  {
+   "name": "B to 41 (middlegame)",
+   "group": "placement",
+   "weight": -0.14679
+  },
+  {
+   "name": "B to 41 (endgame)",
+   "group": "placement",
+   "weight": 0.15278
+  },
+  {
+   "name": "R to 46 (middlegame)",
+   "group": "placement",
+   "weight": 0.07751
+  },
+  {
+   "name": "R to 46 (endgame)",
+   "group": "placement",
+   "weight": -0.20255
+  },
+  {
+   "name": "B to 48 (middlegame)",
+   "group": "placement",
+   "weight": -0.15885
+  },
+  {
+   "name": "B to 48 (endgame)",
+   "group": "placement",
+   "weight": -0.09672
+  },
+  {
+   "name": "R to 54 (middlegame)",
+   "group": "placement",
+   "weight": 0.05678
+  },
+  {
+   "name": "R to 54 (endgame)",
+   "group": "placement",
+   "weight": 0.12549
+  },
+  {
+   "name": "R to 62 (middlegame)",
+   "group": "placement",
+   "weight": 0.11856
+  },
+  {
+   "name": "R to 62 (endgame)",
+   "group": "placement",
+   "weight": -0.03139
+  },
+  {
+   "name": "Q to 62 (middlegame)",
+   "group": "placement",
+   "weight": 0.07421
+  },
+  {
+   "name": "Q to 62 (endgame)",
+   "group": "placement",
+   "weight": -0.16185
+  },
+  {
+   "name": "R from 7 (middlegame)",
+   "group": "placement",
+   "weight": -0.32141
+  },
+  {
+   "name": "R from 7 (endgame)",
+   "group": "placement",
+   "weight": 0.39995
+  },
+  {
+   "name": "Q from 7 (middlegame)",
+   "group": "placement",
+   "weight": -0.18811
+  },
+  {
+   "name": "Q from 7 (endgame)",
+   "group": "placement",
+   "weight": -0.13039
+  },
+  {
+   "name": "K from 7 (middlegame)",
+   "group": "placement",
+   "weight": -0.56228
+  },
+  {
+   "name": "K from 7 (endgame)",
+   "group": "placement",
+   "weight": 0.50272
+  },
+  {
+   "name": "N from 7 (middlegame)",
+   "group": "placement",
+   "weight": 0.05897
+  },
+  {
+   "name": "N from 7 (endgame)",
+   "group": "placement",
+   "weight": 0.15636
+  },
+  {
+   "name": "P from 7 (middlegame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "P from 7 (endgame)",
+   "group": "placement",
+   "weight": 0
+  },
+  {
+   "name": "B from 7 (middlegame)",
+   "group": "placement",
+   "weight": -0.00886
+  },
+  {
+   "name": "B from 7 (endgame)",
+   "group": "placement",
+   "weight": -0.05493
+  },
+  {
+   "name": "R to 15 (middlegame)",
+   "group": "placement",
+   "weight": -0.48222
+  },
+  {
+   "name": "R to 15 (endgame)",
+   "group": "placement",
+   "weight": -0.01944
+  },
+  {
+   "name": "R to 23 (middlegame)",
+   "group": "placement",
+   "weight": -0.06563
+  },
+  {
+   "name": "R to 23 (endgame)",
+   "group": "placement",
+   "weight": -0.17838
+  },
+  {
+   "name": "R to 31 (middlegame)",
+   "group": "placement",
+   "weight": -0.19201
+  },
+  {
+   "name": "R to 31 (endgame)",
+   "group": "placement",
+   "weight": -0.03922
+  },
+  {
+   "name": "B to 35 (middlegame)",
+   "group": "placement",
+   "weight": 0.20312
+  },
+  {
+   "name": "B to 35 (endgame)",
+   "group": "placement",
+   "weight": -0.04351
+  },
+  {
+   "name": "R to 39 (middlegame)",
+   "group": "placement",
+   "weight": -0.1505
+  },
+  {
+   "name": "R to 39 (endgame)",
+   "group": "placement",
+   "weight": -0.0666
+  },
+  {
+   "name": "B to 42 (middlegame)",
+   "group": "placement",
+   "weight": 0.20371
+  },
+  {
+   "name": "B to 42 (endgame)",
+   "group": "placement",
+   "weight": -0.02363
+  },
+  {
+   "name": "R to 47 (middlegame)",
+   "group": "placement",
+   "weight": 0.1655
+  },
+  {
+   "name": "R to 47 (endgame)",
+   "group": "placement",
+   "weight": -0.07723
+  },
+  {
+   "name": "B to 49 (middlegame)",
+   "group": "placement",
+   "weight": -0.03384
+  },
+  {
+   "name": "B to 49 (endgame)",
+   "group": "placement",
+   "weight": -0.01385
+  },
+  {
+   "name": "R to 55 (middlegame)",
+   "group": "placement",
+   "weight": 0.17214
+  },
+  {
+   "name": "R to 55 (endgame)",
+   "group": "placement",
+   "weight": -0.1208
+  },
+  {
+   "name": "B to 56 (middlegame)",
+   "group": "placement",
+   "weight": -0.01406
+  },
+  {
+   "name": "B to 56 (endgame)",
+   "group": "placement",
+   "weight": -0.18709
+  },
+  {
+   "name": "R to 63 (middlegame)",
+   "group": "placement",
+   "weight": 0.19877
+  },
+  {
+   "name": "R to 63 (endgame)",
+   "group": "placement",
+   "weight": -0.1887
+  },
+  {
+   "name": "R from 8 (middlegame)",
+   "group": "placement",
+   "weight": 0.24224
+  },
+  {
+   "name": "R from 8 (endgame)",
+   "group": "placement",
+   "weight": -0.08965
+  },
+  {
+   "name": "Q from 8 (middlegame)",
+   "group": "placement",
+   "weight": 0.05025
+  },
+  {
+   "name": "Q from 8 (endgame)",
+   "group": "placement",
+   "weight": 0.05526
+  },
+  {
+   "name": "K from 8 (middlegame)",
+   "group": "placement",
+   "weight": -0.186
+  },
+  {
+   "name": "K from 8 (endgame)",
+   "group": "placement",
+   "weight": 0.22928
+  },
+  {
+   "name": "B to 1 (middlegame)",
+   "group": "placement",
+   "weight": 0.00898
+  },
+  {
+   "name": "B to 1 (endgame)",
+   "group": "placement",
+   "weight": -0.00694
+  },
+  {
+   "name": "B from 8 (middlegame)",
+   "group": "placement",
+   "weight": -0.10581
+  },
+  {
+   "name": "B from 8 (endgame)",
+   "group": "placement",
+   "weight": 0.09282
+  },
+  {
+   "name": "N to 2 (middlegame)",
+   "group": "placement",
+   "weight": -0.41772
+  },
+  {
+   "name": "N to 2 (endgame)",
+   "group": "placement",
+   "weight": 0.03804
+  },
+  {
+   "name": "N from 8 (middlegame)",
+   "group": "placement",
+   "weight": 0.32743
+  },
+  {
+   "name": "N from 8 (endgame)",
+   "group": "placement",
+   "weight": 0.25448
+  },
+  {
+   "name": "P to 16 (middlegame)",
+   "group": "placement",
+   "weight": -0.22423
+  },
+  {
+   "name": "P to 16 (endgame)",
+   "group": "placement",
+   "weight": -0.09817
+  },
+  {
+   "name": "P from 8 (middlegame)",
+   "group": "placement",
+   "weight": 0.32977
+  },
+  {
+   "name": "P from 8 (endgame)",
+   "group": "placement",
+   "weight": -0.13847
+  },
+  {
+   "name": "passed pawn to rank 3",
+   "group": "pawns",
+   "weight": 0.08709
+  },
+  {
+   "name": "passed pawn to rank 3 (endgame)",
+   "group": "pawns",
+   "weight": -0.0037
+  },
+  {
+   "name": "king shelter pawn moves from rank 2",
+   "group": "king",
+   "weight": -0.10367
+  },
+  {
+   "name": "K to 16 (middlegame)",
+   "group": "placement",
+   "weight": -0.16778
+  },
+  {
+   "name": "K to 16 (endgame)",
+   "group": "placement",
+   "weight": -0.15132
+  },
+  {
+   "name": "P to 17 (middlegame)",
+   "group": "placement",
+   "weight": -0.23681
+  },
+  {
+   "name": "P to 17 (endgame)",
+   "group": "placement",
+   "weight": -0.0735
+  },
+  {
+   "name": "K to 17 (middlegame)",
+   "group": "placement",
+   "weight": -0.06677
+  },
+  {
+   "name": "K to 17 (endgame)",
+   "group": "placement",
+   "weight": 0.11094
+  },
+  {
+   "name": "P to 24 (middlegame)",
+   "group": "placement",
+   "weight": -0.36906
+  },
+  {
+   "name": "P to 24 (endgame)",
+   "group": "placement",
+   "weight": 0.16043
+  },
+  {
+   "name": "passed pawn to rank 4",
+   "group": "pawns",
+   "weight": 0.04368
+  },
+  {
+   "name": "passed pawn to rank 4 (endgame)",
+   "group": "pawns",
+   "weight": 0.1659
+  },
+  {
+   "name": "N to 25 (middlegame)",
+   "group": "placement",
+   "weight": 0.00379
+  },
+  {
+   "name": "N to 25 (endgame)",
+   "group": "placement",
+   "weight": 0.11266
+  },
+  {
+   "name": "B to 44 (middlegame)",
+   "group": "placement",
+   "weight": 0.03084
+  },
+  {
+   "name": "B to 44 (endgame)",
+   "group": "placement",
+   "weight": 0.05699
+  },
+  {
+   "name": "B to 53 (middlegame)",
+   "group": "placement",
+   "weight": 0.01892
+  },
+  {
+   "name": "B to 53 (endgame)",
+   "group": "placement",
+   "weight": 0.0229
+  },
+  {
+   "name": "B to 62 (middlegame)",
+   "group": "placement",
+   "weight": -0.39147
+  },
+  {
+   "name": "B to 62 (endgame)",
+   "group": "placement",
+   "weight": 0.03315
+  },
+  {
+   "name": "B to 0 (middlegame)",
+   "group": "placement",
+   "weight": -0.19033
+  },
+  {
+   "name": "B to 0 (endgame)",
+   "group": "placement",
+   "weight": 0.02763
+  },
+  {
+   "name": "B from 9 (middlegame)",
+   "group": "placement",
+   "weight": -0.25395
+  },
+  {
+   "name": "B from 9 (endgame)",
+   "group": "placement",
+   "weight": 0.14014
+  },
+  {
+   "name": "Q from 9 (middlegame)",
+   "group": "placement",
+   "weight": -0.02901
+  },
+  {
+   "name": "Q from 9 (endgame)",
+   "group": "placement",
+   "weight": 0.15379
+  },
+  {
+   "name": "K from 9 (middlegame)",
+   "group": "placement",
+   "weight": -0.22599
+  },
+  {
+   "name": "K from 9 (endgame)",
+   "group": "placement",
+   "weight": 0.05759
+  },
+  {
+   "name": "R from 9 (middlegame)",
+   "group": "placement",
+   "weight": 0.02152
+  },
+  {
+   "name": "R from 9 (endgame)",
+   "group": "placement",
+   "weight": -0.05144
+  },
+  {
+   "name": "B to 2 (middlegame)",
+   "group": "placement",
+   "weight": -0.33129
+  },
+  {
+   "name": "B to 2 (endgame)",
+   "group": "placement",
+   "weight": -0.0549
+  },
+  {
+   "name": "N to 3 (middlegame)",
+   "group": "placement",
+   "weight": -0.25989
+  },
+  {
+   "name": "N to 3 (endgame)",
+   "group": "placement",
+   "weight": 0.07479
+  },
+  {
+   "name": "N from 9 (middlegame)",
+   "group": "placement",
+   "weight": 0.19107
+  },
+  {
+   "name": "N from 9 (endgame)",
+   "group": "placement",
+   "weight": 0.05724
+  },
+  {
+   "name": "P from 9 (middlegame)",
+   "group": "placement",
+   "weight": -0.01904
+  },
+  {
+   "name": "P from 9 (endgame)",
+   "group": "placement",
+   "weight": 0.03814
+  },
+  {
+   "name": "P to 18 (middlegame)",
+   "group": "placement",
+   "weight": 0.55812
+  },
+  {
+   "name": "P to 18 (endgame)",
+   "group": "placement",
+   "weight": 0.04686
+  },
+  {
+   "name": "K to 18 (middlegame)",
+   "group": "placement",
+   "weight": -0.2703
+  },
+  {
+   "name": "K to 18 (endgame)",
+   "group": "placement",
+   "weight": 0.21998
+  },
+  {
+   "name": "N to 24 (middlegame)",
+   "group": "placement",
+   "weight": -0.12588
+  },
+  {
+   "name": "N to 24 (endgame)",
+   "group": "placement",
+   "weight": 0.14044
+  },
+  {
+   "name": "P to 25 (middlegame)",
+   "group": "placement",
+   "weight": -0.16622
+  },
+  {
+   "name": "P to 25 (endgame)",
+   "group": "placement",
+   "weight": -0.11684
+  },
+  {
+   "name": "N to 26 (middlegame)",
+   "group": "placement",
+   "weight": 0.34666
+  },
+  {
+   "name": "N to 26 (endgame)",
+   "group": "placement",
+   "weight": -0.00114
+  },
+  {
+   "name": "N to 0 (middlegame)",
+   "group": "placement",
+   "weight": -0.26598
+  },
+  {
+   "name": "N to 0 (endgame)",
+   "group": "placement",
+   "weight": -0.18605
+  },
+  {
+   "name": "N from 10 (middlegame)",
+   "group": "placement",
+   "weight": -0.0574
+  },
+  {
+   "name": "N from 10 (endgame)",
+   "group": "placement",
+   "weight": 0.03554
+  },
+  {
+   "name": "B from 10 (middlegame)",
+   "group": "placement",
+   "weight": -0.20789
+  },
+  {
+   "name": "B from 10 (endgame)",
+   "group": "placement",
+   "weight": 0.01459
+  },
+  {
+   "name": "Q from 10 (middlegame)",
+   "group": "placement",
+   "weight": -0.19677
+  },
+  {
+   "name": "Q from 10 (endgame)",
+   "group": "placement",
+   "weight": 0.26782
+  },
+  {
+   "name": "K from 10 (middlegame)",
+   "group": "placement",
+   "weight": -0.02915
+  },
+  {
+   "name": "K from 10 (endgame)",
+   "group": "placement",
+   "weight": 0.0283
+  },
+  {
+   "name": "R from 10 (middlegame)",
+   "group": "placement",
+   "weight": 0.0978
+  },
+  {
+   "name": "R from 10 (endgame)",
+   "group": "placement",
+   "weight": -0.08553
+  },
+  {
+   "name": "B to 3 (middlegame)",
+   "group": "placement",
+   "weight": -0.38854
+  },
+  {
+   "name": "B to 3 (endgame)",
+   "group": "placement",
+   "weight": -0.01146
+  },
+  {
+   "name": "N to 4 (middlegame)",
+   "group": "placement",
+   "weight": -0.13263
+  },
+  {
+   "name": "N to 4 (endgame)",
+   "group": "placement",
+   "weight": -0.01058
+  },
+  {
+   "name": "P from 10 (middlegame)",
+   "group": "placement",
+   "weight": -0.12642
+  },
+  {
+   "name": "P from 10 (endgame)",
+   "group": "placement",
+   "weight": -0.22885
+  },
+  {
+   "name": "P to 19 (middlegame)",
+   "group": "placement",
+   "weight": 0.35141
+  },
+  {
+   "name": "P to 19 (endgame)",
+   "group": "placement",
+   "weight": 0.16905
+  },
+  {
+   "name": "K to 19 (middlegame)",
+   "group": "placement",
+   "weight": -0.52099
+  },
+  {
+   "name": "K to 19 (endgame)",
+   "group": "placement",
+   "weight": 0.29866
+  },
+  {
+   "name": "P to 26 (middlegame)",
+   "group": "placement",
+   "weight": 0.35579
+  },
+  {
+   "name": "P to 26 (endgame)",
+   "group": "placement",
+   "weight": -0.0884
+  },
+  {
+   "name": "N to 27 (middlegame)",
+   "group": "placement",
+   "weight": 0.48457
+  },
+  {
+   "name": "N to 27 (endgame)",
+   "group": "placement",
+   "weight": -0.0172
+  },
+  {
+   "name": "N to 1 (middlegame)",
+   "group": "placement",
+   "weight": -0.50072
+  },
+  {
+   "name": "N to 1 (endgame)",
+   "group": "placement",
+   "weight": -0.15912
+  },
+  {
+   "name": "N from 11 (middlegame)",
+   "group": "placement",
+   "weight": -0.1009
+  },
+  {
+   "name": "N from 11 (endgame)",
+   "group": "placement",
+   "weight": 0.0806
+  },
+  {
+   "name": "B from 11 (middlegame)",
+   "group": "placement",
+   "weight": -0.14426
+  },
+  {
+   "name": "B from 11 (endgame)",
+   "group": "placement",
+   "weight": 0.05496
+  },
+  {
+   "name": "Q from 11 (middlegame)",
+   "group": "placement",
+   "weight": -0.09893
+  },
+  {
+   "name": "Q from 11 (endgame)",
+   "group": "placement",
+   "weight": 0.21309
+  },
+  {
+   "name": "K from 11 (middlegame)",
+   "group": "placement",
+   "weight": 0.15256
+  },
+  {
+   "name": "K from 11 (endgame)",
+   "group": "placement",
+   "weight": 0.02653
+  },
+  {
+   "name": "R from 11 (middlegame)",
+   "group": "placement",
+   "weight": -0.24223
+  },
+  {
+   "name": "R from 11 (endgame)",
+   "group": "placement",
+   "weight": 0.00349
+  },
+  {
+   "name": "B to 4 (middlegame)",
+   "group": "placement",
+   "weight": -0.17313
+  },
+  {
+   "name": "B to 4 (endgame)",
+   "group": "placement",
+   "weight": 0.06267
+  },
+  {
+   "name": "N to 5 (middlegame)",
+   "group": "placement",
+   "weight": -0.1457
+  },
+  {
+   "name": "N to 5 (endgame)",
+   "group": "placement",
+   "weight": 0.00466
+  },
+  {
+   "name": "P from 11 (middlegame)",
+   "group": "placement",
+   "weight": 0.28825
+  },
+  {
+   "name": "P from 11 (endgame)",
+   "group": "placement",
+   "weight": -0.28827
+  },
+  {
+   "name": "P to 20 (middlegame)",
+   "group": "placement",
+   "weight": 0.37635
+  },
+  {
+   "name": "P to 20 (endgame)",
+   "group": "placement",
+   "weight": 0.23665
+  },
+  {
+   "name": "K to 20 (middlegame)",
+   "group": "placement",
+   "weight": -0.66599
+  },
+  {
+   "name": "K to 20 (endgame)",
+   "group": "placement",
+   "weight": 0.33304
+  },
+  {
+   "name": "P to 27 (middlegame)",
+   "group": "placement",
+   "weight": 0.64532
+  },
+  {
+   "name": "P to 27 (endgame)",
+   "group": "placement",
+   "weight": -0.33616
+  },
+  {
+   "name": "N to 28 (middlegame)",
+   "group": "placement",
+   "weight": 0.41365
+  },
+  {
+   "name": "N to 28 (endgame)",
+   "group": "placement",
+   "weight": 0.14528
+  },
+  {
+   "name": "N from 12 (middlegame)",
+   "group": "placement",
+   "weight": -0.11449
+  },
+  {
+   "name": "N from 12 (endgame)",
+   "group": "placement",
+   "weight": -0.16414
+  },
+  {
+   "name": "B from 12 (middlegame)",
+   "group": "placement",
+   "weight": -0.07633
+  },
+  {
+   "name": "B from 12 (endgame)",
+   "group": "placement",
+   "weight": 0.09543
+  },
+  {
+   "name": "Q from 12 (middlegame)",
+   "group": "placement",
+   "weight": -0.23696
+  },
+  {
+   "name": "Q from 12 (endgame)",
+   "group": "placement",
+   "weight": 0.10323
+  },
+  {
+   "name": "K from 12 (middlegame)",
+   "group": "placement",
+   "weight": 0.07823
+  },
+  {
+   "name": "K from 12 (endgame)",
+   "group": "placement",
+   "weight": 0.07716
+  },
+  {
+   "name": "R from 12 (middlegame)",
+   "group": "placement",
+   "weight": 0.05388
+  },
+  {
+   "name": "R from 12 (endgame)",
+   "group": "placement",
+   "weight": -0.14658
+  },
+  {
+   "name": "B to 5 (middlegame)",
+   "group": "placement",
+   "weight": -0.36706
+  },
+  {
+   "name": "B to 5 (endgame)",
+   "group": "placement",
+   "weight": 0.02014
+  },
+  {
+   "name": "N to 6 (middlegame)",
+   "group": "placement",
+   "weight": -0.54902
+  },
+  {
+   "name": "N to 6 (endgame)",
+   "group": "placement",
+   "weight": -0.20142
+  },
+  {
+   "name": "P from 12 (middlegame)",
+   "group": "placement",
+   "weight": 0.3004
+  },
+  {
+   "name": "P from 12 (endgame)",
+   "group": "placement",
+   "weight": -0.29302
+  },
+  {
+   "name": "P to 21 (middlegame)",
+   "group": "placement",
+   "weight": 0.14357
+  },
+  {
+   "name": "P to 21 (endgame)",
+   "group": "placement",
+   "weight": -0.09473
+  },
+  {
+   "name": "K to 21 (middlegame)",
+   "group": "placement",
+   "weight": -0.33195
+  },
+  {
+   "name": "K to 21 (endgame)",
+   "group": "placement",
+   "weight": 0.23958
+  },
+  {
+   "name": "P to 28 (middlegame)",
+   "group": "placement",
+   "weight": 0.33339
+  },
+  {
+   "name": "P to 28 (endgame)",
+   "group": "placement",
+   "weight": -0.05034
+  },
+  {
+   "name": "N to 29 (middlegame)",
+   "group": "placement",
+   "weight": 0.3723
+  },
+  {
+   "name": "N to 29 (endgame)",
+   "group": "placement",
+   "weight": -0.01444
+  },
+  {
+   "name": "N from 13 (middlegame)",
+   "group": "placement",
+   "weight": 0.06868
+  },
+  {
+   "name": "N from 13 (endgame)",
+   "group": "placement",
+   "weight": -0.07395
+  },
+  {
+   "name": "B from 13 (middlegame)",
+   "group": "placement",
+   "weight": -0.05436
+  },
+  {
+   "name": "B from 13 (endgame)",
+   "group": "placement",
+   "weight": 0.04321
+  },
+  {
+   "name": "Q from 13 (middlegame)",
+   "group": "placement",
+   "weight": -0.07914
+  },
+  {
+   "name": "Q from 13 (endgame)",
+   "group": "placement",
+   "weight": 0.22692
+  },
+  {
+   "name": "K from 13 (middlegame)",
+   "group": "placement",
+   "weight": -0.36933
+  },
+  {
+   "name": "K from 13 (endgame)",
+   "group": "placement",
+   "weight": 0.09679
+  },
+  {
+   "name": "R from 13 (middlegame)",
+   "group": "placement",
+   "weight": -0.19266
+  },
+  {
+   "name": "R from 13 (endgame)",
+   "group": "placement",
+   "weight": 0.07392
+  },
+  {
+   "name": "B to 6 (middlegame)",
+   "group": "placement",
+   "weight": -0.10847
+  },
+  {
+   "name": "B to 6 (endgame)",
+   "group": "placement",
+   "weight": 0.0847
+  },
+  {
+   "name": "N to 7 (middlegame)",
+   "group": "placement",
+   "weight": -0.20051
+  },
+  {
+   "name": "N to 7 (endgame)",
+   "group": "placement",
+   "weight": -0.01534
+  },
+  {
+   "name": "P from 13 (middlegame)",
+   "group": "placement",
+   "weight": -0.28067
+  },
+  {
+   "name": "P from 13 (endgame)",
+   "group": "placement",
+   "weight": 0.07683
+  },
+  {
+   "name": "P to 22 (middlegame)",
+   "group": "placement",
+   "weight": 0.2753
+  },
+  {
+   "name": "P to 22 (endgame)",
+   "group": "placement",
+   "weight": -0.13591
+  },
+  {
+   "name": "K to 22 (middlegame)",
+   "group": "placement",
+   "weight": 0.12697
+  },
+  {
+   "name": "K to 22 (endgame)",
+   "group": "placement",
+   "weight": 0.15667
+  },
+  {
+   "name": "P to 29 (middlegame)",
+   "group": "placement",
+   "weight": 0.07029
+  },
+  {
+   "name": "P to 29 (endgame)",
+   "group": "placement",
+   "weight": -0.02359
+  },
+  {
+   "name": "N to 30 (middlegame)",
+   "group": "placement",
+   "weight": 0.09327
+  },
+  {
+   "name": "N to 30 (endgame)",
+   "group": "placement",
+   "weight": 0.19296
+  },
+  {
+   "name": "N from 14 (middlegame)",
+   "group": "placement",
+   "weight": 0.05259
+  },
+  {
+   "name": "N from 14 (endgame)",
+   "group": "placement",
+   "weight": -0.02434
+  },
+  {
+   "name": "B from 14 (middlegame)",
+   "group": "placement",
+   "weight": -0.38239
+  },
+  {
+   "name": "B from 14 (endgame)",
+   "group": "placement",
+   "weight": 0.14292
+  },
+  {
+   "name": "Q from 14 (middlegame)",
+   "group": "placement",
+   "weight": -0.10073
+  },
+  {
+   "name": "Q from 14 (endgame)",
+   "group": "placement",
+   "weight": -0.13458
+  },
+  {
+   "name": "K from 14 (middlegame)",
+   "group": "placement",
+   "weight": -0.46232
+  },
+  {
+   "name": "K from 14 (endgame)",
+   "group": "placement",
+   "weight": 0.05739
+  },
+  {
+   "name": "R from 14 (middlegame)",
+   "group": "placement",
+   "weight": -0.04878
+  },
+  {
+   "name": "R from 14 (endgame)",
+   "group": "placement",
+   "weight": -0.10003
+  },
+  {
+   "name": "B to 7 (middlegame)",
+   "group": "placement",
+   "weight": -0.33376
+  },
+  {
+   "name": "B to 7 (endgame)",
+   "group": "placement",
+   "weight": -0.17574
+  },
+  {
+   "name": "P from 14 (middlegame)",
+   "group": "placement",
+   "weight": -0.29945
+  },
+  {
+   "name": "P from 14 (endgame)",
+   "group": "placement",
+   "weight": 0.06018
+  },
+  {
+   "name": "P to 23 (middlegame)",
+   "group": "placement",
+   "weight": -0.29287
+  },
+  {
+   "name": "P to 23 (endgame)",
+   "group": "placement",
+   "weight": -0.02987
+  },
+  {
+   "name": "K to 23 (middlegame)",
+   "group": "placement",
+   "weight": -0.18605
+  },
+  {
+   "name": "K to 23 (endgame)",
+   "group": "placement",
+   "weight": -0.05446
+  },
+  {
+   "name": "P to 30 (middlegame)",
+   "group": "placement",
+   "weight": -0.29121
+  },
+  {
+   "name": "P to 30 (endgame)",
+   "group": "placement",
+   "weight": 0.06736
+  },
+  {
+   "name": "N to 31 (middlegame)",
+   "group": "placement",
+   "weight": -0.30989
+  },
+  {
+   "name": "N to 31 (endgame)",
+   "group": "placement",
+   "weight": 0.02458
+  },
+  {
+   "name": "N from 15 (middlegame)",
+   "group": "placement",
+   "weight": 0.12445
+  },
+  {
+   "name": "N from 15 (endgame)",
+   "group": "placement",
+   "weight": 0.14804
+  },
+  {
+   "name": "B from 15 (middlegame)",
+   "group": "placement",
+   "weight": 0.00922
+  },
+  {
+   "name": "B from 15 (endgame)",
+   "group": "placement",
+   "weight": 0.02516
+  },
+  {
+   "name": "Q from 15 (middlegame)",
+   "group": "placement",
+   "weight": 0.18526
+  },
+  {
+   "name": "Q from 15 (endgame)",
+   "group": "placement",
+   "weight": -0.24197
+  },
+  {
+   "name": "K from 15 (middlegame)",
+   "group": "placement",
+   "weight": -0.41603
+  },
+  {
+   "name": "K from 15 (endgame)",
+   "group": "placement",
+   "weight": 0.29026
+  },
+  {
+   "name": "R from 15 (middlegame)",
+   "group": "placement",
+   "weight": -0.02108
+  },
+  {
+   "name": "R from 15 (endgame)",
+   "group": "placement",
+   "weight": 0.104
+  },
+  {
+   "name": "P from 15 (middlegame)",
+   "group": "placement",
+   "weight": 0.34493
+  },
+  {
+   "name": "P from 15 (endgame)",
+   "group": "placement",
+   "weight": 0.13087
+  },
+  {
+   "name": "P to 31 (middlegame)",
+   "group": "placement",
+   "weight": -0.48758
+  },
+  {
+   "name": "P to 31 (endgame)",
+   "group": "placement",
+   "weight": 0.16839
+  },
+  {
+   "name": "B to 43 (middlegame)",
+   "group": "placement",
+   "weight": -0.05774
+  },
+  {
+   "name": "B to 43 (endgame)",
+   "group": "placement",
+   "weight": 0.09273
+  },
+  {
+   "name": "B to 50 (middlegame)",
+   "group": "placement",
+   "weight": 0.04404
+  },
+  {
+   "name": "B to 50 (endgame)",
+   "group": "placement",
+   "weight": -0.0923
+  },
+  {
+   "name": "B to 57 (middlegame)",
+   "group": "placement",
+   "weight": -0.32696
+  },
+  {
+   "name": "B to 57 (endgame)",
+   "group": "placement",
+   "weight": 0.08696
+  },
+  {
+   "name": "R from 16 (middlegame)",
+   "group": "placement",
+   "weight": 0.15029
+  },
+  {
+   "name": "R from 16 (endgame)",
+   "group": "placement",
+   "weight": -0.00329
+  },
+  {
+   "name": "Q from 16 (middlegame)",
+   "group": "placement",
+   "weight": 0.1425
+  },
+  {
+   "name": "Q from 16 (endgame)",
+   "group": "placement",
+   "weight": -0.10198
+  },
+  {
+   "name": "N from 16 (middlegame)",
+   "group": "placement",
+   "weight": 0.40118
+  },
+  {
+   "name": "N from 16 (endgame)",
+   "group": "placement",
+   "weight": 0.01276
+  },
+  {
+   "name": "B from 16 (middlegame)",
+   "group": "placement",
+   "weight": 0.03629
+  },
+  {
+   "name": "B from 16 (endgame)",
+   "group": "placement",
+   "weight": 0.08979
+  },
+  {
+   "name": "K from 16 (middlegame)",
+   "group": "placement",
+   "weight": -0.07063
+  },
+  {
+   "name": "K from 16 (endgame)",
+   "group": "placement",
+   "weight": 0.09789
+  },
+  {
+   "name": "P from 16 (middlegame)",
+   "group": "placement",
+   "weight": 0.21451
+  },
+  {
+   "name": "P from 16 (endgame)",
+   "group": "placement",
+   "weight": 0.01856
+  },
+  {
+   "name": "king shelter pawn moves from rank 3",
+   "group": "king",
+   "weight": -0.11365
+  },
+  {
+   "name": "K to 24 (middlegame)",
+   "group": "placement",
+   "weight": -0.12135
+  },
+  {
+   "name": "K to 24 (endgame)",
+   "group": "placement",
+   "weight": -0.09017
+  },
+  {
+   "name": "K to 25 (middlegame)",
+   "group": "placement",
+   "weight": -0.00249
+  },
+  {
+   "name": "K to 25 (endgame)",
+   "group": "placement",
+   "weight": 0.05952
+  },
+  {
+   "name": "N to 33 (middlegame)",
+   "group": "placement",
+   "weight": 0.22493
+  },
+  {
+   "name": "N to 33 (endgame)",
+   "group": "placement",
+   "weight": -0.03236
+  },
+  {
+   "name": "B to 52 (middlegame)",
+   "group": "placement",
+   "weight": -0.04593
+  },
+  {
+   "name": "B to 52 (endgame)",
+   "group": "placement",
+   "weight": -0.13476
+  },
+  {
+   "name": "B to 61 (middlegame)",
+   "group": "placement",
+   "weight": -0.18448
+  },
+  {
+   "name": "B to 61 (endgame)",
+   "group": "placement",
+   "weight": -0.01222
+  },
+  {
+   "name": "N from 17 (middlegame)",
+   "group": "placement",
+   "weight": -0.09729
+  },
+  {
+   "name": "N from 17 (endgame)",
+   "group": "placement",
+   "weight": 0.03807
+  },
+  {
+   "name": "R from 17 (middlegame)",
+   "group": "placement",
+   "weight": 0.07497
+  },
+  {
+   "name": "R from 17 (endgame)",
+   "group": "placement",
+   "weight": 0.00692
+  },
+  {
+   "name": "Q from 17 (middlegame)",
+   "group": "placement",
+   "weight": -0.12237
+  },
+  {
+   "name": "Q from 17 (endgame)",
+   "group": "placement",
+   "weight": 0.05269
+  },
+  {
+   "name": "B from 17 (middlegame)",
+   "group": "placement",
+   "weight": -0.17343
+  },
+  {
+   "name": "B from 17 (endgame)",
+   "group": "placement",
+   "weight": -0.01438
+  },
+  {
+   "name": "K from 17 (middlegame)",
+   "group": "placement",
+   "weight": 0.02972
+  },
+  {
+   "name": "K from 17 (endgame)",
+   "group": "placement",
+   "weight": 0.04556
+  },
+  {
+   "name": "P from 17 (middlegame)",
+   "group": "placement",
+   "weight": 0.02957
+  },
+  {
+   "name": "P from 17 (endgame)",
+   "group": "placement",
+   "weight": 0.05615
+  },
+  {
+   "name": "K to 26 (middlegame)",
+   "group": "placement",
+   "weight": -0.13402
+  },
+  {
+   "name": "K to 26 (endgame)",
+   "group": "placement",
+   "weight": 0.17893
+  },
+  {
+   "name": "N to 32 (middlegame)",
+   "group": "placement",
+   "weight": -0.08926
+  },
+  {
+   "name": "N to 32 (endgame)",
+   "group": "placement",
+   "weight": -0.01143
+  },
+  {
+   "name": "N to 34 (middlegame)",
+   "group": "placement",
+   "weight": -0.05695
+  },
+  {
+   "name": "N to 34 (endgame)",
+   "group": "placement",
+   "weight": 0.05864
+  },
+  {
+   "name": "B from 18 (middlegame)",
+   "group": "placement",
+   "weight": -0.00784
+  },
+  {
+   "name": "B from 18 (endgame)",
+   "group": "placement",
+   "weight": -0.08589
+  },
+  {
+   "name": "Q from 18 (middlegame)",
+   "group": "placement",
+   "weight": -0.09998
+  },
+  {
+   "name": "Q from 18 (endgame)",
+   "group": "placement",
+   "weight": 0.02884
+  },
+  {
+   "name": "N from 18 (middlegame)",
+   "group": "placement",
+   "weight": -0.30001
+  },
+  {
+   "name": "N from 18 (endgame)",
+   "group": "placement",
+   "weight": 0.20513
+  },
+  {
+   "name": "R from 18 (middlegame)",
+   "group": "placement",
+   "weight": 0.17753
+  },
+  {
+   "name": "R from 18 (endgame)",
+   "group": "placement",
+   "weight": -0.12004
+  },
+  {
+   "name": "K from 18 (middlegame)",
+   "group": "placement",
+   "weight": -0.03932
+  },
+  {
+   "name": "K from 18 (endgame)",
+   "group": "placement",
+   "weight": -0.01271
+  },
+  {
+   "name": "P from 18 (middlegame)",
+   "group": "placement",
+   "weight": -0.19608
+  },
+  {
+   "name": "P from 18 (endgame)",
+   "group": "placement",
+   "weight": 0.01745
+  },
+  {
+   "name": "K to 27 (middlegame)",
+   "group": "placement",
+   "weight": -0.28324
+  },
+  {
+   "name": "K to 27 (endgame)",
+   "group": "placement",
+   "weight": 0.23458
+  },
+  {
+   "name": "N to 35 (middlegame)",
+   "group": "placement",
+   "weight": 0.47477
+  },
+  {
+   "name": "N to 35 (endgame)",
+   "group": "placement",
+   "weight": -0.14377
+  },
+  {
+   "name": "B from 19 (middlegame)",
+   "group": "placement",
+   "weight": -0.18832
+  },
+  {
+   "name": "B from 19 (endgame)",
+   "group": "placement",
+   "weight": -0.11774
+  },
+  {
+   "name": "Q from 19 (middlegame)",
+   "group": "placement",
+   "weight": -0.27302
+  },
+  {
+   "name": "Q from 19 (endgame)",
+   "group": "placement",
+   "weight": -0.07979
+  },
+  {
+   "name": "N from 19 (middlegame)",
+   "group": "placement",
+   "weight": -0.33592
+  },
+  {
+   "name": "N from 19 (endgame)",
+   "group": "placement",
+   "weight": -0.1572
+  },
+  {
+   "name": "R from 19 (middlegame)",
+   "group": "placement",
+   "weight": -0.197
+  },
+  {
+   "name": "R from 19 (endgame)",
+   "group": "placement",
+   "weight": 0.02281
+  },
+  {
+   "name": "K from 19 (middlegame)",
+   "group": "placement",
+   "weight": 0.21638
+  },
+  {
+   "name": "K from 19 (endgame)",
+   "group": "placement",
+   "weight": -0.05079
+  },
+  {
+   "name": "P from 19 (middlegame)",
+   "group": "placement",
+   "weight": -0.13211
+  },
+  {
+   "name": "P from 19 (endgame)",
+   "group": "placement",
+   "weight": 0.11506
+  },
+  {
+   "name": "K to 28 (middlegame)",
+   "group": "placement",
+   "weight": -0.31855
+  },
+  {
+   "name": "K to 28 (endgame)",
+   "group": "placement",
+   "weight": 0.21397
+  },
+  {
+   "name": "N to 36 (middlegame)",
+   "group": "placement",
+   "weight": 0.418
+  },
+  {
+   "name": "N to 36 (endgame)",
+   "group": "placement",
+   "weight": 0.04316
+  },
+  {
+   "name": "B from 20 (middlegame)",
+   "group": "placement",
+   "weight": -0.13219
+  },
+  {
+   "name": "B from 20 (endgame)",
+   "group": "placement",
+   "weight": -0.17795
+  },
+  {
+   "name": "Q from 20 (middlegame)",
+   "group": "placement",
+   "weight": -0.09702
+  },
+  {
+   "name": "Q from 20 (endgame)",
+   "group": "placement",
+   "weight": -0.09402
+  },
+  {
+   "name": "N from 20 (middlegame)",
+   "group": "placement",
+   "weight": -0.26188
+  },
+  {
+   "name": "N from 20 (endgame)",
+   "group": "placement",
+   "weight": -0.09122
+  },
+  {
+   "name": "R from 20 (middlegame)",
+   "group": "placement",
+   "weight": -0.25218
+  },
+  {
+   "name": "R from 20 (endgame)",
+   "group": "placement",
+   "weight": -0.04485
+  },
+  {
+   "name": "K from 20 (middlegame)",
+   "group": "placement",
+   "weight": 0.01431
+  },
+  {
+   "name": "K from 20 (endgame)",
+   "group": "placement",
+   "weight": -0.10274
+  },
+  {
+   "name": "P from 20 (middlegame)",
+   "group": "placement",
+   "weight": 0.09685
+  },
+  {
+   "name": "P from 20 (endgame)",
+   "group": "placement",
+   "weight": 0.01336
+  },
+  {
+   "name": "K to 29 (middlegame)",
+   "group": "placement",
+   "weight": -0.18246
+  },
+  {
+   "name": "K to 29 (endgame)",
+   "group": "placement",
+   "weight": 0.2076
+  },
+  {
+   "name": "N to 37 (middlegame)",
+   "group": "placement",
+   "weight": 0.41622
+  },
+  {
+   "name": "N to 37 (endgame)",
+   "group": "placement",
+   "weight": 0.03214
+  },
+  {
+   "name": "B from 21 (middlegame)",
+   "group": "placement",
+   "weight": -0.01559
+  },
+  {
+   "name": "B from 21 (endgame)",
+   "group": "placement",
+   "weight": -0.19977
+  },
+  {
+   "name": "Q from 21 (middlegame)",
+   "group": "placement",
+   "weight": -0.1208
+  },
+  {
+   "name": "Q from 21 (endgame)",
+   "group": "placement",
+   "weight": 0.05881
+  },
+  {
+   "name": "N from 21 (middlegame)",
+   "group": "placement",
+   "weight": -0.23949
+  },
+  {
+   "name": "N from 21 (endgame)",
+   "group": "placement",
+   "weight": 0.06027
+  },
+  {
+   "name": "R from 21 (middlegame)",
+   "group": "placement",
+   "weight": 0.07271
+  },
+  {
+   "name": "R from 21 (endgame)",
+   "group": "placement",
+   "weight": -0.17574
+  },
+  {
+   "name": "K from 21 (middlegame)",
+   "group": "placement",
+   "weight": -0.16724
+  },
+  {
+   "name": "K from 21 (endgame)",
+   "group": "placement",
+   "weight": 0.01899
+  },
+  {
+   "name": "P from 21 (middlegame)",
+   "group": "placement",
+   "weight": 0.20992
+  },
+  {
+   "name": "P from 21 (endgame)",
+   "group": "placement",
+   "weight": 0.07674
+  },
+  {
+   "name": "K to 30 (middlegame)",
+   "group": "placement",
+   "weight": -0.06525
+  },
+  {
+   "name": "K to 30 (endgame)",
+   "group": "placement",
+   "weight": 0.16629
+  },
+  {
+   "name": "N to 38 (middlegame)",
+   "group": "placement",
+   "weight": 0.06434
+  },
+  {
+   "name": "N to 38 (endgame)",
+   "group": "placement",
+   "weight": 0.24744
+  },
+  {
+   "name": "B from 22 (middlegame)",
+   "group": "placement",
+   "weight": -0.4366
+  },
+  {
+   "name": "B from 22 (endgame)",
+   "group": "placement",
+   "weight": -0.00991
+  },
+  {
+   "name": "Q from 22 (middlegame)",
+   "group": "placement",
+   "weight": 0.01393
+  },
+  {
+   "name": "Q from 22 (endgame)",
+   "group": "placement",
+   "weight": -0.04754
+  },
+  {
+   "name": "N from 22 (middlegame)",
+   "group": "placement",
+   "weight": -0.23477
+  },
+  {
+   "name": "N from 22 (endgame)",
+   "group": "placement",
+   "weight": 0.03079
+  },
+  {
+   "name": "R from 22 (middlegame)",
+   "group": "placement",
+   "weight": 0.18277
+  },
+  {
+   "name": "R from 22 (endgame)",
+   "group": "placement",
+   "weight": -0.00404
+  },
+  {
+   "name": "K from 22 (middlegame)",
+   "group": "placement",
+   "weight": 0.01193
+  },
+  {
+   "name": "K from 22 (endgame)",
+   "group": "placement",
+   "weight": -0.11099
+  },
+  {
+   "name": "P from 22 (middlegame)",
+   "group": "placement",
+   "weight": -0.05944
+  },
+  {
+   "name": "P from 22 (endgame)",
+   "group": "placement",
+   "weight": 0.06305
+  },
+  {
+   "name": "K to 31 (middlegame)",
+   "group": "placement",
+   "weight": -0.23284
+  },
+  {
+   "name": "K to 31 (endgame)",
+   "group": "placement",
+   "weight": -0.07735
+  },
+  {
+   "name": "N to 39 (middlegame)",
+   "group": "placement",
+   "weight": 0.15364
+  },
+  {
+   "name": "N to 39 (endgame)",
+   "group": "placement",
+   "weight": 0.16905
+  },
+  {
+   "name": "B from 23 (middlegame)",
+   "group": "placement",
+   "weight": 0.13597
+  },
+  {
+   "name": "B from 23 (endgame)",
+   "group": "placement",
+   "weight": -0.03446
+  },
+  {
+   "name": "Q from 23 (middlegame)",
+   "group": "placement",
+   "weight": 0.03135
+  },
+  {
+   "name": "Q from 23 (endgame)",
+   "group": "placement",
+   "weight": 0.02616
+  },
+  {
+   "name": "N from 23 (middlegame)",
+   "group": "placement",
+   "weight": 0.26286
+  },
+  {
+   "name": "N from 23 (endgame)",
+   "group": "placement",
+   "weight": 0.0162
+  },
+  {
+   "name": "R from 23 (middlegame)",
+   "group": "placement",
+   "weight": -0.00036
+  },
+  {
+   "name": "R from 23 (endgame)",
+   "group": "placement",
+   "weight": 0.16242
+  },
+  {
+   "name": "K from 23 (middlegame)",
+   "group": "placement",
+   "weight": 0.15683
+  },
+  {
+   "name": "K from 23 (endgame)",
+   "group": "placement",
+   "weight": 0.13317
+  },
+  {
+   "name": "P from 23 (middlegame)",
+   "group": "placement",
+   "weight": 0.34058
+  },
+  {
+   "name": "P from 23 (endgame)",
+   "group": "placement",
+   "weight": 0.08345
+  },
+  {
+   "name": "B to 51 (middlegame)",
+   "group": "placement",
+   "weight": -0.26699
+  },
+  {
+   "name": "B to 51 (endgame)",
+   "group": "placement",
+   "weight": 0.08226
+  },
+  {
+   "name": "B to 58 (middlegame)",
+   "group": "placement",
+   "weight": -0.06386
+  },
+  {
+   "name": "B to 58 (endgame)",
+   "group": "placement",
+   "weight": -0.13103
+  },
+  {
+   "name": "R from 24 (middlegame)",
+   "group": "placement",
+   "weight": -0.06235
+  },
+  {
+   "name": "R from 24 (endgame)",
+   "group": "placement",
+   "weight": -0.04431
+  },
+  {
+   "name": "Q from 24 (middlegame)",
+   "group": "placement",
+   "weight": 0.15712
+  },
+  {
+   "name": "Q from 24 (endgame)",
+   "group": "placement",
+   "weight": 0.08362
+  },
+  {
+   "name": "B from 24 (middlegame)",
+   "group": "placement",
+   "weight": 0.07471
+  },
+  {
+   "name": "B from 24 (endgame)",
+   "group": "placement",
+   "weight": 0.11614
+  },
+  {
+   "name": "N from 24 (middlegame)",
+   "group": "placement",
+   "weight": 0.19814
+  },
+  {
+   "name": "N from 24 (endgame)",
+   "group": "placement",
+   "weight": -0.02728
+  },
+  {
+   "name": "K from 24 (middlegame)",
+   "group": "placement",
+   "weight": 0.02954
+  },
+  {
+   "name": "K from 24 (endgame)",
+   "group": "placement",
+   "weight": 0.21376
+  },
+  {
+   "name": "P to 32 (middlegame)",
+   "group": "placement",
+   "weight": -0.04121
+  },
+  {
+   "name": "P to 32 (endgame)",
+   "group": "placement",
+   "weight": 0.10815
+  },
+  {
+   "name": "P from 24 (middlegame)",
+   "group": "placement",
+   "weight": 0.25432
+  },
+  {
+   "name": "P from 24 (endgame)",
+   "group": "placement",
+   "weight": 0.10414
+  },
+  {
+   "name": "passed pawn to rank 5",
+   "group": "pawns",
+   "weight": -0.02291
+  },
+  {
+   "name": "passed pawn to rank 5 (endgame)",
+   "group": "pawns",
+   "weight": 0.17788
+  },
+  {
+   "name": "K to 32 (middlegame)",
+   "group": "placement",
+   "weight": 0.02255
+  },
+  {
+   "name": "K to 32 (endgame)",
+   "group": "placement",
+   "weight": -0.03842
+  },
+  {
+   "name": "P to 33 (middlegame)",
+   "group": "placement",
+   "weight": 0.06073
+  },
+  {
+   "name": "P to 33 (endgame)",
+   "group": "placement",
+   "weight": 0.03671
+  },
+  {
+   "name": "K to 33 (middlegame)",
+   "group": "placement",
+   "weight": 0.00821
+  },
+  {
+   "name": "K to 33 (endgame)",
+   "group": "placement",
+   "weight": 0.16251
+  },
+  {
+   "name": "N to 41 (middlegame)",
+   "group": "placement",
+   "weight": 0.00428
+  },
+  {
+   "name": "N to 41 (endgame)",
+   "group": "placement",
+   "weight": 0.19513
+  },
+  {
+   "name": "B to 60 (middlegame)",
+   "group": "placement",
+   "weight": -0.12276
+  },
+  {
+   "name": "B to 60 (endgame)",
+   "group": "placement",
+   "weight": -0.10811
+  },
+  {
+   "name": "R from 25 (middlegame)",
+   "group": "placement",
+   "weight": 0.1553
+  },
+  {
+   "name": "R from 25 (endgame)",
+   "group": "placement",
+   "weight": -0.0515
+  },
+  {
+   "name": "Q from 25 (middlegame)",
+   "group": "placement",
+   "weight": 0.16896
+  },
+  {
+   "name": "Q from 25 (endgame)",
+   "group": "placement",
+   "weight": -0.04447
+  },
+  {
+   "name": "B from 25 (middlegame)",
+   "group": "placement",
+   "weight": 0.33722
+  },
+  {
+   "name": "B from 25 (endgame)",
+   "group": "placement",
+   "weight": 0.03227
+  },
+  {
+   "name": "N from 25 (middlegame)",
+   "group": "placement",
+   "weight": 0.10385
+  },
+  {
+   "name": "N from 25 (endgame)",
+   "group": "placement",
+   "weight": -0.08788
+  },
+  {
+   "name": "K from 25 (middlegame)",
+   "group": "placement",
+   "weight": 0.07585
+  },
+  {
+   "name": "K from 25 (endgame)",
+   "group": "placement",
+   "weight": 0.17398
+  },
+  {
+   "name": "P from 25 (middlegame)",
+   "group": "placement",
+   "weight": 0.25055
+  },
+  {
+   "name": "P from 25 (endgame)",
+   "group": "placement",
+   "weight": -0.01246
+  },
+  {
+   "name": "P to 34 (middlegame)",
+   "group": "placement",
+   "weight": 0.00709
+  },
+  {
+   "name": "P to 34 (endgame)",
+   "group": "placement",
+   "weight": 0.01563
+  },
+  {
+   "name": "K to 34 (middlegame)",
+   "group": "placement",
+   "weight": 0.23584
+  },
+  {
+   "name": "K to 34 (endgame)",
+   "group": "placement",
+   "weight": 0.14913
+  },
+  {
+   "name": "N to 40 (middlegame)",
+   "group": "placement",
+   "weight": -0.00216
+  },
+  {
+   "name": "N to 40 (endgame)",
+   "group": "placement",
+   "weight": -0.05372
+  },
+  {
+   "name": "N to 42 (middlegame)",
+   "group": "placement",
+   "weight": 0.22438
+  },
+  {
+   "name": "N to 42 (endgame)",
+   "group": "placement",
+   "weight": -0.13265
+  },
+  {
+   "name": "R from 26 (middlegame)",
+   "group": "placement",
+   "weight": -0.05022
+  },
+  {
+   "name": "R from 26 (endgame)",
+   "group": "placement",
+   "weight": -0.03507
+  },
+  {
+   "name": "Q from 26 (middlegame)",
+   "group": "placement",
+   "weight": 0.10675
+  },
+  {
+   "name": "Q from 26 (endgame)",
+   "group": "placement",
+   "weight": -0.16874
+  },
+  {
+   "name": "B from 26 (middlegame)",
+   "group": "placement",
+   "weight": -0.06473
+  },
+  {
+   "name": "B from 26 (endgame)",
+   "group": "placement",
+   "weight": -0.18382
+  },
+  {
+   "name": "N from 26 (middlegame)",
+   "group": "placement",
+   "weight": -0.1733
+  },
+  {
+   "name": "N from 26 (endgame)",
+   "group": "placement",
+   "weight": -0.09906
+  },
+  {
+   "name": "K from 26 (middlegame)",
+   "group": "placement",
+   "weight": 0.1069
+  },
+  {
+   "name": "K from 26 (endgame)",
+   "group": "placement",
+   "weight": 0.0417
+  },
+  {
+   "name": "P from 26 (middlegame)",
+   "group": "placement",
+   "weight": 0.00138
+  },
+  {
+   "name": "P from 26 (endgame)",
+   "group": "placement",
+   "weight": 0.15323
+  },
+  {
+   "name": "P to 35 (middlegame)",
+   "group": "placement",
+   "weight": 0.30832
+  },
+  {
+   "name": "P to 35 (endgame)",
+   "group": "placement",
+   "weight": -0.20474
+  },
+  {
+   "name": "K to 35 (middlegame)",
+   "group": "placement",
+   "weight": -0.18622
+  },
+  {
+   "name": "K to 35 (endgame)",
+   "group": "placement",
+   "weight": 0.14268
+  },
+  {
+   "name": "N to 43 (middlegame)",
+   "group": "placement",
+   "weight": 0.31178
+  },
+  {
+   "name": "N to 43 (endgame)",
+   "group": "placement",
+   "weight": 0.06284
+  },
+  {
+   "name": "B from 27 (middlegame)",
+   "group": "placement",
+   "weight": -0.41696
+  },
+  {
+   "name": "B from 27 (endgame)",
+   "group": "placement",
+   "weight": -0.12999
+  },
+  {
+   "name": "Q from 27 (middlegame)",
+   "group": "placement",
+   "weight": 0.07454
+  },
+  {
+   "name": "Q from 27 (endgame)",
+   "group": "placement",
+   "weight": -0.1251
+  },
+  {
+   "name": "R from 27 (middlegame)",
+   "group": "placement",
+   "weight": -0.17962
+  },
+  {
+   "name": "R from 27 (endgame)",
+   "group": "placement",
+   "weight": 0.05749
+  },
+  {
+   "name": "N from 27 (middlegame)",
+   "group": "placement",
+   "weight": 0.04568
+  },
+  {
+   "name": "N from 27 (endgame)",
+   "group": "placement",
+   "weight": -0.28056
+  },
+  {
+   "name": "K from 27 (middlegame)",
+   "group": "placement",
+   "weight": 0.05907
+  },
+  {
+   "name": "K from 27 (endgame)",
+   "group": "placement",
+   "weight": 0.01085
+  },
+  {
+   "name": "P from 27 (middlegame)",
+   "group": "placement",
+   "weight": 0.10176
+  },
+  {
+   "name": "P from 27 (endgame)",
+   "group": "placement",
+   "weight": 0.05826
+  },
+  {
+   "name": "P to 36 (middlegame)",
+   "group": "placement",
+   "weight": 0.33893
+  },
+  {
+   "name": "P to 36 (endgame)",
+   "group": "placement",
+   "weight": 0.01996
+  },
+  {
+   "name": "K to 36 (middlegame)",
+   "group": "placement",
+   "weight": -0.04643
+  },
+  {
+   "name": "K to 36 (endgame)",
+   "group": "placement",
+   "weight": 0.21804
+  },
+  {
+   "name": "N to 44 (middlegame)",
+   "group": "placement",
+   "weight": 0.30637
+  },
+  {
+   "name": "N to 44 (endgame)",
+   "group": "placement",
+   "weight": 0.12054
+  },
+  {
+   "name": "B from 28 (middlegame)",
+   "group": "placement",
+   "weight": -0.22499
+  },
+  {
+   "name": "B from 28 (endgame)",
+   "group": "placement",
+   "weight": -0.11838
+  },
+  {
+   "name": "Q from 28 (middlegame)",
+   "group": "placement",
+   "weight": 0.03578
+  },
+  {
+   "name": "Q from 28 (endgame)",
+   "group": "placement",
+   "weight": -0.02051
+  },
+  {
+   "name": "R from 28 (middlegame)",
+   "group": "placement",
+   "weight": -0.19413
+  },
+  {
+   "name": "R from 28 (endgame)",
+   "group": "placement",
+   "weight": -0.03127
+  },
+  {
+   "name": "N from 28 (middlegame)",
+   "group": "placement",
+   "weight": -0.1634
+  },
+  {
+   "name": "N from 28 (endgame)",
+   "group": "placement",
+   "weight": -0.16293
+  },
+  {
+   "name": "K from 28 (middlegame)",
+   "group": "placement",
+   "weight": 0.12029
+  },
+  {
+   "name": "K from 28 (endgame)",
+   "group": "placement",
+   "weight": 0.06267
+  },
+  {
+   "name": "P from 28 (middlegame)",
+   "group": "placement",
+   "weight": 0.23498
+  },
+  {
+   "name": "P from 28 (endgame)",
+   "group": "placement",
+   "weight": -0.26865
+  },
+  {
+   "name": "P to 37 (middlegame)",
+   "group": "placement",
+   "weight": 0.26656
+  },
+  {
+   "name": "P to 37 (endgame)",
+   "group": "placement",
+   "weight": 0.05691
+  },
+  {
+   "name": "K to 37 (middlegame)",
+   "group": "placement",
+   "weight": 0.09209
+  },
+  {
+   "name": "K to 37 (endgame)",
+   "group": "placement",
+   "weight": 0.20539
+  },
+  {
+   "name": "N to 45 (middlegame)",
+   "group": "placement",
+   "weight": 0.26233
+  },
+  {
+   "name": "N to 45 (endgame)",
+   "group": "placement",
+   "weight": 0.06227
+  },
+  {
+   "name": "B from 29 (middlegame)",
+   "group": "placement",
+   "weight": -0.19004
+  },
+  {
+   "name": "B from 29 (endgame)",
+   "group": "placement",
+   "weight": -0.05916
+  },
+  {
+   "name": "Q from 29 (middlegame)",
+   "group": "placement",
+   "weight": 0.01628
+  },
+  {
+   "name": "Q from 29 (endgame)",
+   "group": "placement",
+   "weight": -0.08201
+  },
+  {
+   "name": "R from 29 (middlegame)",
+   "group": "placement",
+   "weight": 0.05295
+  },
+  {
+   "name": "R from 29 (endgame)",
+   "group": "placement",
+   "weight": 0.06029
+  },
+  {
+   "name": "N from 29 (middlegame)",
+   "group": "placement",
+   "weight": -0.14422
+  },
+  {
+   "name": "N from 29 (endgame)",
+   "group": "placement",
+   "weight": -0.20788
+  },
+  {
+   "name": "K from 29 (middlegame)",
+   "group": "placement",
+   "weight": -0.15503
+  },
+  {
+   "name": "K from 29 (endgame)",
+   "group": "placement",
+   "weight": -0.16552
+  },
+  {
+   "name": "P from 29 (middlegame)",
+   "group": "placement",
+   "weight": -0.13226
+  },
+  {
+   "name": "P from 29 (endgame)",
+   "group": "placement",
+   "weight": 0.0769
+  },
+  {
+   "name": "P to 38 (middlegame)",
+   "group": "placement",
+   "weight": 0.193
+  },
+  {
+   "name": "P to 38 (endgame)",
+   "group": "placement",
+   "weight": -0.06034
+  },
+  {
+   "name": "K to 38 (middlegame)",
+   "group": "placement",
+   "weight": 0.01092
+  },
+  {
+   "name": "K to 38 (endgame)",
+   "group": "placement",
+   "weight": 0.26125
+  },
+  {
+   "name": "N to 46 (middlegame)",
+   "group": "placement",
+   "weight": 0.37453
+  },
+  {
+   "name": "N to 46 (endgame)",
+   "group": "placement",
+   "weight": 0.17372
+  },
+  {
+   "name": "B from 30 (middlegame)",
+   "group": "placement",
+   "weight": 0.05837
+  },
+  {
+   "name": "B from 30 (endgame)",
+   "group": "placement",
+   "weight": -0.12158
+  },
+  {
+   "name": "Q from 30 (middlegame)",
+   "group": "placement",
+   "weight": 0.09548
+  },
+  {
+   "name": "Q from 30 (endgame)",
+   "group": "placement",
+   "weight": -0.13717
+  },
+  {
+   "name": "R from 30 (middlegame)",
+   "group": "placement",
+   "weight": 0.0326
+  },
+  {
+   "name": "R from 30 (endgame)",
+   "group": "placement",
+   "weight": -0.03723
+  },
+  {
+   "name": "N from 30 (middlegame)",
+   "group": "placement",
+   "weight": -0.28829
+  },
+  {
+   "name": "N from 30 (endgame)",
+   "group": "placement",
+   "weight": -0.15785
+  },
+  {
+   "name": "K from 30 (middlegame)",
+   "group": "placement",
+   "weight": 0.06783
+  },
+  {
+   "name": "K from 30 (endgame)",
+   "group": "placement",
+   "weight": -0.07029
+  },
+  {
+   "name": "P from 30 (middlegame)",
+   "group": "placement",
+   "weight": 0.14066
+  },
+  {
+   "name": "P from 30 (endgame)",
+   "group": "placement",
+   "weight": -0.04264
+  },
+  {
+   "name": "P to 39 (middlegame)",
+   "group": "placement",
+   "weight": 0.01994
+  },
+  {
+   "name": "P to 39 (endgame)",
+   "group": "placement",
+   "weight": 0.11679
+  },
+  {
+   "name": "K to 39 (middlegame)",
+   "group": "placement",
+   "weight": 0.06427
+  },
+  {
+   "name": "K to 39 (endgame)",
+   "group": "placement",
+   "weight": -0.01962
+  },
+  {
+   "name": "N to 47 (middlegame)",
+   "group": "placement",
+   "weight": 0.05245
+  },
+  {
+   "name": "N to 47 (endgame)",
+   "group": "placement",
+   "weight": -0.0752
+  },
+  {
+   "name": "B from 31 (middlegame)",
+   "group": "placement",
+   "weight": 0.44796
+  },
+  {
+   "name": "B from 31 (endgame)",
+   "group": "placement",
+   "weight": 0.03067
+  },
+  {
+   "name": "Q from 31 (middlegame)",
+   "group": "placement",
+   "weight": 0.09185
+  },
+  {
+   "name": "Q from 31 (endgame)",
+   "group": "placement",
+   "weight": 0.18
+  },
+  {
+   "name": "R from 31 (middlegame)",
+   "group": "placement",
+   "weight": 0.08547
+  },
+  {
+   "name": "R from 31 (endgame)",
+   "group": "placement",
+   "weight": 0.11435
+  },
+  {
+   "name": "N from 31 (middlegame)",
+   "group": "placement",
+   "weight": 0.08208
+  },
+  {
+   "name": "N from 31 (endgame)",
+   "group": "placement",
+   "weight": -0.15091
+  },
+  {
+   "name": "K from 31 (middlegame)",
+   "group": "placement",
+   "weight": -0.03005
+  },
+  {
+   "name": "K from 31 (endgame)",
+   "group": "placement",
+   "weight": 0.12905
+  },
+  {
+   "name": "P from 31 (middlegame)",
+   "group": "placement",
+   "weight": 0.30197
+  },
+  {
+   "name": "P from 31 (endgame)",
+   "group": "placement",
+   "weight": 0.02026
+  },
+  {
+   "name": "B to 59 (middlegame)",
+   "group": "placement",
+   "weight": -0.22458
+  },
+  {
+   "name": "B to 59 (endgame)",
+   "group": "placement",
+   "weight": 0.002
+  },
+  {
+   "name": "R from 32 (middlegame)",
+   "group": "placement",
+   "weight": 0.05367
+  },
+  {
+   "name": "R from 32 (endgame)",
+   "group": "placement",
+   "weight": -0.12221
+  },
+  {
+   "name": "Q from 32 (middlegame)",
+   "group": "placement",
+   "weight": -0.05035
+  },
+  {
+   "name": "Q from 32 (endgame)",
+   "group": "placement",
+   "weight": 0.03151
+  },
+  {
+   "name": "B from 32 (middlegame)",
+   "group": "placement",
+   "weight": 0.14021
+  },
+  {
+   "name": "B from 32 (endgame)",
+   "group": "placement",
+   "weight": 0.0267
+  },
+  {
+   "name": "N from 32 (middlegame)",
+   "group": "placement",
+   "weight": 0.02063
+  },
+  {
+   "name": "N from 32 (endgame)",
+   "group": "placement",
+   "weight": 0.21718
+  },
+  {
+   "name": "K from 32 (middlegame)",
+   "group": "placement",
+   "weight": 0.00926
+  },
+  {
+   "name": "K from 32 (endgame)",
+   "group": "placement",
+   "weight": 0.16795
+  },
+  {
+   "name": "P to 40 (middlegame)",
+   "group": "placement",
+   "weight": 0.10255
+  },
+  {
+   "name": "P to 40 (endgame)",
+   "group": "placement",
+   "weight": 0.09224
+  },
+  {
+   "name": "P from 32 (middlegame)",
+   "group": "placement",
+   "weight": 0.31731
+  },
+  {
+   "name": "P from 32 (endgame)",
+   "group": "placement",
+   "weight": 0.22758
+  },
+  {
+   "name": "passed pawn to rank 6",
+   "group": "pawns",
+   "weight": -0.10967
+  },
+  {
+   "name": "passed pawn to rank 6 (endgame)",
+   "group": "pawns",
+   "weight": 0.41285
+  },
+  {
+   "name": "K to 40 (middlegame)",
+   "group": "placement",
+   "weight": 0.01596
+  },
+  {
+   "name": "K to 40 (endgame)",
+   "group": "placement",
+   "weight": 0.03707
+  },
+  {
+   "name": "P to 41 (middlegame)",
+   "group": "placement",
+   "weight": 0.05869
+  },
+  {
+   "name": "P to 41 (endgame)",
+   "group": "placement",
+   "weight": 0.00739
+  },
+  {
+   "name": "K to 41 (middlegame)",
+   "group": "placement",
+   "weight": -0.00379
+  },
+  {
+   "name": "K to 41 (endgame)",
+   "group": "placement",
+   "weight": 0.21073
+  },
+  {
+   "name": "N to 49 (middlegame)",
+   "group": "placement",
+   "weight": 0.01621
+  },
+  {
+   "name": "N to 49 (endgame)",
+   "group": "placement",
+   "weight": 0.08984
+  },
+  {
+   "name": "R from 33 (middlegame)",
+   "group": "placement",
+   "weight": 0.10276
+  },
+  {
+   "name": "R from 33 (endgame)",
+   "group": "placement",
+   "weight": -0.10596
+  },
+  {
+   "name": "Q from 33 (middlegame)",
+   "group": "placement",
+   "weight": 0.09656
+  },
+  {
+   "name": "Q from 33 (endgame)",
+   "group": "placement",
+   "weight": 0.01928
+  },
+  {
+   "name": "B from 33 (middlegame)",
+   "group": "placement",
+   "weight": 0.0963
+  },
+  {
+   "name": "B from 33 (endgame)",
+   "group": "placement",
+   "weight": -0.05956
+  },
+  {
+   "name": "N from 33 (middlegame)",
+   "group": "placement",
+   "weight": -0.20238
+  },
+  {
+   "name": "N from 33 (endgame)",
+   "group": "placement",
+   "weight": -0.03048
+  },
+  {
+   "name": "K from 33 (middlegame)",
+   "group": "placement",
+   "weight": 0.02253
+  },
+  {
+   "name": "K from 33 (endgame)",
+   "group": "placement",
+   "weight": 0.06775
+  },
+  {
+   "name": "P from 33 (middlegame)",
+   "group": "placement",
+   "weight": 0.16229
+  },
+  {
+   "name": "P from 33 (endgame)",
+   "group": "placement",
+   "weight": 0.20467
+  },
+  {
+   "name": "P to 42 (middlegame)",
+   "group": "placement",
+   "weight": 0.20931
+  },
+  {
+   "name": "P to 42 (endgame)",
+   "group": "placement",
+   "weight": 0.09993
+  },
+  {
+   "name": "K to 42 (middlegame)",
+   "group": "placement",
+   "weight": 0.02755
+  },
+  {
+   "name": "K to 42 (endgame)",
+   "group": "placement",
+   "weight": 0.27818
+  },
+  {
+   "name": "N to 48 (middlegame)",
+   "group": "placement",
+   "weight": -0.1481
+  },
+  {
+   "name": "N to 48 (endgame)",
+   "group": "placement",
+   "weight": -0.15102
+  },
+  {
+   "name": "N to 50 (middlegame)",
+   "group": "placement",
+   "weight": 0.43201
+  },
+  {
+   "name": "N to 50 (endgame)",
+   "group": "placement",
+   "weight": -0.05679
+  },
+  {
+   "name": "R from 34 (middlegame)",
+   "group": "placement",
+   "weight": -0.09115
+  },
+  {
+   "name": "R from 34 (endgame)",
+   "group": "placement",
+   "weight": -0.09983
+  },
+  {
+   "name": "Q from 34 (middlegame)",
+   "group": "placement",
+   "weight": 0.14048
+  },
+  {
+   "name": "Q from 34 (endgame)",
+   "group": "placement",
+   "weight": -0.11546
+  },
+  {
+   "name": "B from 34 (middlegame)",
+   "group": "placement",
+   "weight": 0.06331
+  },
+  {
+   "name": "B from 34 (endgame)",
+   "group": "placement",
+   "weight": 0.02099
+  },
+  {
+   "name": "N from 34 (middlegame)",
+   "group": "placement",
+   "weight": -0.06169
+  },
+  {
+   "name": "N from 34 (endgame)",
+   "group": "placement",
+   "weight": -0.05657
+  },
+  {
+   "name": "K from 34 (middlegame)",
+   "group": "placement",
+   "weight": -0.0518
+  },
+  {
+   "name": "K from 34 (endgame)",
+   "group": "placement",
+   "weight": -0.15254
+  },
+  {
+   "name": "P from 34 (middlegame)",
+   "group": "placement",
+   "weight": 0.1792
+  },
+  {
+   "name": "P from 34 (endgame)",
+   "group": "placement",
+   "weight": -0.13745
+  },
+  {
+   "name": "P to 43 (middlegame)",
+   "group": "placement",
+   "weight": 0.08676
+  },
+  {
+   "name": "P to 43 (endgame)",
+   "group": "placement",
+   "weight": 0.01913
+  },
+  {
+   "name": "K to 43 (middlegame)",
+   "group": "placement",
+   "weight": -0.1055
+  },
+  {
+   "name": "K to 43 (endgame)",
+   "group": "placement",
+   "weight": 0.22343
+  },
+  {
+   "name": "N to 51 (middlegame)",
+   "group": "placement",
+   "weight": -0.21844
+  },
+  {
+   "name": "N to 51 (endgame)",
+   "group": "placement",
+   "weight": 0.08886
+  },
+  {
+   "name": "R from 35 (middlegame)",
+   "group": "placement",
+   "weight": -0.03735
+  },
+  {
+   "name": "R from 35 (endgame)",
+   "group": "placement",
+   "weight": -0.14175
+  },
+  {
+   "name": "Q from 35 (middlegame)",
+   "group": "placement",
+   "weight": 0.11419
+  },
+  {
+   "name": "Q from 35 (endgame)",
+   "group": "placement",
+   "weight": -0.22305
+  },
+  {
+   "name": "B from 35 (middlegame)",
+   "group": "placement",
+   "weight": -0.32711
+  },
+  {
+   "name": "B from 35 (endgame)",
+   "group": "placement",
+   "weight": -0.01332
+  },
+  {
+   "name": "N from 35 (middlegame)",
+   "group": "placement",
+   "weight": -0.27661
+  },
+  {
+   "name": "N from 35 (endgame)",
+   "group": "placement",
+   "weight": 0.00891
+  },
+  {
+   "name": "K from 35 (middlegame)",
+   "group": "placement",
+   "weight": 0.01565
+  },
+  {
+   "name": "K from 35 (endgame)",
+   "group": "placement",
+   "weight": 0.14975
+  },
+  {
+   "name": "P from 35 (middlegame)",
+   "group": "placement",
+   "weight": 0.46203
+  },
+  {
+   "name": "P from 35 (endgame)",
+   "group": "placement",
+   "weight": 0.05843
+  },
+  {
+   "name": "P to 44 (middlegame)",
+   "group": "placement",
+   "weight": 0.28333
+  },
+  {
+   "name": "P to 44 (endgame)",
+   "group": "placement",
+   "weight": -0.03444
+  },
+  {
+   "name": "K to 44 (middlegame)",
+   "group": "placement",
+   "weight": -0.06413
+  },
+  {
+   "name": "K to 44 (endgame)",
+   "group": "placement",
+   "weight": 0.19712
+  },
+  {
+   "name": "N to 52 (middlegame)",
+   "group": "placement",
+   "weight": 0.17216
+  },
+  {
+   "name": "N to 52 (endgame)",
+   "group": "placement",
+   "weight": 0.15054
+  },
+  {
+   "name": "B from 36 (middlegame)",
+   "group": "placement",
+   "weight": -0.06185
+  },
+  {
+   "name": "B from 36 (endgame)",
+   "group": "placement",
+   "weight": -0.16671
+  },
+  {
+   "name": "Q from 36 (middlegame)",
+   "group": "placement",
+   "weight": 0.03396
+  },
+  {
+   "name": "Q from 36 (endgame)",
+   "group": "placement",
+   "weight": -0.38501
+  },
+  {
+   "name": "R from 36 (middlegame)",
+   "group": "placement",
+   "weight": -0.01107
+  },
+  {
+   "name": "R from 36 (endgame)",
+   "group": "placement",
+   "weight": -0.20949
+  },
+  {
+   "name": "N from 36 (middlegame)",
+   "group": "placement",
+   "weight": -0.10434
+  },
+  {
+   "name": "N from 36 (endgame)",
+   "group": "placement",
+   "weight": -0.27051
+  },
+  {
+   "name": "K from 36 (middlegame)",
+   "group": "placement",
+   "weight": 0.00208
+  },
+  {
+   "name": "K from 36 (endgame)",
+   "group": "placement",
+   "weight": -0.07187
+  },
+  {
+   "name": "P from 36 (middlegame)",
+   "group": "placement",
+   "weight": 0.26908
+  },
+  {
+   "name": "P from 36 (endgame)",
+   "group": "placement",
+   "weight": 0.20916
+  },
+  {
+   "name": "P to 45 (middlegame)",
+   "group": "placement",
+   "weight": 0.34387
+  },
+  {
+   "name": "P to 45 (endgame)",
+   "group": "placement",
+   "weight": 0.33215
+  },
+  {
+   "name": "K to 45 (middlegame)",
+   "group": "placement",
+   "weight": 0.15195
+  },
+  {
+   "name": "K to 45 (endgame)",
+   "group": "placement",
+   "weight": 0.31674
+  },
+  {
+   "name": "N to 53 (middlegame)",
+   "group": "placement",
+   "weight": 0.05294
+  },
+  {
+   "name": "N to 53 (endgame)",
+   "group": "placement",
+   "weight": -0.06671
+  },
+  {
+   "name": "B from 37 (middlegame)",
+   "group": "placement",
+   "weight": -0.0654
+  },
+  {
+   "name": "B from 37 (endgame)",
+   "group": "placement",
+   "weight": -0.10137
+  },
+  {
+   "name": "Q from 37 (middlegame)",
+   "group": "placement",
+   "weight": 0.17009
+  },
+  {
+   "name": "Q from 37 (endgame)",
+   "group": "placement",
+   "weight": -0.14899
+  },
+  {
+   "name": "R from 37 (middlegame)",
+   "group": "placement",
+   "weight": -0.16849
+  },
+  {
+   "name": "R from 37 (endgame)",
+   "group": "placement",
+   "weight": -0.14161
+  },
+  {
+   "name": "N from 37 (middlegame)",
+   "group": "placement",
+   "weight": -0.21712
+  },
+  {
+   "name": "N from 37 (endgame)",
+   "group": "placement",
+   "weight": -0.17786
+  },
+  {
+   "name": "K from 37 (middlegame)",
+   "group": "placement",
+   "weight": -0.0398
+  },
+  {
+   "name": "K from 37 (endgame)",
+   "group": "placement",
+   "weight": -0.06295
+  },
+  {
+   "name": "P from 37 (middlegame)",
+   "group": "placement",
+   "weight": 0.04725
+  },
+  {
+   "name": "P from 37 (endgame)",
+   "group": "placement",
+   "weight": -0.13434
+  },
+  {
+   "name": "P to 46 (middlegame)",
+   "group": "placement",
+   "weight": 0.30483
+  },
+  {
+   "name": "P to 46 (endgame)",
+   "group": "placement",
+   "weight": 0.12201
+  },
+  {
+   "name": "K to 46 (middlegame)",
+   "group": "placement",
+   "weight": 0.02121
+  },
+  {
+   "name": "K to 46 (endgame)",
+   "group": "placement",
+   "weight": 0.31316
+  },
+  {
+   "name": "N to 54 (middlegame)",
+   "group": "placement",
+   "weight": 0.05919
+  },
+  {
+   "name": "N to 54 (endgame)",
+   "group": "placement",
+   "weight": 0.11324
+  },
+  {
+   "name": "B from 38 (middlegame)",
+   "group": "placement",
+   "weight": 0.1729
+  },
+  {
+   "name": "B from 38 (endgame)",
+   "group": "placement",
+   "weight": -0.17196
+  },
+  {
+   "name": "Q from 38 (middlegame)",
+   "group": "placement",
+   "weight": 0.24431
+  },
+  {
+   "name": "Q from 38 (endgame)",
+   "group": "placement",
+   "weight": -0.40255
+  },
+  {
+   "name": "R from 38 (middlegame)",
+   "group": "placement",
+   "weight": -0.04863
+  },
+  {
+   "name": "R from 38 (endgame)",
+   "group": "placement",
+   "weight": -0.07993
+  },
+  {
+   "name": "N from 38 (middlegame)",
+   "group": "placement",
+   "weight": -0.1926
+  },
+  {
+   "name": "N from 38 (endgame)",
+   "group": "placement",
+   "weight": -0.17028
+  },
+  {
+   "name": "K from 38 (middlegame)",
+   "group": "placement",
+   "weight": 0.09544
+  },
+  {
+   "name": "K from 38 (endgame)",
+   "group": "placement",
+   "weight": 0.02581
+  },
+  {
+   "name": "P from 38 (middlegame)",
+   "group": "placement",
+   "weight": -0.12882
+  },
+  {
+   "name": "P from 38 (endgame)",
+   "group": "placement",
+   "weight": 0.0897
+  },
+  {
+   "name": "P to 47 (middlegame)",
+   "group": "placement",
+   "weight": 0.17823
+  },
+  {
+   "name": "P to 47 (endgame)",
+   "group": "placement",
+   "weight": -0.01077
+  },
+  {
+   "name": "K to 47 (middlegame)",
+   "group": "placement",
+   "weight": -0.0012
+  },
+  {
+   "name": "K to 47 (endgame)",
+   "group": "placement",
+   "weight": 0.09916
+  },
+  {
+   "name": "N to 55 (middlegame)",
+   "group": "placement",
+   "weight": -0.22553
+  },
+  {
+   "name": "N to 55 (endgame)",
+   "group": "placement",
+   "weight": 0.08057
+  },
+  {
+   "name": "B from 39 (middlegame)",
+   "group": "placement",
+   "weight": 0.12175
+  },
+  {
+   "name": "B from 39 (endgame)",
+   "group": "placement",
+   "weight": -0.03508
+  },
+  {
+   "name": "Q from 39 (middlegame)",
+   "group": "placement",
+   "weight": 0.07566
+  },
+  {
+   "name": "Q from 39 (endgame)",
+   "group": "placement",
+   "weight": -0.36012
+  },
+  {
+   "name": "R from 39 (middlegame)",
+   "group": "placement",
+   "weight": -0.08323
+  },
+  {
+   "name": "R from 39 (endgame)",
+   "group": "placement",
+   "weight": -0.22354
+  },
+  {
+   "name": "N from 39 (middlegame)",
+   "group": "placement",
+   "weight": 0.06899
+  },
+  {
+   "name": "N from 39 (endgame)",
+   "group": "placement",
+   "weight": 0.02918
+  },
+  {
+   "name": "K from 39 (middlegame)",
+   "group": "placement",
+   "weight": -0.05195
+  },
+  {
+   "name": "K from 39 (endgame)",
+   "group": "placement",
+   "weight": 0.06261
+  },
+  {
+   "name": "P from 39 (middlegame)",
+   "group": "placement",
+   "weight": 0.25922
+  },
+  {
+   "name": "P from 39 (endgame)",
+   "group": "placement",
+   "weight": 0.10989
+  },
+  {
+   "name": "R from 40 (middlegame)",
+   "group": "placement",
+   "weight": -0.01493
+  },
+  {
+   "name": "R from 40 (endgame)",
+   "group": "placement",
+   "weight": -0.16823
+  },
+  {
+   "name": "Q from 40 (middlegame)",
+   "group": "placement",
+   "weight": 0.23904
+  },
+  {
+   "name": "Q from 40 (endgame)",
+   "group": "placement",
+   "weight": -0.07736
+  },
+  {
+   "name": "B from 40 (middlegame)",
+   "group": "placement",
+   "weight": -0.02127
+  },
+  {
+   "name": "B from 40 (endgame)",
+   "group": "placement",
+   "weight": 0.00594
+  },
+  {
+   "name": "N from 40 (middlegame)",
+   "group": "placement",
+   "weight": -0.03335
+  },
+  {
+   "name": "N from 40 (endgame)",
+   "group": "placement",
+   "weight": 0.08548
+  },
+  {
+   "name": "K from 40 (middlegame)",
+   "group": "placement",
+   "weight": 0.00578
+  },
+  {
+   "name": "K from 40 (endgame)",
+   "group": "placement",
+   "weight": 0.0275
+  },
+  {
+   "name": "P to 48 (middlegame)",
+   "group": "placement",
+   "weight": 0.17847
+  },
+  {
+   "name": "P to 48 (endgame)",
+   "group": "placement",
+   "weight": 0.14774
+  },
+  {
+   "name": "P from 40 (middlegame)",
+   "group": "placement",
+   "weight": 0.13457
+  },
+  {
+   "name": "P from 40 (endgame)",
+   "group": "placement",
+   "weight": -0.18458
+  },
+  {
+   "name": "passed pawn to rank 7",
+   "group": "pawns",
+   "weight": 0.39792
+  },
+  {
+   "name": "passed pawn to rank 7 (endgame)",
+   "group": "pawns",
+   "weight": 0.22117
+  },
+  {
+   "name": "K to 48 (middlegame)",
+   "group": "placement",
+   "weight": 0.00748
+  },
+  {
+   "name": "K to 48 (endgame)",
+   "group": "placement",
+   "weight": 0.03314
+  },
+  {
+   "name": "P to 49 (middlegame)",
+   "group": "placement",
+   "weight": -0.22057
+  },
+  {
+   "name": "P to 49 (endgame)",
+   "group": "placement",
+   "weight": -0.1425
+  },
+  {
+   "name": "K to 49 (middlegame)",
+   "group": "placement",
+   "weight": 0.02716
+  },
+  {
+   "name": "K to 49 (endgame)",
+   "group": "placement",
+   "weight": 0.18375
+  },
+  {
+   "name": "N to 57 (middlegame)",
+   "group": "placement",
+   "weight": -0.13199
+  },
+  {
+   "name": "N to 57 (endgame)",
+   "group": "placement",
+   "weight": -0.05962
+  },
+  {
+   "name": "R from 41 (middlegame)",
+   "group": "placement",
+   "weight": -0.14957
+  },
+  {
+   "name": "R from 41 (endgame)",
+   "group": "placement",
+   "weight": -0.11552
+  },
+  {
+   "name": "Q from 41 (middlegame)",
+   "group": "placement",
+   "weight": 0.21126
+  },
+  {
+   "name": "Q from 41 (endgame)",
+   "group": "placement",
+   "weight": 0.13913
+  },
+  {
+   "name": "B from 41 (middlegame)",
+   "group": "placement",
+   "weight": -0.09994
+  },
+  {
+   "name": "B from 41 (endgame)",
+   "group": "placement",
+   "weight": -0.02392
+  },
+  {
+   "name": "N from 41 (middlegame)",
+   "group": "placement",
+   "weight": -0.15049
+  },
+  {
+   "name": "N from 41 (endgame)",
+   "group": "placement",
+   "weight": 0.00282
+  },
+  {
+   "name": "K from 41 (middlegame)",
+   "group": "placement",
+   "weight": -0.00662
+  },
+  {
+   "name": "K from 41 (endgame)",
+   "group": "placement",
+   "weight": -0.00093
+  },
+  {
+   "name": "P from 41 (middlegame)",
+   "group": "placement",
+   "weight": 0.10441
+  },
+  {
+   "name": "P from 41 (endgame)",
+   "group": "placement",
+   "weight": 0.21983
+  },
+  {
+   "name": "P to 50 (middlegame)",
+   "group": "placement",
+   "weight": 0.02862
+  },
+  {
+   "name": "P to 50 (endgame)",
+   "group": "placement",
+   "weight": -0.0134
+  },
+  {
+   "name": "K to 50 (middlegame)",
+   "group": "placement",
+   "weight": 0.01607
+  },
+  {
+   "name": "K to 50 (endgame)",
+   "group": "placement",
+   "weight": 0.14511
+  },
+  {
+   "name": "N to 56 (middlegame)",
+   "group": "placement",
+   "weight": -0.09917
+  },
+  {
+   "name": "N to 56 (endgame)",
+   "group": "placement",
+   "weight": -0.20118
+  },
+  {
+   "name": "N to 58 (middlegame)",
+   "group": "placement",
+   "weight": -0.26169
+  },
+  {
+   "name": "N to 58 (endgame)",
+   "group": "placement",
+   "weight": -0.09518
+  },
+  {
+   "name": "R from 42 (middlegame)",
+   "group": "placement",
+   "weight": 0.1302
+  },
+  {
+   "name": "R from 42 (endgame)",
+   "group": "placement",
+   "weight": -0.27258
+  },
+  {
+   "name": "Q from 42 (middlegame)",
+   "group": "placement",
+   "weight": 0.29894
+  },
+  {
+   "name": "Q from 42 (endgame)",
+   "group": "placement",
+   "weight": -0.36858
+  },
+  {
+   "name": "B from 42 (middlegame)",
+   "group": "placement",
+   "weight": -0.05831
+  },
+  {
+   "name": "B from 42 (endgame)",
+   "group": "placement",
+   "weight": 0.16719
+  },
+  {
+   "name": "N from 42 (middlegame)",
+   "group": "placement",
+   "weight": 0.1432
+  },
+  {
+   "name": "N from 42 (endgame)",
+   "group": "placement",
+   "weight": -0.09727
+  },
+  {
+   "name": "K from 42 (middlegame)",
+   "group": "placement",
+   "weight": -0.00609
+  },
+  {
+   "name": "K from 42 (endgame)",
+   "group": "placement",
+   "weight": -0.06517
+  },
+  {
+   "name": "P from 42 (middlegame)",
+   "group": "placement",
+   "weight": -0.07983
+  },
+  {
+   "name": "P from 42 (endgame)",
+   "group": "placement",
+   "weight": 0.06211
+  },
+  {
+   "name": "P to 51 (middlegame)",
+   "group": "placement",
+   "weight": -0.02389
+  },
+  {
+   "name": "P to 51 (endgame)",
+   "group": "placement",
+   "weight": 0.08429
+  },
+  {
+   "name": "K to 51 (middlegame)",
+   "group": "placement",
+   "weight": -0.01083
+  },
+  {
+   "name": "K to 51 (endgame)",
+   "group": "placement",
+   "weight": 0.12214
+  },
+  {
+   "name": "N to 59 (middlegame)",
+   "group": "placement",
+   "weight": 0.37831
+  },
+  {
+   "name": "N to 59 (endgame)",
+   "group": "placement",
+   "weight": -0.08496
+  },
+  {
+   "name": "R from 43 (middlegame)",
+   "group": "placement",
+   "weight": -0.26016
+  },
+  {
+   "name": "R from 43 (endgame)",
+   "group": "placement",
+   "weight": -0.16583
+  },
+  {
+   "name": "Q from 43 (middlegame)",
+   "group": "placement",
+   "weight": -0.00312
+  },
+  {
+   "name": "Q from 43 (endgame)",
+   "group": "placement",
+   "weight": -0.09435
+  },
+  {
+   "name": "B from 43 (middlegame)",
+   "group": "placement",
+   "weight": -0.08169
+  },
+  {
+   "name": "B from 43 (endgame)",
+   "group": "placement",
+   "weight": 0.01606
+  },
+  {
+   "name": "N from 43 (middlegame)",
+   "group": "placement",
+   "weight": -0.09932
+  },
+  {
+   "name": "N from 43 (endgame)",
+   "group": "placement",
+   "weight": -0.2406
+  },
+  {
+   "name": "K from 43 (middlegame)",
+   "group": "placement",
+   "weight": -0.09243
+  },
+  {
+   "name": "K from 43 (endgame)",
+   "group": "placement",
+   "weight": -0.12388
+  },
+  {
+   "name": "P from 43 (middlegame)",
+   "group": "placement",
+   "weight": -0.02296
+  },
+  {
+   "name": "P from 43 (endgame)",
+   "group": "placement",
+   "weight": -0.14806
+  },
+  {
+   "name": "P to 52 (middlegame)",
+   "group": "placement",
+   "weight": -0.11817
+  },
+  {
+   "name": "P to 52 (endgame)",
+   "group": "placement",
+   "weight": -0.03311
+  },
+  {
+   "name": "K to 52 (middlegame)",
+   "group": "placement",
+   "weight": -0.0201
+  },
+  {
+   "name": "K to 52 (endgame)",
+   "group": "placement",
+   "weight": 0.14231
+  },
+  {
+   "name": "N to 60 (middlegame)",
+   "group": "placement",
+   "weight": -0.04829
+  },
+  {
+   "name": "N to 60 (endgame)",
+   "group": "placement",
+   "weight": -0.06394
+  },
+  {
+   "name": "R from 44 (middlegame)",
+   "group": "placement",
+   "weight": -0.07017
+  },
+  {
+   "name": "R from 44 (endgame)",
+   "group": "placement",
+   "weight": 0.04689
+  },
+  {
+   "name": "Q from 44 (middlegame)",
+   "group": "placement",
+   "weight": 0.00756
+  },
+  {
+   "name": "Q from 44 (endgame)",
+   "group": "placement",
+   "weight": -0.2218
+  },
+  {
+   "name": "B from 44 (middlegame)",
+   "group": "placement",
+   "weight": -0.06147
+  },
+  {
+   "name": "B from 44 (endgame)",
+   "group": "placement",
+   "weight": -0.08175
+  },
+  {
+   "name": "N from 44 (middlegame)",
+   "group": "placement",
+   "weight": 0.16516
+  },
+  {
+   "name": "N from 44 (endgame)",
+   "group": "placement",
+   "weight": 0.02491
+  },
+  {
+   "name": "K from 44 (middlegame)",
+   "group": "placement",
+   "weight": -0.00077
+  },
+  {
+   "name": "K from 44 (endgame)",
+   "group": "placement",
+   "weight": -0.21672
+  },
+  {
+   "name": "P from 44 (middlegame)",
+   "group": "placement",
+   "weight": 0.04529
+  },
+  {
+   "name": "P from 44 (endgame)",
+   "group": "placement",
+   "weight": 0.29943
+  },
+  {
+   "name": "P to 53 (middlegame)",
+   "group": "placement",
+   "weight": 0.07318
+  },
+  {
+   "name": "P to 53 (endgame)",
+   "group": "placement",
+   "weight": 0.04997
+  },
+  {
+   "name": "K to 53 (middlegame)",
+   "group": "placement",
+   "weight": 0.02032
+  },
+  {
+   "name": "K to 53 (endgame)",
+   "group": "placement",
+   "weight": 0.12085
+  },
+  {
+   "name": "N to 61 (middlegame)",
+   "group": "placement",
+   "weight": -0.25329
+  },
+  {
+   "name": "N to 61 (endgame)",
+   "group": "placement",
+   "weight": 0.05981
+  },
+  {
+   "name": "B from 45 (middlegame)",
+   "group": "placement",
+   "weight": -0.20343
+  },
+  {
+   "name": "B from 45 (endgame)",
+   "group": "placement",
+   "weight": 0.00031
+  },
+  {
+   "name": "Q from 45 (middlegame)",
+   "group": "placement",
+   "weight": -0.53016
+  },
+  {
+   "name": "Q from 45 (endgame)",
+   "group": "placement",
+   "weight": -0.20877
+  },
+  {
+   "name": "R from 45 (middlegame)",
+   "group": "placement",
+   "weight": -0.02151
+  },
+  {
+   "name": "R from 45 (endgame)",
+   "group": "placement",
+   "weight": -0.18179
+  },
+  {
+   "name": "N from 45 (middlegame)",
+   "group": "placement",
+   "weight": 0.12971
+  },
+  {
+   "name": "N from 45 (endgame)",
+   "group": "placement",
+   "weight": 0.0063
+  },
+  {
+   "name": "K from 45 (middlegame)",
+   "group": "placement",
+   "weight": -0.00093
+  },
+  {
+   "name": "K from 45 (endgame)",
+   "group": "placement",
+   "weight": -0.22788
+  },
+  {
+   "name": "P from 45 (middlegame)",
+   "group": "placement",
+   "weight": 0.0544
+  },
+  {
+   "name": "P from 45 (endgame)",
+   "group": "placement",
+   "weight": 0.02872
+  },
+  {
+   "name": "P to 54 (middlegame)",
+   "group": "placement",
+   "weight": 0.1217
+  },
+  {
+   "name": "P to 54 (endgame)",
+   "group": "placement",
+   "weight": 0.07593
+  },
+  {
+   "name": "K to 54 (middlegame)",
+   "group": "placement",
+   "weight": 0.03783
+  },
+  {
+   "name": "K to 54 (endgame)",
+   "group": "placement",
+   "weight": 0.18519
+  },
+  {
+   "name": "N to 62 (middlegame)",
+   "group": "placement",
+   "weight": -0.09214
+  },
+  {
+   "name": "N to 62 (endgame)",
+   "group": "placement",
+   "weight": -0.21964
+  },
+  {
+   "name": "B from 46 (middlegame)",
+   "group": "placement",
+   "weight": -0.20929
+  },
+  {
+   "name": "B from 46 (endgame)",
+   "group": "placement",
+   "weight": -0.11698
+  },
+  {
+   "name": "Q from 46 (middlegame)",
+   "group": "placement",
+   "weight": 0.11302
+  },
+  {
+   "name": "Q from 46 (endgame)",
+   "group": "placement",
+   "weight": -0.03025
+  },
+  {
+   "name": "R from 46 (middlegame)",
+   "group": "placement",
+   "weight": 0.04136
+  },
+  {
+   "name": "R from 46 (endgame)",
+   "group": "placement",
+   "weight": -0.01197
+  },
+  {
+   "name": "N from 46 (middlegame)",
+   "group": "placement",
+   "weight": -0.37791
+  },
+  {
+   "name": "N from 46 (endgame)",
+   "group": "placement",
+   "weight": 0.14944
+  },
+  {
+   "name": "K from 46 (middlegame)",
+   "group": "placement",
+   "weight": -0.02133
+  },
+  {
+   "name": "K from 46 (endgame)",
+   "group": "placement",
+   "weight": -0.26372
+  },
+  {
+   "name": "P from 46 (middlegame)",
+   "group": "placement",
+   "weight": -0.285
+  },
+  {
+   "name": "P from 46 (endgame)",
+   "group": "placement",
+   "weight": 0.06918
+  },
+  {
+   "name": "P to 55 (middlegame)",
+   "group": "placement",
+   "weight": 0.13741
+  },
+  {
+   "name": "P to 55 (endgame)",
+   "group": "placement",
+   "weight": 0.05225
+  },
+  {
+   "name": "K to 55 (middlegame)",
+   "group": "placement",
+   "weight": -0.0468
+  },
+  {
+   "name": "K to 55 (endgame)",
+   "group": "placement",
+   "weight": 0.05297
+  },
+  {
+   "name": "N to 63 (middlegame)",
+   "group": "placement",
+   "weight": -0.03927
+  },
+  {
+   "name": "N to 63 (endgame)",
+   "group": "placement",
+   "weight": -0.3058
+  },
+  {
+   "name": "B from 47 (middlegame)",
+   "group": "placement",
+   "weight": 0.08974
+  },
+  {
+   "name": "B from 47 (endgame)",
+   "group": "placement",
+   "weight": -0.17374
+  },
+  {
+   "name": "Q from 47 (middlegame)",
+   "group": "placement",
+   "weight": -0.1369
+  },
+  {
+   "name": "Q from 47 (endgame)",
+   "group": "placement",
+   "weight": 0.14597
+  },
+  {
+   "name": "R from 47 (middlegame)",
+   "group": "placement",
+   "weight": -0.04661
+  },
+  {
+   "name": "R from 47 (endgame)",
+   "group": "placement",
+   "weight": -0.12246
+  },
+  {
+   "name": "N from 47 (middlegame)",
+   "group": "placement",
+   "weight": -0.07502
+  },
+  {
+   "name": "N from 47 (endgame)",
+   "group": "placement",
+   "weight": -0.0156
+  },
+  {
+   "name": "K from 47 (middlegame)",
+   "group": "placement",
+   "weight": 0.0136
+  },
+  {
+   "name": "K from 47 (endgame)",
+   "group": "placement",
+   "weight": 0.10792
+  },
+  {
+   "name": "P from 47 (middlegame)",
+   "group": "placement",
+   "weight": 0.22586
+  },
+  {
+   "name": "P from 47 (endgame)",
+   "group": "placement",
+   "weight": -0.12546
+  },
+  {
+   "name": "R from 48 (middlegame)",
+   "group": "placement",
+   "weight": 0.01773
+  },
+  {
+   "name": "R from 48 (endgame)",
+   "group": "placement",
+   "weight": -0.12845
+  },
+  {
+   "name": "Q from 48 (middlegame)",
+   "group": "placement",
+   "weight": -0.00141
+  },
+  {
+   "name": "Q from 48 (endgame)",
+   "group": "placement",
+   "weight": 0.00683
+  },
+  {
+   "name": "B from 48 (middlegame)",
+   "group": "placement",
+   "weight": 0.21403
+  },
+  {
+   "name": "B from 48 (endgame)",
+   "group": "placement",
+   "weight": 0.21176
+  },
+  {
+   "name": "N from 48 (middlegame)",
+   "group": "placement",
+   "weight": 0.12979
+  },
+  {
+   "name": "N from 48 (endgame)",
+   "group": "placement",
+   "weight": 0.32509
+  },
+  {
+   "name": "K from 48 (middlegame)",
+   "group": "placement",
+   "weight": 0.02396
+  },
+  {
+   "name": "K from 48 (endgame)",
+   "group": "placement",
+   "weight": 0.17987
+  },
+  {
+   "name": "promote to Q",
+   "group": "pawns",
+   "weight": 1.04813
+  },
+  {
+   "name": "P from 48 (middlegame)",
+   "group": "placement",
+   "weight": 0.2611
+  },
+  {
+   "name": "P from 48 (endgame)",
+   "group": "placement",
+   "weight": -0.11727
+  },
+  {
+   "name": "passed pawn to rank 8",
+   "group": "pawns",
+   "weight": 0.54098
+  },
+  {
+   "name": "passed pawn to rank 8 (endgame)",
+   "group": "pawns",
+   "weight": -0.16736
+  },
+  {
+   "name": "promote to R",
+   "group": "pawns",
+   "weight": 0.12201
+  },
+  {
+   "name": "promote to B",
+   "group": "pawns",
+   "weight": -0.25076
+  },
+  {
+   "name": "promote to N",
+   "group": "pawns",
+   "weight": -0.3784
+  },
+  {
+   "name": "K to 56 (middlegame)",
+   "group": "placement",
+   "weight": 0.00354
+  },
+  {
+   "name": "K to 56 (endgame)",
+   "group": "placement",
+   "weight": 0.03796
+  },
+  {
+   "name": "K to 57 (middlegame)",
+   "group": "placement",
+   "weight": 0.00823
+  },
+  {
+   "name": "K to 57 (endgame)",
+   "group": "placement",
+   "weight": 0.00862
+  },
+  {
+   "name": "R from 49 (middlegame)",
+   "group": "placement",
+   "weight": -0.172
+  },
+  {
+   "name": "R from 49 (endgame)",
+   "group": "placement",
+   "weight": -0.16959
+  },
+  {
+   "name": "Q from 49 (middlegame)",
+   "group": "placement",
+   "weight": 0.33556
+  },
+  {
+   "name": "Q from 49 (endgame)",
+   "group": "placement",
+   "weight": -0.3246
+  },
+  {
+   "name": "B from 49 (middlegame)",
+   "group": "placement",
+   "weight": 0.0778
+  },
+  {
+   "name": "B from 49 (endgame)",
+   "group": "placement",
+   "weight": -0.08058
+  },
+  {
+   "name": "N from 49 (middlegame)",
+   "group": "placement",
+   "weight": 0.12616
+  },
+  {
+   "name": "N from 49 (endgame)",
+   "group": "placement",
+   "weight": 0.09245
+  },
+  {
+   "name": "K from 49 (middlegame)",
+   "group": "placement",
+   "weight": 0.01097
+  },
+  {
+   "name": "K from 49 (endgame)",
+   "group": "placement",
+   "weight": 0.11149
+  },
+  {
+   "name": "P from 49 (middlegame)",
+   "group": "placement",
+   "weight": -0.10883
+  },
+  {
+   "name": "P from 49 (endgame)",
+   "group": "placement",
+   "weight": -0.03049
+  },
+  {
+   "name": "K to 58 (middlegame)",
+   "group": "placement",
+   "weight": -0.00096
+  },
+  {
+   "name": "K to 58 (endgame)",
+   "group": "placement",
+   "weight": 0.02229
+  },
+  {
+   "name": "R from 50 (middlegame)",
+   "group": "placement",
+   "weight": -0.26747
+  },
+  {
+   "name": "R from 50 (endgame)",
+   "group": "placement",
+   "weight": -0.16742
+  },
+  {
+   "name": "Q from 50 (middlegame)",
+   "group": "placement",
+   "weight": 0.24188
+  },
+  {
+   "name": "Q from 50 (endgame)",
+   "group": "placement",
+   "weight": 0.10734
+  },
+  {
+   "name": "B from 50 (middlegame)",
+   "group": "placement",
+   "weight": 0.18673
+  },
+  {
+   "name": "B from 50 (endgame)",
+   "group": "placement",
+   "weight": 0.18261
+  },
+  {
+   "name": "N from 50 (middlegame)",
+   "group": "placement",
+   "weight": 0.12154
+  },
+  {
+   "name": "N from 50 (endgame)",
+   "group": "placement",
+   "weight": -0.02509
+  },
+  {
+   "name": "K from 50 (middlegame)",
+   "group": "placement",
+   "weight": -0.00188
+  },
+  {
+   "name": "K from 50 (endgame)",
+   "group": "placement",
+   "weight": -0.02627
+  },
+  {
+   "name": "P from 50 (middlegame)",
+   "group": "placement",
+   "weight": 0.11763
+  },
+  {
+   "name": "P from 50 (endgame)",
+   "group": "placement",
+   "weight": -0.08422
+  },
+  {
+   "name": "K to 59 (middlegame)",
+   "group": "placement",
+   "weight": 0.00546
+  },
+  {
+   "name": "K to 59 (endgame)",
+   "group": "placement",
+   "weight": 0.00347
+  },
+  {
+   "name": "R from 51 (middlegame)",
+   "group": "placement",
+   "weight": -0.01005
+  },
+  {
+   "name": "R from 51 (endgame)",
+   "group": "placement",
+   "weight": -0.35941
+  },
+  {
+   "name": "Q from 51 (middlegame)",
+   "group": "placement",
+   "weight": -0.04956
+  },
+  {
+   "name": "Q from 51 (endgame)",
+   "group": "placement",
+   "weight": -0.04866
+  },
+  {
+   "name": "B from 51 (middlegame)",
+   "group": "placement",
+   "weight": 0.22741
+  },
+  {
+   "name": "B from 51 (endgame)",
+   "group": "placement",
+   "weight": 0.04825
+  },
+  {
+   "name": "N from 51 (middlegame)",
+   "group": "placement",
+   "weight": -0.06868
+  },
+  {
+   "name": "N from 51 (endgame)",
+   "group": "placement",
+   "weight": -0.00555
+  },
+  {
+   "name": "K from 51 (middlegame)",
+   "group": "placement",
+   "weight": -0.00146
+  },
+  {
+   "name": "K from 51 (endgame)",
+   "group": "placement",
+   "weight": 0.17168
+  },
+  {
+   "name": "P from 51 (middlegame)",
+   "group": "placement",
+   "weight": 0.03666
+  },
+  {
+   "name": "P from 51 (endgame)",
+   "group": "placement",
+   "weight": 0.06687
+  },
+  {
+   "name": "K to 60 (middlegame)",
+   "group": "placement",
+   "weight": -0.02537
+  },
+  {
+   "name": "K to 60 (endgame)",
+   "group": "placement",
+   "weight": -0.05394
+  },
+  {
+   "name": "R from 52 (middlegame)",
+   "group": "placement",
+   "weight": -0.04768
+  },
+  {
+   "name": "R from 52 (endgame)",
+   "group": "placement",
+   "weight": -0.26406
+  },
+  {
+   "name": "Q from 52 (middlegame)",
+   "group": "placement",
+   "weight": -0.22663
+  },
+  {
+   "name": "Q from 52 (endgame)",
+   "group": "placement",
+   "weight": -0.26273
+  },
+  {
+   "name": "B from 52 (middlegame)",
+   "group": "placement",
+   "weight": 0.0652
+  },
+  {
+   "name": "B from 52 (endgame)",
+   "group": "placement",
+   "weight": -0.02375
+  },
+  {
+   "name": "N from 52 (middlegame)",
+   "group": "placement",
+   "weight": -0.00352
+  },
+  {
+   "name": "N from 52 (endgame)",
+   "group": "placement",
+   "weight": -0.10326
+  },
+  {
+   "name": "K from 52 (middlegame)",
+   "group": "placement",
+   "weight": -0.09132
+  },
+  {
+   "name": "K from 52 (endgame)",
+   "group": "placement",
+   "weight": -0.06253
+  },
+  {
+   "name": "P from 52 (middlegame)",
+   "group": "placement",
+   "weight": 0.08009
+  },
+  {
+   "name": "P from 52 (endgame)",
+   "group": "placement",
+   "weight": 0.20038
+  },
+  {
+   "name": "K to 61 (middlegame)",
+   "group": "placement",
+   "weight": -0.00795
+  },
+  {
+   "name": "K to 61 (endgame)",
+   "group": "placement",
+   "weight": 0.05647
+  },
+  {
+   "name": "R from 53 (middlegame)",
+   "group": "placement",
+   "weight": -0.30457
+  },
+  {
+   "name": "R from 53 (endgame)",
+   "group": "placement",
+   "weight": -0.01053
+  },
+  {
+   "name": "Q from 53 (middlegame)",
+   "group": "placement",
+   "weight": -0.39132
+  },
+  {
+   "name": "Q from 53 (endgame)",
+   "group": "placement",
+   "weight": -0.23583
+  },
+  {
+   "name": "B from 53 (middlegame)",
+   "group": "placement",
+   "weight": 0.22785
+  },
+  {
+   "name": "B from 53 (endgame)",
+   "group": "placement",
+   "weight": 0.20629
+  },
+  {
+   "name": "N from 53 (middlegame)",
+   "group": "placement",
+   "weight": 0.45984
+  },
+  {
+   "name": "N from 53 (endgame)",
+   "group": "placement",
+   "weight": -0.06814
+  },
+  {
+   "name": "K from 53 (middlegame)",
+   "group": "placement",
+   "weight": -0.0107
+  },
+  {
+   "name": "K from 53 (endgame)",
+   "group": "placement",
+   "weight": -0.03657
+  },
+  {
+   "name": "P from 53 (middlegame)",
+   "group": "placement",
+   "weight": 0.33185
+  },
+  {
+   "name": "P from 53 (endgame)",
+   "group": "placement",
+   "weight": 0.17404
+  },
+  {
+   "name": "K to 62 (middlegame)",
+   "group": "placement",
+   "weight": -0.0183
+  },
+  {
+   "name": "K to 62 (endgame)",
+   "group": "placement",
+   "weight": -0.01062
+  },
+  {
+   "name": "B from 54 (middlegame)",
+   "group": "placement",
+   "weight": -0.16692
+  },
+  {
+   "name": "B from 54 (endgame)",
+   "group": "placement",
+   "weight": -0.13571
+  },
+  {
+   "name": "Q from 54 (middlegame)",
+   "group": "placement",
+   "weight": 0.16362
+  },
+  {
+   "name": "Q from 54 (endgame)",
+   "group": "placement",
+   "weight": 0.00919
+  },
+  {
+   "name": "R from 54 (middlegame)",
+   "group": "placement",
+   "weight": 0.12354
+  },
+  {
+   "name": "R from 54 (endgame)",
+   "group": "placement",
+   "weight": 0.02989
+  },
+  {
+   "name": "N from 54 (middlegame)",
+   "group": "placement",
+   "weight": 0.29967
+  },
+  {
+   "name": "N from 54 (endgame)",
+   "group": "placement",
+   "weight": 0.0743
+  },
+  {
+   "name": "K from 54 (middlegame)",
+   "group": "placement",
+   "weight": -0.02113
+  },
+  {
+   "name": "K from 54 (endgame)",
+   "group": "placement",
+   "weight": -0.05657
+  },
+  {
+   "name": "P from 54 (middlegame)",
+   "group": "placement",
+   "weight": -0.11149
+  },
+  {
+   "name": "P from 54 (endgame)",
+   "group": "placement",
+   "weight": -0.50289
+  },
+  {
+   "name": "K to 63 (middlegame)",
+   "group": "placement",
+   "weight": -0.03225
+  },
+  {
+   "name": "K to 63 (endgame)",
+   "group": "placement",
+   "weight": -0.085
+  },
+  {
+   "name": "B from 55 (middlegame)",
+   "group": "placement",
+   "weight": 0.29902
+  },
+  {
+   "name": "B from 55 (endgame)",
+   "group": "placement",
+   "weight": 0.03044
+  },
+  {
+   "name": "Q from 55 (middlegame)",
+   "group": "placement",
+   "weight": 0.03577
+  },
+  {
+   "name": "Q from 55 (endgame)",
+   "group": "placement",
+   "weight": -0.16987
+  },
+  {
+   "name": "R from 55 (middlegame)",
+   "group": "placement",
+   "weight": -0.27126
+  },
+  {
+   "name": "R from 55 (endgame)",
+   "group": "placement",
+   "weight": -0.06872
+  },
+  {
+   "name": "N from 55 (middlegame)",
+   "group": "placement",
+   "weight": 0.11618
+  },
+  {
+   "name": "N from 55 (endgame)",
+   "group": "placement",
+   "weight": -0.10512
+  },
+  {
+   "name": "K from 55 (middlegame)",
+   "group": "placement",
+   "weight": 0.01245
+  },
+  {
+   "name": "K from 55 (endgame)",
+   "group": "placement",
+   "weight": -0.02601
+  },
+  {
+   "name": "P from 55 (middlegame)",
+   "group": "placement",
+   "weight": 0.10134
+  },
+  {
+   "name": "P from 55 (endgame)",
+   "group": "placement",
+   "weight": 0.12622
+  },
+  {
+   "name": "R from 56 (middlegame)",
+   "group": "placement",
+   "weight": -0.35044
+  },
+  {
+   "name": "R from 56 (endgame)",
+   "group": "placement",
+   "weight": 0.07987
+  },
+  {
+   "name": "Q from 56 (middlegame)",
+   "group": "placement",
+   "weight": 0.25076
+  },
+  {
+   "name": "Q from 56 (endgame)",
+   "group": "placement",
+   "weight": -0.06516
+  },
+  {
+   "name": "B from 56 (middlegame)",
+   "group": "placement",
+   "weight": 0.02179
+  },
+  {
+   "name": "B from 56 (endgame)",
+   "group": "placement",
+   "weight": -0.18835
+  },
+  {
+   "name": "N from 56 (middlegame)",
+   "group": "placement",
+   "weight": 0.06436
+  },
+  {
+   "name": "N from 56 (endgame)",
+   "group": "placement",
+   "weight": -0.04056
+  },
+  {
+   "name": "K from 56 (middlegame)",
+   "group": "placement",
+   "weight": -0.01002
+  },
+  {
+   "name": "K from 56 (endgame)",
+   "group": "placement",
+   "weight": -0.03554
+  },
+  {
+   "name": "R from 57 (middlegame)",
+   "group": "placement",
+   "weight": 0.12544
+  },
+  {
+   "name": "R from 57 (endgame)",
+   "group": "placement",
+   "weight": 0.14228
+  },
+  {
+   "name": "Q from 57 (middlegame)",
+   "group": "placement",
+   "weight": -0.0356
+  },
+  {
+   "name": "Q from 57 (endgame)",
+   "group": "placement",
+   "weight": -0.1015
+  },
+  {
+   "name": "B from 57 (middlegame)",
+   "group": "placement",
+   "weight": -0.05872
+  },
+  {
+   "name": "B from 57 (endgame)",
+   "group": "placement",
+   "weight": 0.2733
+  },
+  {
+   "name": "N from 57 (middlegame)",
+   "group": "placement",
+   "weight": -0.01088
+  },
+  {
+   "name": "N from 57 (endgame)",
+   "group": "placement",
+   "weight": 0.23045
+  },
+  {
+   "name": "K from 57 (middlegame)",
+   "group": "placement",
+   "weight": 0.01756
+  },
+  {
+   "name": "K from 57 (endgame)",
+   "group": "placement",
+   "weight": 0.20294
+  },
+  {
+   "name": "R from 58 (middlegame)",
+   "group": "placement",
+   "weight": -0.04082
+  },
+  {
+   "name": "R from 58 (endgame)",
+   "group": "placement",
+   "weight": 0.09532
+  },
+  {
+   "name": "Q from 58 (middlegame)",
+   "group": "placement",
+   "weight": 0.11837
+  },
+  {
+   "name": "Q from 58 (endgame)",
+   "group": "placement",
+   "weight": 0.19422
+  },
+  {
+   "name": "B from 58 (middlegame)",
+   "group": "placement",
+   "weight": -0.08528
+  },
+  {
+   "name": "B from 58 (endgame)",
+   "group": "placement",
+   "weight": 0.03442
+  },
+  {
+   "name": "N from 58 (middlegame)",
+   "group": "placement",
+   "weight": 0.02939
+  },
+  {
+   "name": "N from 58 (endgame)",
+   "group": "placement",
+   "weight": 0.02882
+  },
+  {
+   "name": "K from 58 (middlegame)",
+   "group": "placement",
+   "weight": 0.03258
+  },
+  {
+   "name": "K from 58 (endgame)",
+   "group": "placement",
+   "weight": -0.01204
+  },
+  {
+   "name": "R from 59 (middlegame)",
+   "group": "placement",
+   "weight": -0.0375
+  },
+  {
+   "name": "R from 59 (endgame)",
+   "group": "placement",
+   "weight": -0.01006
+  },
+  {
+   "name": "Q from 59 (middlegame)",
+   "group": "placement",
+   "weight": -0.1112
+  },
+  {
+   "name": "Q from 59 (endgame)",
+   "group": "placement",
+   "weight": -0.14065
+  },
+  {
+   "name": "B from 59 (middlegame)",
+   "group": "placement",
+   "weight": 0.17869
+  },
+  {
+   "name": "B from 59 (endgame)",
+   "group": "placement",
+   "weight": -0.05398
+  },
+  {
+   "name": "N from 59 (middlegame)",
+   "group": "placement",
+   "weight": -0.105
+  },
+  {
+   "name": "N from 59 (endgame)",
+   "group": "placement",
+   "weight": 0.0186
+  },
+  {
+   "name": "K from 59 (middlegame)",
+   "group": "placement",
+   "weight": 0.00501
+  },
+  {
+   "name": "K from 59 (endgame)",
+   "group": "placement",
+   "weight": 0.05632
+  },
+  {
+   "name": "R from 60 (middlegame)",
+   "group": "placement",
+   "weight": -0.06813
+  },
+  {
+   "name": "R from 60 (endgame)",
+   "group": "placement",
+   "weight": 0.03481
+  },
+  {
+   "name": "Q from 60 (middlegame)",
+   "group": "placement",
+   "weight": -0.44712
+  },
+  {
+   "name": "Q from 60 (endgame)",
+   "group": "placement",
+   "weight": 0.15539
+  },
+  {
+   "name": "B from 60 (middlegame)",
+   "group": "placement",
+   "weight": -0.01405
+  },
+  {
+   "name": "B from 60 (endgame)",
+   "group": "placement",
+   "weight": -0.10671
+  },
+  {
+   "name": "N from 60 (middlegame)",
+   "group": "placement",
+   "weight": 0.12858
+  },
+  {
+   "name": "N from 60 (endgame)",
+   "group": "placement",
+   "weight": 0.26166
+  },
+  {
+   "name": "K from 60 (middlegame)",
+   "group": "placement",
+   "weight": -0.02132
+  },
+  {
+   "name": "K from 60 (endgame)",
+   "group": "placement",
+   "weight": 0.04066
+  },
+  {
+   "name": "R from 61 (middlegame)",
+   "group": "placement",
+   "weight": -0.1081
+  },
+  {
+   "name": "R from 61 (endgame)",
+   "group": "placement",
+   "weight": -0.02403
+  },
+  {
+   "name": "Q from 61 (middlegame)",
+   "group": "placement",
+   "weight": -0.20883
+  },
+  {
+   "name": "Q from 61 (endgame)",
+   "group": "placement",
+   "weight": 0.04288
+  },
+  {
+   "name": "B from 61 (middlegame)",
+   "group": "placement",
+   "weight": 0.08458
+  },
+  {
+   "name": "B from 61 (endgame)",
+   "group": "placement",
+   "weight": 0.12063
+  },
+  {
+   "name": "N from 61 (middlegame)",
+   "group": "placement",
+   "weight": -0.04277
+  },
+  {
+   "name": "N from 61 (endgame)",
+   "group": "placement",
+   "weight": 0.07002
+  },
+  {
+   "name": "K from 61 (middlegame)",
+   "group": "placement",
+   "weight": 0.01652
+  },
+  {
+   "name": "K from 61 (endgame)",
+   "group": "placement",
+   "weight": 0.13334
+  },
+  {
+   "name": "R from 62 (middlegame)",
+   "group": "placement",
+   "weight": -0.08885
+  },
+  {
+   "name": "R from 62 (endgame)",
+   "group": "placement",
+   "weight": 0.06533
+  },
+  {
+   "name": "Q from 62 (middlegame)",
+   "group": "placement",
+   "weight": 0.0277
+  },
+  {
+   "name": "Q from 62 (endgame)",
+   "group": "placement",
+   "weight": -0.05638
+  },
+  {
+   "name": "B from 62 (middlegame)",
+   "group": "placement",
+   "weight": 0.28149
+  },
+  {
+   "name": "B from 62 (endgame)",
+   "group": "placement",
+   "weight": 0.02954
+  },
+  {
+   "name": "N from 62 (middlegame)",
+   "group": "placement",
+   "weight": 0.19874
+  },
+  {
+   "name": "N from 62 (endgame)",
+   "group": "placement",
+   "weight": -0.00046
+  },
+  {
+   "name": "K from 62 (middlegame)",
+   "group": "placement",
+   "weight": -0.01635
+  },
+  {
+   "name": "K from 62 (endgame)",
+   "group": "placement",
+   "weight": -0.07998
+  },
+  {
+   "name": "B from 63 (middlegame)",
+   "group": "placement",
+   "weight": 0.09964
+  },
+  {
+   "name": "B from 63 (endgame)",
+   "group": "placement",
+   "weight": 0.07837
+  },
+  {
+   "name": "Q from 63 (middlegame)",
+   "group": "placement",
+   "weight": 0.33396
+  },
+  {
+   "name": "Q from 63 (endgame)",
+   "group": "placement",
+   "weight": -0.07444
+  },
+  {
+   "name": "R from 63 (middlegame)",
+   "group": "placement",
+   "weight": 0.09245
+  },
+  {
+   "name": "R from 63 (endgame)",
+   "group": "placement",
+   "weight": -0.04932
+  },
+  {
+   "name": "N from 63 (middlegame)",
+   "group": "placement",
+   "weight": 0.2672
+  },
+  {
+   "name": "N from 63 (endgame)",
+   "group": "placement",
+   "weight": 0.17583
+  },
+  {
+   "name": "K from 63 (middlegame)",
+   "group": "placement",
+   "weight": -0.00073
+  },
+  {
+   "name": "K from 63 (endgame)",
+   "group": "placement",
+   "weight": 0.07576
+  }
+ ]
+}

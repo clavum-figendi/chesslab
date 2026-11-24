@@ -6,7 +6,7 @@ test('technical details are collapsed and premove and audio have explicit access
  const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
  assert.match(html,/<details id="technical-panel"[^>]*>/);
  assert.doesNotMatch(html,/<details id="technical-panel"[^>]*\bopen\b/);
- for(const id of ['premove','cancel-premove','sound']) assert.ok(html.includes(`id="${id}"`),id);
+ for(const id of ['premove','sound']) assert.ok(html.includes(`id="${id}"`),id);
  assert.ok(html.indexOf('id="technical-panel"') < html.indexOf('id="latency"'));
 });
 

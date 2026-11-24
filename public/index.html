@@ -2,65 +2,196 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1c1e20">
-  <meta name="description" content="Play chess locally with a choice of neural policies and varied opening lines.">
-  <title>Chess Lab — Chess workspace</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%231c1e20'/%3E%3Cpath d='M12 30h18M15 27l3-8-5-2 10-9 5 6-2 13z' fill='none' stroke='%23e8dfcc' stroke-width='3'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16291f">
+  <meta name="description" content="Play chess against small neural networks that run on your device, with no search.">
+  <title>Chess Lab</title>
+  <link rel="icon" href="./pieces/wn.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
-  <header class="masthead">
-    <a class="wordmark" href="./" aria-label="Chess Lab home"><span class="brand-mark" aria-hidden="true">♞</span> CHESS <span class="brand-divider">/</span> <span class="brand-chess">LAB</span></a>
-    <span class="masthead-caption">Your board. Your move.</span>
-    <label class="sound-control"><input id="sound" type="checkbox"> Sound</label>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-flip" viewBox="0 0 24 24"><path d="M7 4v16M7 4 3.5 7.5M7 4l3.5 3.5M17 20V4M17 20l-3.5-3.5M17 20l3.5-3.5"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r=".9"/><circle cx="15" cy="15" r=".9"/><circle cx="15" cy="9" r=".9"/><circle cx="9" cy="15" r=".9"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2.5h4"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5c0 3 1.5 4.5 3.7 4.8M16 6h3.5c0 3-1.5 4.5-3.7 4.8M12 13v4M8.5 21h7M9.5 17h5v4h-5z"/></symbol>
+      <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M2.5 11 6 7.5l3 1.5 3-2 3.5 1L20 6l1.5 5M7 14l3 3c.8.8 2 .8 2.8 0l4.7-4.7M3 11.5l4 4M12.5 9.5l-3 3c-.6.6-.6 1.4 0 2s1.4.6 2 0l2-2"/></symbol>
+      <symbol id="i-sage" viewBox="0 0 24 24"><path d="M5 6.5 8 9M19 6.5 16 9"/><path d="M4.5 11.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5V14c0 4-3.4 7-7.5 7s-7.5-3-7.5-7z"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/><path d="m11 15.2 1 1.6 1-1.6"/></symbol>
+      <symbol id="i-atlas" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5s1.2-6.1 3.8-8.5z"/></symbol>
+      <symbol id="i-pocket" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M9.5 10.5h5l-.8 4.5 2.8 3.5h-9l2.8-3.5zM6.5 21h11"/></symbol>
+      <symbol id="i-deepmind" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></symbol>
+      <symbol id="i-human" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5"/></symbol>
+      <symbol id="g-material" viewBox="0 0 24 24"><path d="M12 3l3 5.5L12 21 9 8.5z"/><path d="M5 8.5h14"/></symbol>
+      <symbol id="g-safety" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/></symbol>
+      <symbol id="g-escape" viewBox="0 0 24 24"><path d="M4 12h12M11 6l6 6-6 6M20 4v16"/></symbol>
+      <symbol id="g-attack" viewBox="0 0 24 24"><path d="M14.5 4H20v5.5L9 20.5 3.5 15zM6 13l5 5M3 21l2.5-2.5"/></symbol>
+      <symbol id="g-defense" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-7.5-10.5A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 7.5 3.3C19.5 16.4 12 21 12 21z"/></symbol>
+      <symbol id="g-placement" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M3.5 12h17M12 3.5v17"/><path d="M3.5 3.5h8.5v8.5H3.5zM12 12h8.5v8.5H12z" fill="currentColor" stroke="none" opacity=".35"/></symbol>
+      <symbol id="g-pawns" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3"/><path d="M9.5 10h5l-.8 5 2.8 3.5h-9l2.8-3.5zM12 21v-2.5"/></symbol>
+      <symbol id="g-king" viewBox="0 0 24 24"><path d="M12 2.5v5M9.5 5h5M5 10l2.5 8h9L19 10l-4.5 3L12 8.5 9.5 13zM6.5 21h11"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="Chess Lab"><img src="./pieces/wn.svg" alt="" width="30" height="30"><span>Chess Lab</span></a>
+    <nav class="top-tools" aria-label="Preferences">
+      <button id="sound" class="icon-button" type="button" aria-pressed="false" title="Sound"><svg><use href="#i-mute"/></svg><span class="sr-only">Sound</span></button>
+      <button id="open-settings" class="icon-button" type="button" title="Settings"><svg><use href="#i-gear"/></svg><span class="sr-only">Settings</span></button>
+      <button id="open-about" class="icon-button" type="button" title="About"><svg><use href="#i-info"/></svg><span class="sr-only">About</span></button>
+    </nav>
   </header>
-  <main>
-    <div class="workspace-heading"><h1>Play chess</h1><span class="local-note">Local play · no account</span></div>
 
-    <div class="workspace">
-      <section class="board-column" aria-label="Chess game">
-        <div class="player-row" id="opponent-row"><div><span class="player-symbol" aria-hidden="true">◆</span><span id="opponent-name">Pocket</span><small id="opponent-color">Black</small></div><output class="clock" id="opponent-clock" aria-label="Black clock">3:00</output></div>
-        <div id="board" class="board" role="group" aria-label="Chessboard. Select a piece, then a destination. Use arrow keys to navigate and Enter to select."></div>
-        <div class="player-row" id="human-row"><div><span class="player-symbol human-symbol" aria-hidden="true">○</span><span>You</span><small id="human-color">White</small></div><output class="clock" id="human-clock" aria-label="White clock">3:00</output></div>
-        <div class="board-toolbar"><p id="status" role="status" aria-live="polite">Ready to play</p><button id="flip" class="text-button" type="button" title="Flip board">Flip board <span aria-hidden="true">⇅</span></button></div>
-        <div class="premove-bar"><span id="premove-status" role="status" aria-live="polite">Premoves ready</span><button id="cancel-premove" type="button" disabled>Cancel premove</button></div>
-        <p class="board-hint">Tap a piece, then a square · Arrow keys + Enter · Esc / right-click cancels</p>
+  <main class="layout">
+    <section class="play" aria-label="Game">
+      <div class="player" id="opponent-row">
+        <span class="avatar"><svg><use id="opponent-icon" href="#i-sage"/></svg></span>
+        <span class="who"><strong id="opponent-name">Sage</strong><span class="thinking" aria-hidden="true"><i></i><i></i><i></i></span><span class="captures" id="opponent-captures"></span></span>
+        <output class="clock" id="opponent-clock" aria-label="Opponent clock">3:00</output>
+      </div>
+      <div class="board-wrap">
+        <div id="board" class="board" role="group" aria-label="Chessboard. Select a piece, then a destination. Arrow keys move between squares."></div>
+        <svg id="arrows" class="arrows" viewBox="0 0 8 8" aria-hidden="true"></svg>
+        <div id="result" class="result" hidden>
+          <div class="result-card" role="alertdialog" aria-labelledby="result-title">
+            <svg class="result-icon"><use id="result-icon" href="#i-trophy"/></svg>
+            <h2 id="result-title">You win</h2>
+            <p id="result-reason">Checkmate</p>
+            <div class="result-actions">
+              <button id="rematch" class="primary" type="button"><svg><use href="#i-plus"/></svg>Rematch</button>
+              <button id="result-pgn" type="button" title="Download PGN"><svg><use href="#i-download"/></svg><span class="sr-only">Download PGN</span></button>
+              <button id="result-close" type="button" title="Close"><svg><use href="#i-close"/></svg><span class="sr-only">Close</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="player" id="human-row">
+        <span class="avatar human"><svg><use href="#i-human"/></svg></span>
+        <span class="who"><strong>You</strong><span class="captures" id="human-captures"></span></span>
+        <output class="clock" id="human-clock" aria-label="Your clock">3:00</output>
+      </div>
+      <div class="actions" role="toolbar" aria-label="Game actions">
+        <button id="undo" class="action" type="button" title="Take back" disabled><svg><use href="#i-undo"/></svg><span>Take back</span></button>
+        <button id="hint" class="action" type="button" title="Hint" disabled><svg><use href="#i-bulb"/></svg><span>Hint</span></button>
+        <button id="insight-toggle" class="action" type="button" title="Show what the network considered" aria-pressed="true"><svg><use href="#i-eye"/></svg><span>Insight</span></button>
+        <button id="flip" class="action" type="button" title="Flip board"><svg><use href="#i-flip"/></svg><span>Flip</span></button>
+        <button id="resign" class="action" type="button" title="Resign" disabled><svg><use href="#i-flag"/></svg><span>Resign</span></button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Pick an opponent</p>
+    </section>
+
+    <aside class="panel">
+      <section id="setup" class="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title">New game</h2>
+        <div id="opponents" class="opponents" role="radiogroup" aria-label="Opponent"></div>
+        <div class="setting-row">
+          <span class="row-icon" title="Play as"><svg><use href="#i-human"/></svg></span>
+          <div class="segmented" role="radiogroup" aria-label="Play as" id="color-choice">
+            <button type="button" role="radio" data-color="w" aria-checked="true" title="White"><img src="./pieces/wk.svg" alt="White"></button>
+            <button type="button" role="radio" data-color="random" aria-checked="false" title="Random"><svg><use href="#i-dice"/></svg><span class="sr-only">Random</span></button>
+            <button type="button" role="radio" data-color="b" aria-checked="false" title="Black"><img src="./pieces/bk.svg" alt="Black"></button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <span class="row-icon" title="Time control"><svg><use href="#i-clock"/></svg></span>
+          <div class="chips" role="radiogroup" aria-label="Time control" id="time-choice">
+            <button type="button" role="radio" data-time="60,0">1+0</button>
+            <button type="button" role="radio" data-time="180,2">3+2</button>
+            <button type="button" role="radio" data-time="300,0">5+0</button>
+            <button type="button" role="radio" data-time="600,5">10+5</button>
+            <button type="button" role="radio" data-time="unlimited" title="No clock">∞</button>
+          </div>
+        </div>
+        <button id="new-game" class="play-button" type="button"><svg><use href="#i-plus"/></svg><span>Play</span></button>
       </section>
-      <aside class="console" aria-label="Game controls and policy output">
-        <section class="setup-section" aria-labelledby="setup-heading">
-          <h2 id="setup-heading">Game setup</h2>
-          <div class="field-grid"><label>Play as<select id="color"><option value="w">White</option><option value="b">Black</option></select></label><label>Opponent<select id="model"><option value="pocket" selected>Pocket</option></select></label></div>
-          <label>Time control<select id="time-control"><option value="60,0">1 + 0 · Bullet</option><option value="180,2" selected>3 + 2 · Blitz</option><option value="300,0">5 + 0 · Blitz</option><option value="600,5">10 + 5 · Rapid</option><option value="unlimited">Unlimited</option><option value="custom">Custom…</option></select></label>
-          <div id="custom-time" class="field-grid" hidden><label>Minutes per side<input id="custom-minutes" type="number" min="0.05" max="180" step="0.05" value="5"></label><label>Increment (seconds)<input id="custom-increment" type="number" min="0" max="180" step="1" value="0"></label></div>
-          <label class="book-toggle"><input id="book" type="checkbox" checked> Opening book <span>Varied opening lines</span></label>
-          <label>Book source<select id="book-source" aria-describedby="book-source-help"><option value="eco" selected>ECO repertoire</option></select></label>
-          <p id="book-source-help" class="control-note">Offline snapshots only. A book miss uses the selected policy.</p>
-          <label class="book-toggle"><input id="premove" type="checkbox" checked aria-describedby="premove-help"> Premoves</label>
-          <p id="premove-help" class="control-note">Queue one move while your opponent thinks. Rechecked after their move; queued promotions become queens.</p>
-          <div class="game-actions"><button id="new-game" class="primary" type="button">Start game <span aria-hidden="true">↗</span></button><button id="resign" type="button" disabled>Resign</button></div>
 
+      <section id="game-panel" class="game-panel" hidden aria-label="Game record">
+        <ol id="moves" class="moves" aria-label="Moves"></ol>
+        <section id="insight" class="insight" aria-label="What the network considered">
+          <header><span class="insight-title"><svg><use href="#i-eye"/></svg><span id="insight-name">Sage</span></span><output id="insight-source" class="pill">—</output></header>
+          <ol id="candidates" class="candidates"></ol>
+          <div id="groups" class="groups" hidden></div>
         </section>
-        <section class="notation-section" aria-labelledby="notation-heading"><div class="section-title"><h2 id="notation-heading"><span class="section-number">02</span> Notation</h2><button id="download-pgn" class="text-button" type="button">↓ PGN</button></div><div id="moves" class="moves" aria-label="Move list"><p class="empty-state">The first move is yours.</p></div></section>
-      </aside>
-    </div>
-    <details id="technical-panel"><summary>Analysis, positions &amp; technical details</summary>
-    <p class="control-note"><a href="./docs/RELEASE-V8.md">Current release &amp; weight comparisons ↗</a> · <a href="./docs/BOOK-SOURCES-V8.md">Book choices &amp; CC0 sources ↗</a></p>
-        <section class="policy-section" aria-labelledby="policy-heading"><div class="section-title"><h2 id="policy-heading">Move readout</h2><output id="latency">— ms</output></div><p class="source-line">Source <output id="move-source">—</output></p><div class="readout-labels"><span>Move</span><span id="score-label">Raw score</span></div><ol id="candidates" class="candidates"><li class="empty-state">Awaiting a move.</li></ol></section>
-    <section class="position-section" aria-labelledby="position-heading"><h2 id="position-heading">Position</h2><form id="fen-form"><label class="sr-only" for="fen">FEN position</label><input id="fen" type="text" spellcheck="false" autocomplete="off" aria-describedby="fen-help" placeholder="Paste a FEN position…"><button type="submit">Load FEN</button></form><p id="fen-help">Imports start a new game with the selected settings. Repetition history before the imported position is unknown.</p></section>
-    <section id="method" class="reference-section"><h2>About Chess Lab</h2><p>Opening moves use a weighted, seeded book when enabled. Pocket/Atlas use sparse neural policies; DeepMind 9M scores legal state/action pairs in batches. Neither performs game-tree search. Everything runs on your device.</p><details><summary>Rules & clock conventions</summary><p>Legal moves and terminal positions use chess.js. Threefold repetition and the fifty-move rule are drawn automatically. Thinking and background-tab time count against the clock; increment follows a move made before flag fall. Timeout is a loss unless the whole position has insufficient material. Imported positions use fresh clocks and do not include earlier repetition history. Inference has a 30-second safety timeout, including Unlimited games.</p></details><p><a href="./docs/BROWSER-V6.md">Transformer methods & measured results ↗</a> · <a href="./evaluation/v0.8/final-results.json">Results data ↗</a> · <a href="https://github.com/clavum-figendi/chesslab">Source ↗</a></p></section>
-
-
-    <section class="reference-section" aria-labelledby="weights-heading"><h2 id="weights-heading">Models & downloads</h2><div id="model-downloads" class="model-downloads">Loading model information…</div><a href="./models/manifest.json" download>Model manifest ↓</a><p class="laptop-download"><a href="./downloads/astra-chess-laptop.zip" download>Download laptop runtime + models ↓</a></p><p class="control-note">Laptop: Node.js 22+. Run <code>node laptop/cli.mjs --list-models</code> to list models; use <code>--no-book</code> for pure policy play or <code>--seed example</code> to replay opening choices.</p></section>
-
-    <p class="laptop-download"><a href="https://github.com/clavum-figendi/chesslab/releases/download/v0.7.0/chess-lab-9m-laptop.zip">Download DeepMind 9M laptop bundle ↓</a> · Selected checkpoint, Python/PyTorch UCI runner, instructions and evidence.</p>
-    <details id="size-proposals" class="reference-section"><summary>Larger sizes: proposed, not built.</summary><p>Future model budgets and memory allowances are described in the <a href="./models/sizing-proposals.json">sizing proposals</a>.</p></details>
-    </details>
+        <div class="panel-actions">
+          <button id="show-setup" type="button"><svg><use href="#i-plus"/></svg>New game</button>
+          <button id="download-pgn" type="button" title="Download PGN"><svg><use href="#i-download"/></svg>PGN</button>
+        </div>
+      </section>
+    </aside>
   </main>
-  <footer><span>CHESS / LAB</span><span>Local play. Open source.</span><a href="#">Back to board ↑</a></footer>
-  <dialog id="promotion-dialog" aria-labelledby="promotion-title"><h2 id="promotion-title">Choose your promotion</h2><p>A pawn has reached the last rank.</p><div id="promotion-choices" class="promotion-choices"></div><button id="cancel-promotion" type="button">Cancel</button></dialog>
-  <dialog id="resign-dialog" aria-labelledby="resign-title"><h2 id="resign-title">Resign this game?</h2><p>The clock keeps running until you confirm.</p><div class="game-actions"><button id="confirm-resign" type="button" class="primary">Resign game</button><button id="cancel-resign" type="button">Keep playing</button></div></dialog>
-  <noscript>This chess workspace requires JavaScript. All inference runs locally; no external service is used.</noscript>
+
+  <dialog id="settings" class="sheet" aria-labelledby="settings-title">
+    <header><h2 id="settings-title">Settings</h2><button class="icon-button" type="button" data-close title="Close"><svg><use href="#i-close"/></svg><span class="sr-only">Close</span></button></header>
+    <div class="sheet-body">
+      <h3>Board</h3>
+      <div class="swatches" id="board-themes" role="radiogroup" aria-label="Board colours">
+        <button type="button" role="radio" data-board="tournament" title="Tournament"><i style="--a:#eee6cb;--b:#73946a"></i></button>
+        <button type="button" role="radio" data-board="walnut" title="Walnut"><i style="--a:#ecd6b0;--b:#a97a53"></i></button>
+        <button type="button" role="radio" data-board="harbour" title="Harbour"><i style="--a:#e3e9ee;--b:#7d98b3"></i></button>
+        <button type="button" role="radio" data-board="dusk" title="Dusk"><i style="--a:#d9cfe3;--b:#8a76a8"></i></button>
+      </div>
+      <div class="segmented wide" id="app-theme" role="radiogroup" aria-label="Appearance">
+        <button type="button" role="radio" data-theme="auto">Auto</button>
+        <button type="button" role="radio" data-theme="light">Light</button>
+        <button type="button" role="radio" data-theme="dark">Dark</button>
+      </div>
+      <label class="switch"><input id="show-legal" type="checkbox" checked><span>Legal move dots</span></label>
+      <label class="switch"><input id="show-coords" type="checkbox" checked><span>Coordinates</span></label>
+      <label class="switch"><input id="premove" type="checkbox" checked><span>Premoves</span></label>
+
+      <h3>Openings</h3>
+      <label class="switch"><input id="book" type="checkbox" checked><span>Varied openings</span></label>
+      <label class="field">Book<select id="book-source"><option value="eco" selected>ECO repertoire</option></select></label>
+
+      <details id="technical-panel" class="advanced">
+        <summary>Advanced</summary>
+        <label class="field">Custom clock
+          <span class="inline-fields"><input id="custom-minutes" type="number" min="0.05" max="180" step="0.05" value="5" aria-label="Minutes per side"><span>min +</span><input id="custom-increment" type="number" min="0" max="180" step="1" value="0" aria-label="Increment in seconds"><span>s</span><button id="use-custom" type="button">Use</button></span>
+        </label>
+        <form id="fen-form" class="field"><label for="fen">Start from FEN</label><span class="inline-fields"><input id="fen" type="text" spellcheck="false" autocomplete="off" placeholder="rnbqkbnr/pppppppp/…"><button type="submit">Load</button></span></form>
+        <div class="readout">
+          <p>Last reply <output id="move-source">—</output> · <output id="latency">— ms</output></p>
+          <ol id="raw-candidates" class="raw"></ol>
+        </div>
+        <div id="model-downloads" class="downloads">Loading models…</div>
+        <p class="links"><a href="./models/manifest.json" download>Model manifest</a> · <a href="./downloads/astra-chess-laptop.zip" download>Laptop player (Node.js)</a> · <a href="https://github.com/clavum-figendi/chesslab/blob/main/docs/SAGE.md">How Sage works</a> · <a href="https://github.com/clavum-figendi/chesslab">Source</a></p>
+      </details>
+    </div>
+  </dialog>
+
+  <dialog id="about" class="sheet" aria-labelledby="about-title">
+    <header><h2 id="about-title">About</h2><button class="icon-button" type="button" data-close title="Close"><svg><use href="#i-close"/></svg><span class="sr-only">Close</span></button></header>
+    <div class="sheet-body about">
+      <p class="lead">Every opponent picks its move in a single pass through a neural network. No search, no lookahead, nothing sent to a server.</p>
+      <ul class="facts">
+        <li><svg><use href="#i-sage"/></svg><span><b>Sage</b> is a network of hand-written chess circuits: attacks, exchanges, forks, mates, escapes. Only its last layer was fitted to Stockfish's move scores.</span></li>
+        <li><svg><use href="#i-atlas"/></svg><span><b>Atlas</b> and <b>Pocket</b> are earlier hand-built circuits.</span></li>
+        <li><svg><use href="#i-deepmind"/></svg><span><b>DeepMind 9M</b> is a transformer trained on billions of positions (Ruoss et al., 2024). Strongest, and slowest to load.</span></li>
+        <li><svg><use href="#i-eye"/></svg><span><b>Insight</b> draws the moves the network liked, and for Sage, which kinds of reasoning pushed its choice.</span></li>
+      </ul>
+      <details><summary>Rules and clocks</summary><p>Legal moves and results come from chess.js. Threefold repetition and the fifty-move rule draw automatically. Thinking time counts against the clock. Running out of time loses unless the other side cannot mate.</p></details>
+      <details><summary>Credits</summary><p>Pieces by Colin M.L. Burnett (GPLv2+ / BSD / GFDL). Bricolage Grotesque font (SIL OFL). chess.js (BSD-2-Clause). ONNX Runtime (MIT). DeepMind searchless_chess weights (CC BY 4.0). Opening books from lichess-org (CC0).</p></details>
+    </div>
+  </dialog>
+
+  <dialog id="promotion-dialog" class="mini" aria-labelledby="promotion-title"><h2 id="promotion-title" class="sr-only">Promote to</h2><div id="promotion-choices" class="promotion-choices"></div></dialog>
+  <dialog id="resign-dialog" class="mini" aria-labelledby="resign-title"><h2 id="resign-title">Resign?</h2><div class="result-actions"><button id="confirm-resign" type="button" class="danger"><svg><use href="#i-flag"/></svg>Resign</button><button id="cancel-resign" type="button">Keep playing</button></div></dialog>
+  <button id="quick-play" class="quick-play" type="button"><svg><use href="#i-plus"/></svg><span id="quick-label">Play</span></button>
+  <div id="toast" class="toast" role="alert" hidden></div>
+  <noscript>Chess Lab needs JavaScript. Everything runs on your device.</noscript>
 </body>
 </html>

@@ -116,7 +116,7 @@ self.onmessage = async ({ data }) => {
       if (typeof data.fen !== 'string' || data.fen.length > 256) throw new Error('Invalid position.');
       const version = loadVersion;
       const config = bookConfig;
-      const result = chooseBookMove(data.fen, opening, {random,enabled:config.enabled}) || {...await chooseMove(data.fen, model, data.history),source:'policy'};
+      const result = (!data.noBook && chooseBookMove(data.fen, opening, {random,enabled:config.enabled})) || {...await chooseMove(data.fen, model, data.history),source:'policy'};
       if (version !== loadVersion) throw new Error('Move superseded.');
       self.postMessage({ type: 'move', id, ...result, seed:config.seed, book:config.enabled, bookSource:config.source, bookSHA256:config.sha256 });
     } else throw new Error('Unknown worker request type.');

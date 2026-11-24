@@ -1,0 +1,6 @@
+Chess piece images (wp.svg ... bk.svg)
+
+Author: Colin M.L. Burnett ("Cburnett"), Wikimedia Commons.
+Licence: offered by the author under GNU GPL v2 or later, BSD and GFDL (Wikimedia Commons);
+lichess.org distributes the same set as GPLv2+. Copied from the embedded copy in the
+chessground npm package (assets/chessground.cburnett.css); only a viewBox attribute was added.

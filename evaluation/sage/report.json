@@ -1,0 +1,87 @@
+{
+ "heldout": {
+  "files": [
+   "heldout.ndjson"
+  ],
+  "teacher": "Stockfish 16 depth 10, all legal moves, scores clipped to \u00b11000 cp",
+  "games": 30,
+  "results": {
+   "sage": {
+    "positions": 4333,
+    "top1": 0.4311,
+    "cpLoss": 55.5,
+    "blunderRate": 0.0769,
+    "msPerMove": 9.64
+   },
+   "atlas-v8": {
+    "positions": 4333,
+    "top1": 0.4006,
+    "cpLoss": 63.53,
+    "blunderRate": 0.0868,
+    "msPerMove": 14.63
+   },
+   "pocket-plus": {
+    "positions": 4333,
+    "top1": 0.3778,
+    "cpLoss": 73.21,
+    "blunderRate": 0.1041,
+    "msPerMove": 4.47
+   }
+  }
+ },
+ "matches": {
+  "sage-vs-atlas": {
+   "a": "sage",
+   "b": "atlas-v8",
+   "games": 100,
+   "score": 67,
+   "percent": 0.67,
+   "eloDiff": 123,
+   "wins": 49,
+   "draws": 36,
+   "losses": 15
+  },
+  "sage-vs-pocket": {
+   "a": "sage",
+   "b": "pocket-plus",
+   "games": 60,
+   "score": 49.5,
+   "percent": 0.825,
+   "eloDiff": 269,
+   "wins": 43,
+   "draws": 13,
+   "losses": 4
+  },
+  "sage-vs-stockfish-skill0-depth1": {
+   "a": "sage",
+   "b": "sf:skill=0,depth=1",
+   "games": 40,
+   "score": 12,
+   "percent": 0.3,
+   "eloDiff": -147,
+   "wins": 9,
+   "draws": 6,
+   "losses": 25
+  },
+  "atlas-vs-stockfish-skill0-depth1": {
+   "a": "atlas-v8",
+   "b": "sf:skill=0,depth=1",
+   "games": 40,
+   "score": 3,
+   "percent": 0.075,
+   "eloDiff": -436,
+   "wins": 1,
+   "draws": 4,
+   "losses": 35
+  },
+  "sage-vs-deepmind-9m": {
+   "a": "sage",
+   "b": "deepmind-9m",
+   "games": 6,
+   "score": 0,
+   "percent": 0,
+   "note": "stopped after 6 of 16 planned games (CPU time); DeepMind won all six"
+  }
+ },
+ "protocol": "Paired openings (random ECO prefix of 6-10 plies, each played with both colours); 300-ply cap; neural moves only (no book)."
+}

@@ -61,7 +61,8 @@ export function parseModel(buffer) {
   return { inputCount, nodeCount, edgeCount, outputCount, rowPtr, biases, activations, sources, weights, outputs, metadata, bytes: buffer.byteLength };
 }
 
-export function forward(model, input) {
+/** All value activations (inputs followed by neurons). */
+export function forwardValues(model, input) {
   if (input.length !== model.inputCount) throw new Error('Wrong network input length');
   const values = new Float64Array(model.inputCount + model.nodeCount);
   for (let i = 0; i < input.length; i++) {
@@ -74,5 +75,10 @@ export function forward(model, input) {
     for (let e = rowPtr[n]; e < rowPtr[n + 1]; e++) sum += values[sources[e]] * weights[e];
     values[inputCount + n] = activations[n] ? Math.max(0, sum) : sum;
   }
+  return values;
+}
+
+export function forward(model, input) {
+  const values = forwardValues(model, input);
   return Float64Array.from(model.outputs, index => values[index]);
 }
